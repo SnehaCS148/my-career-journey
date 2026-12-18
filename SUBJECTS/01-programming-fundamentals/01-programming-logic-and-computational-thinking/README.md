@@ -10,7 +10,7 @@
 
 **Welcome to Programming Fundamentals!**
 
-Hey, future engineer! 👋
+Hey, future engineer! 👋🥹💜
 
 First things first: you do NOT need to be a genius to become a programmer.
 
@@ -18,17 +18,17 @@ You don't need to solve mathematical equations while sleeping, memorise 500 prog
 
 You just need curiosity, logical thinking, patience, and a willingness to break things occasionally.
 
-And trust me, you WILL break things. That's part of the job. 🙂
+And trust me, you WILL break things. That's part of the job. 🙂😂💥 (And when it happens, breathe. We've got this. 🫶)
 
 </div>
 
 ---
 
-# 🧑‍🏫 A Message From Your Slightly Sarcastic Programming Tutor
+# 🧑‍🏫 A Message From Your Slightly Sarcastic Programming Tutor 😏☕
 
-Listen, buddy.
+Listen, buddy. 👀
 
-A computer is incredibly fast, incredibly obedient, and incredibly stupid.
+A computer is incredibly fast, incredibly obedient, and incredibly stupid. 🤖💀
 
 Yes, you read that correctly.
 
@@ -55,7 +55,7 @@ Because it doesn't know:
 - How long should it be heated?
 - Who is going to drink it?
 
-Congratulations! You've discovered why programming exists. 😂
+Congratulations! You've discovered why programming exists. 😂🎉🧠
 
 **Programming is the art of converting human intentions into precise instructions that a computer can execute.**
 
@@ -63,7 +63,7 @@ And that's exactly what we're going to learn.
 
 ---
 
-# 🎯 01. What Is This Subject About?
+# 🎯 01. What Is This Subject About? 🤔✨
 
 Programming Fundamentals is the foundation of software development.
 
@@ -93,7 +93,7 @@ flowchart TD
     G --> H["🚀 Working Solution"]
 ```
 
-Think of programming like constructing a building.
+Think of programming like constructing a building. 🏗️
 
 You don't randomly throw bricks together and hope that a beautiful house appears.
 
@@ -103,7 +103,7 @@ Programming follows the same principle.
 
 ---
 
-# 🗺️ 02. Our Course Collection
+# 🗺️ 02. Our Course Collection 📚💫
 
 This subject contains **8 individual courses**.
 
@@ -120,7 +120,7 @@ Each course teaches a different part of programming.
 | 07 | Problem-Solving Fundamentals | Develop independent problem-solving and logical reasoning skills. |
 | 08 | Programming Tools & Environment | Learn compilers, interpreters, editors, terminals and debugging tools. |
 
-### 🧩 Why so many languages?
+### 🧩 Why so many languages? 🤨
 
 Because programming languages are tools.
 
@@ -134,7 +134,7 @@ We'll understand the fundamentals first, then explore how different languages ex
 
 ---
 
-# 🧠 03. Course 01 — Programming Logic & Computational Thinking
+# 🧠 03. Course 01 — Programming Logic & Computational Thinking 🌱
 
 *Before teaching a computer, learn how to think like one.*
 
@@ -159,11 +159,11 @@ We'll explore:
 
 Suppose we want to determine whether a student has passed an examination.
 
-A beginner might immediately ask:
+A beginner might immediately ask: 😅
 
 > Which programming language should I use?
 
-An engineer asks:
+An engineer asks: 🧐🔧
 
 > What are the rules? What information do I need? What conditions determine the result?
 
@@ -190,15 +190,15 @@ flowchart TD
     E --> F
 ```
 
-Notice something?
+Notice something? 👀
 
 We solved the problem without writing a single line of C, Python or Java.
 
-That's the power of computational thinking.
+That's the power of computational thinking. 🧠⚡
 
 ---
 
-# 💻 04. Programming Languages We Will Explore
+# 💻 04. Programming Languages We Will Explore 🧰
 
 ## 🔹 C Programming
 
@@ -219,7 +219,7 @@ Topics include:
 - Preprocessor directives
 - Recursion
 
-**Tutor's warning:** Pointers are not monsters. They're just addresses. But yes, they can cause some spectacular bugs. 😂
+**Tutor's warning:** Pointers are not monsters. They're just addresses. But yes, they can cause some spectacular bugs. 😂💀🫠
 
 ## 🐍 Python Programming
 
@@ -287,9 +287,9 @@ Advanced frontend development will be explored separately.
 
 ---
 
-# 🧩 05. How We Will Actually Learn
+# 🧩 05. How We Will Actually Learn 🫶
 
-Reading definitions for hours and pretending to understand them is NOT learning.
+Reading definitions for hours and pretending to understand them is NOT learning. 😴📖 (We've all been there. No judgement. 🥲)
 
 We will follow an interactive learning cycle.
 
@@ -320,17 +320,17 @@ Every chapter will use an appropriate combination of:
 | 🎯 Assessments | Check whether you actually understand the topic. |
 | 💬 Interview Questions | Prepare to explain concepts clearly. |
 
-### Our tutor's golden rule
+### Our tutor's golden rule 🏅
 
 > Never memorise code that you don't understand. If you cannot explain what a line does, you haven't mastered it yet.
 
 ---
 
-# 🛠️ 06. Practical Learning & Projects
+# 🛠️ 06. Practical Learning & Projects 🧪🚀
 
-We won't spend the entire course staring at code editors.
+We won't spend the entire course staring at code editors. 😤
 
-We'll build things.
+We'll build things. 🔨😎
 
 ### Beginner Projects
 
@@ -350,7 +350,7 @@ Some projects will be implemented in multiple languages so that you can compare 
 
 ---
 
-# 🧪 07. Problem Bank
+# 🧪 07. Problem Bank 🧩
 
 Every course will have its own problem bank.
 
@@ -364,13 +364,13 @@ We'll organise exercises according to difficulty.
 | 🔴 Level 4 | Advanced | Complex reasoning and edge cases |
 | 🟣 Level 5 | Engineering Challenges | Practical scenarios and implementation challenges |
 
-**No copy-paste learning!**
+**No copy-paste learning!** 🙅‍♂️📋
 
 Solutions will include explanations, dry runs and alternative approaches where useful.
 
 ---
 
-# 🏗️ 08. Real-World Engineering Connections
+# 🏗️ 08. Real-World Engineering Connections 🌍
 
 Programming fundamentals are everywhere.
 
@@ -389,7 +389,7 @@ We'll connect theory to systems that engineers actually build.
 
 ---
 
-# 🎓 09. Academic & Examination Alignment
+# 🎓 09. Academic & Examination Alignment 📝
 
 Since university fundamentals matter too, we'll maintain an academic learning track.
 
@@ -404,7 +404,7 @@ AKTU-specific syllabus topics and examination material will be identified separa
 
 ---
 
-# 📂 10. Repository Structure
+# 📂 10. Repository Structure 🗂️
 
 Our folder organisation will remain consistent.
 
@@ -448,7 +448,7 @@ Each course will have its own learning documentation and practical material.
 
 ---
 
-# 🏆 11. What Will You Be Able to Do?
+# 🏆 11. What Will You Be Able to Do? 💪
 
 After completing this subject, you should be able to:
 
@@ -466,12 +466,12 @@ This subject is complete when you can solve problems independently—not merely 
 
 ---
 
-# 🎮 12. Interactive Learning Rules
+# 🎮 12. Interactive Learning Rules 🎲
 
-Let's establish a few rules for our learning journey.
+Let's establish a few rules for our learning journey. 🤝💜
 
 <details>
-<summary>🧠 Rule 01 — Think Before You Code</summary>
+<summary>🧠 Rule 01 — Think Before You Code 🤔💡</summary>
 
 Before writing code, identify:
 
@@ -484,7 +484,7 @@ Before writing code, identify:
 </details>
 
 <details>
-<summary>🐛 Rule 02 — Bugs Are Learning Opportunities</summary>
+<summary>🐛 Rule 02 — Bugs Are Learning Opportunities 😭➡️😂</summary>
 
 When something breaks, don't immediately copy a solution from the internet.
 
@@ -501,7 +501,7 @@ A programmer who can debug independently is a valuable programmer.
 </details>
 
 <details>
-<summary>💬 Rule 03 — Ask Why, Not Just How</summary>
+<summary>💬 Rule 03 — Ask Why, Not Just How 🧐</summary>
 
 Don't stop at:
 
@@ -518,7 +518,7 @@ Also ask:
 </details>
 
 <details>
-<summary>🚀 Rule 04 — Build Something With Every Major Concept</summary>
+<summary>🚀 Rule 04 — Build Something With Every Major Concept 🛠️🥳</summary>
 
 Whenever possible, connect a new concept to a small practical implementation.
 
@@ -528,7 +528,7 @@ Knowledge becomes much easier to retain when you've actually used it.
 
 ---
 
-# 📊 13. Learning Progress
+# 📊 13. Learning Progress 📈
 
 Update this section as you complete courses.
 
@@ -549,21 +549,21 @@ Update this section as you complete courses.
 
 <div align="center">
 
-## 💜 One Last Thing Before We Begin
+## 💜 One Last Thing Before We Begin 🥹
 
-You don't have to become an expert overnight.
+You don't have to become an expert overnight. 🌙
 
-You just have to become a little better at understanding problems every day.
+You just have to become a little better at understanding problems every day. 🌱
 
-One concept. One program. One bug fixed. One more thing understood.
+One concept. One program. One bug fixed. One more thing understood. 🧩💻✨
 
 And someday, you'll look at a complicated software system and realise:
 
 *"Wait... I actually understand how this works."*
 
-That's the moment we're working towards.
+That's the moment we're working towards. 🫶🚀
 
-**Happy Coding!** 👨‍💻✨
+**Happy Coding!** 👨‍💻✨💜🎉
 
 *Remember: The computer is not wrong. It is simply following your instructions with terrifying accuracy.* 😂
 
