@@ -47,6 +47,9 @@ flowchart TD
 
 ## 1. What is a problem?
 
+> Senior-dev reminder: code likhne ki jaldi mein problem ko skip mat karna. Bug baad mein nahi, kabhi-kabhi misunderstanding pehle din hi paida ho jaati hai. 😏
+
+
 A **problem** is a situation in which we have a goal to achieve, but the steps required to reach that goal are not yet fully known.
 
 A programming problem usually contains:
@@ -88,6 +91,9 @@ The first sentence gives us the goal. Analysis makes the goal precise.
 ---
 
 ## 2. Read, restate and scope the problem
+
+Chhota sa rule: pehle problem ko apni language mein samjhao. Agar tum explain nahi kar paa rahe, toh abhi keyboard se dosti thodi der ke liye pause karo. 😄
+
 
 Use a three-pass reading method.
 
@@ -136,6 +142,9 @@ Other well-reasoned answers are possible. The important thing is to expose missi
 ---
 
 ## 3. Identify inputs, processing and outputs
+
+IPO ko apne dimaag ka mini checklist samjho: data kahan se aaya, uske saath karna kya hai, aur user ko milega kya? Ye teen sawaal clear hain toh aadha confusion waise hi bhaag jaata hai. 🧠
+
 
 A useful first model is **IPO: Input → Processing → Output**.
 
@@ -198,6 +207,9 @@ The exact pricing rule cannot be assumed from the request.
 
 ## 4. Constraints: the boundaries of a solution
 
+Constraints ko ignore karna aisa hai jaise 2-seater scooter par 8 log bithane ka algorithm design karna. Theoretically imagination strong hai, practically system fail hoga. 😂
+
+
 A **constraint** limits the valid inputs, acceptable solution or operating environment.
 
 Common categories:
@@ -237,6 +249,9 @@ Before implementation, ask:
 ---
 
 ## 5. Functional and non-functional requirements
+
+Ek system ko sirf *kya karna hai* nahi, balki *kitni achhi tarah aur kin conditions mein karna hai* ye bhi define karna padta hai. Feature chal raha hai, lekin secure nahi? Production team ki neend gayi. 😅
+
 
 A **functional requirement** states what the system must do.
 
@@ -292,6 +307,9 @@ Classification can depend on how a requirement is decomposed. Explain your reaso
 
 ## 6. Ambiguity, assumptions and clarification
 
+Professional engineer woh nahi jo har blank jagah apni taraf se rule bhar de. Professional engineer woh hai jo sahi waqt par sahi clarification maange. “Mujhe sab samajh aa gaya” bolkar galat feature ship karna koi achievement nahi. 🙃
+
+
 An **ambiguous requirement** has more than one reasonable interpretation.
 
 Examples:
@@ -337,6 +355,9 @@ Good clarification questions are specific, neutral and answerable.
 ---
 
 ## 7. Edge cases and boundary analysis
+
+Happy path sabko pasand hai. Lekin software ki asli personality tab saamne aati hai jab input `0`, empty, duplicate ya unexpected ho. Edge cases ko ignore mat karna, ye chhote detectives hain. 🔍
+
 
 An **edge case** is an unusual, extreme or boundary situation that may expose a defect.
 
@@ -444,6 +465,9 @@ A good test suite includes normal cases, boundary cases, invalid cases and cases
 
 ## 10. Engineering case study — Food delivery fee
 
+Ab student exercise se thoda real product-team mode mein aate hain. Imagine karo product manager ne Slack par ye request bheji hai aur kal demo hai. Panic nahi karna; pehle requirements ko interrogate karna hai. 😎
+
+
 A product manager sends this request:
 
 > “Calculate delivery charges fairly. Nearby orders should be cheaper, large orders may get free delivery, and unavailable locations should be handled.”
@@ -492,6 +516,9 @@ Requirements analysis is a collaboration activity. Developers should expose miss
 ---
 
 ## 11. Guided practical lab — Student Result Specification
+
+Ab tumhari turn hai, engineer. Is lab mein marks se zyada important tumhari reasoning hai. Code 10 minute late likh lena; unclear requirement ko 10 din tak debug karna pad sakta hai. ☕
+
 
 **Objective:** Produce a precise specification and test plan before writing the program.
 
@@ -570,6 +597,9 @@ Submit these files in your repository or lab folder:
 ---
 
 ## 12. Coding practice — analyse before implementing
+
+Har problem ke saamne seedha code mat khol dena. Pehle 5 cheezein likho: input, output, constraints, assumptions aur edge cases. Haan, pata hai code likhne ka mann kar raha hai — patience, young developer. 😄
+
 
 For each problem, first write: inputs, outputs, constraints, assumptions and at least three edge cases. Then implement.
 
@@ -741,6 +771,9 @@ Identify the ambiguity, ask a focused clarification question, record the agreed 
 ---
 
 ## 17. Chapter completion checklist
+
+Aakhri checkpoint. Checklist ko formality samajhkar tick mat karna. Agar tum kisi point ko bina notes dekhe explain kar sakte ho aur example de sakte ho, tabhi usse mastered mano. Proud mentor moment tabhi milega. 🥹
+
 
 Mark this chapter complete only when you can:
 
