@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500">
+<rect width="900" height="500" rx="24" fill="#faf7fc"/>
+<text x="450" y="42" text-anchor="middle" font-family="Arial" font-size="24" fill="#392d4b" font-weight="bold">From request to testable specification</text>
+<g font-family="Arial" font-size="17" text-anchor="middle" fill="#30263d" stroke="#80679c" stroke-width="2">
+<rect x="310" y="75" width="280" height="54" rx="14" fill="#e8def4"/><text x="450" y="108" stroke="none">Understand the request</text>
+<path d="M450 129 V153" fill="none"/><path d="M443 146 L450 154 L457 146" fill="none"/>
+<rect x="310" y="155" width="280" height="54" rx="14" fill="#eee7f5"/><text x="450" y="188" stroke="none">Identify inputs and outputs</text>
+<path d="M450 209 V233" fill="none"/><path d="M443 226 L450 234 L457 226" fill="none"/>
+<rect x="310" y="235" width="280" height="54" rx="14" fill="#e8def4"/><text x="450" y="268" stroke="none">Extract constraints</text>
+<path d="M450 289 V313" fill="none"/><path d="M443 306 L450 314 L457 306" fill="none"/>
+<rect x="310" y="315" width="280" height="54" rx="14" fill="#eee7f5"/><text x="450" y="348" stroke="none">Clarify assumptions and edge cases</text>
+<path d="M450 369 V393" fill="none"/><path d="M443 386 L450 394 L457 386" fill="none"/>
+<rect x="310" y="395" width="280" height="54" rx="14" fill="#d9c9ed"/><text x="450" y="428" stroke="none" font-weight="bold">Acceptance criteria + test cases</text>
+</g></svg>
