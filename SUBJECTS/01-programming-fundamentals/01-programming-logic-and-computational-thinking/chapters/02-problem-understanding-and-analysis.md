@@ -1,570 +1,773 @@
-<div align="center">
+# Chapter 02 — Problem Understanding & Analysis
 
-# 💻 Programming Fundamentals
-
-### Your journey from "Why isn't this code working?" to "I know exactly why this code isn't working."
-
-<img src="https://img.shields.io/badge/Level-Beginner%20to%20Advanced-9b7ede?style=for-the-badge" />
-<img src="https://img.shields.io/badge/Courses-08-ec8bbd?style=for-the-badge" />
-<img src="https://img.shields.io/badge/Learning-Concepts%20%2B%20Practice-83b9a5?style=for-the-badge" />
-
-**Welcome to Programming Fundamentals!**
-
-Hey, future engineer! 💜 👋🥹💜 ✨
-
-First things first: you do NOT need to be a genius to become a programmer. 🧑‍💻
-
-You don't need to solve mathematical equations while sleeping, memorise 500 programming keywords, or communicate with your laptop telepathically. 🧑‍💻
-
-You just need curiosity, logical thinking, patience, and a willingness to break things occasionally. 🧠
-
-And trust me, you WILL break things. 🎯 That's part of the job. 💜 🙂😂💥 (And when it happens, breathe. ✨ We've got this. 😄 🫶) ☕
-
-</div>
+> **Course:** Programming Logic & Computational Thinking  
+> **Training mode:** Interactive engineering session  
+> **Learning tracks:** AKTU foundations · GATE CSE practice · Industry engineering  
+> **Chapter objective:** Before writing code, learn to turn an unclear request into a precise, testable problem.
 
 ---
 
-# 🧑‍🏫 A Message From Your Slightly Sarcastic Programming Tutor 😏☕
+## 0. Welcome to Session 02
 
-Listen, buddy. 🔍 👀 🎯
+Welcome back, engineer. 🧑‍💻 ☕ Last session, we learned to think computationally. ☕ Today we practise one of the most underrated engineering skills: **understanding the problem before attempting to solve it**. 🧠
 
-A computer is incredibly fast, incredibly obedient, and incredibly stupid. 💻 🤖💀 ✨
+A developer who starts coding after reading only the first line of a requirement is like a chef who starts cooking after hearing “make something tasty”. 📋 Confidence is high; the result is unpredictable. ☕ 😄 🎯
 
-Yes, you read that correctly. 😄
+This is a two-way session. ☕ At each **Your turn** checkpoint, pause and attempt the task before opening the hidden answer. ✨ The answers are there to give feedback, not to replace your thinking. 😄
 
-A computer will follow your instructions exactly—even when those instructions are completely ridiculous. 💻
+### Session outcomes
 
-You tell it: 🔍
+By the end, you should be able to: 🧠
 
-```text
-Make me a cup of coffee.
-```
+- Restate a problem in your own words without changing its meaning.
+- Identify inputs, expected outputs, constraints, assumptions and edge cases.
+- Separate functional requirements from non-functional requirements.
+- Detect ambiguity and ask useful clarification questions.
+- Convert a real-world request into a testable problem specification.
+- Design representative test cases before implementation.
+- Explain why problem analysis reduces defects, rework and wasted development time.
 
-It responds: 🎯
-
-```text
-ERROR: Insufficient instructions.
-```
-
-Because it doesn't know: 💜
-
-- Where is the coffee?
-- Where is the cup?
-- How much coffee?
-- Should water be heated?
-- How long should it be heated?
-- Who is going to drink it?
-
-Congratulations! ✨ You've discovered why programming exists. 🧑‍💻 😂🎉🧠 ☕
-
-**Programming is the art of converting human intentions into precise instructions that a computer can execute.**
-
-And that's exactly what we're going to learn. 🌱
-
----
-
-# 🎯 01. What Is This Subject About? 🤔✨
-
-Programming Fundamentals is the foundation of software development. 🧑‍💻
-
-It introduces the concepts, techniques, languages, and tools required to develop computer programs. 💻
-
-We'll learn how to: 🌱
-
-- Think logically and computationally.
-- Understand and break down problems.
-- Design algorithms and flowcharts.
-- Write programs using different languages.
-- Understand how programs execute.
-- Identify and fix programming errors.
-- Develop reusable and structured solutions.
-- Build small applications and practical projects.
-
-### The bigger picture
+### Session map
 
 ```mermaid
 flowchart TD
-    A["💡 Real-world Problem"] --> B["🧠 Computational Thinking"]
-    B --> C["📝 Algorithm Design"]
-    C --> D["📊 Pseudocode & Flowcharts"]
-    D --> E["💻 Programming Language"]
-    E --> F["⚙️ Program Execution"]
-    F --> G["🧪 Testing & Debugging"]
-    G --> H["🚀 Working Solution"]
+    A[Read the request] --> B[Restate the goal]
+    B --> C[Identify inputs and outputs]
+    C --> D[Extract constraints]
+    D --> E[Clarify assumptions]
+    E --> F[Find edge cases]
+    F --> G[Write acceptance criteria]
+    G --> H[Create test cases]
+    H --> I[Only then design the algorithm]
 ```
 
-Think of programming like constructing a building. 🧑‍💻 🏗️ ☕
+![Animated problem-analysis workflow](assets/problem-analysis-cycle.gif)
 
-You don't randomly throw bricks together and hope that a beautiful house appears. 🔍
-
-You need a design, materials, construction steps, and quality checks. 🎯
-
-Programming follows the same principle. 🧑‍💻
+![Problem analysis flowchart](assets/problem-analysis-flow.svg)
 
 ---
 
-# 🗺️ 02. Our Course Collection 📚💫
+## 1. What is a problem?
 
-This subject contains **8 individual courses**. 📚
+A **problem** is a situation in which we have a goal to achieve, but the steps required to reach that goal are not yet fully known. 🧠
 
-Each course teaches a different part of programming. 🧑‍💻
+A programming problem usually contains: 🧠
 
-| No. | Course | What you'll learn |
+1. **Given information** — what is already known.
+2. **Goal** — what result is required.
+3. **Rules or constraints** — what is allowed or not allowed.
+4. **Expected output** — how success should be represented.
+
+### Example
+
+“Find the largest number in a list.” 💜
+
+That sentence looks simple, but it is not a complete specification yet. ✨
+
+Questions still remain: 😄
+
+- Can the list be empty?
+- Can values be negative?
+- Can values repeat?
+- Are decimal values allowed?
+- What should happen if the input is invalid?
+- Should we return the largest value or its position?
+
+The first sentence gives us the goal. 🧠 Analysis makes the goal precise. ☕
+
+### Do not confuse these terms
+
+| Term | Meaning | Example |
 |---|---|---|
-| 01 | Programming Logic & Computational Thinking | Learn to think, analyse and design solutions before coding. |
-| 02 | C Programming | Understand structured programming, memory, pointers and low-level concepts. |
-| 03 | Python Programming | Learn readable programming, automation, scripting and general-purpose development. |
-| 04 | C++ Programming Fundamentals | Learn C++ syntax, functions, references and foundational programming concepts. |
-| 05 | Java Programming Fundamentals | Understand Java syntax, methods, arrays and foundational language features. |
-| 06 | JavaScript Programming Fundamentals | Learn the language powering interactive web applications. |
-| 07 | Problem-Solving Fundamentals | Develop independent problem-solving and logical reasoning skills. |
-| 08 | Programming Tools & Environment | Learn compilers, interpreters, editors, terminals and debugging tools. |
+| Problem | What needs to be solved | Find the largest value |
+| Specification | Precise description of expected behaviour | Input is a non-empty list of integers; return its maximum |
+| Algorithm | Finite, ordered steps to solve it | Scan values while tracking the current maximum |
+| Program | Algorithm expressed in a programming language | Python or C implementation |
+| Test case | Input plus expected result | `[4, 9, 2]` → `9` |
 
-### 🧩 Why so many languages? 🤨
-
-Because programming languages are tools. 🧑‍💻
-
-A carpenter doesn't use a hammer for absolutely everything. 🔍
-
-Similarly, a software engineer shouldn't assume that one programming language is the perfect solution for every problem. 🧑‍💻
-
-We'll understand the fundamentals first, then explore how different languages express those fundamentals. 💜
-
-**Important:** We'll avoid blindly repeating the same beginner concepts across every language. Instead, we'll identify what's common and what makes each language different.
+**Key idea:** A program can correctly implement the wrong interpretation of a problem. That is still a failed solution.
 
 ---
 
-# 🧠 03. Course 01 — Programming Logic & Computational Thinking 🌱
+## 2. Read, restate and scope the problem
 
-*Before teaching a computer, learn how to think like one.*
+Use a three-pass reading method. 🎯
 
-This is where our journey begins. ✨
+### Pass 1 — Understand the story
 
-We'll explore: 😄
+Read the complete statement once. 💜 Do not code. 💻 Identify the real-world situation and the requested outcome. 😄
 
-1. Introduction to Computational Thinking
-2. Understanding Problems
-3. Problem Decomposition
-4. Pattern Recognition
-5. Abstraction
-6. Algorithms
-7. Pseudocode
-8. Flowcharts
-9. Decision-Making Logic
-10. ☕ Iterative Thinking 🧠
-11. 🎯 Basic Mathematical & Logical Problem-Solving 🧠
-12. ✨ Algorithm Design & Problem Analysis 🧠
+### Pass 2 — Mark the important information
 
-### A small example
+Underline or note: 🧠
 
-Suppose we want to determine whether a student has passed an examination. 📝
+- Action words: calculate, count, search, sort, validate, compare.
+- Data nouns: student, marks, list, transaction, account.
+- Conditions: at least, at most, exactly, distinct, positive.
+- Limits: maximum size, range, time, memory, allowed operations.
 
-A beginner might immediately ask: 😅 🔍
+### Pass 3 — Restate the task
 
-> Which programming language should I use?
+Write one or two sentences in your own words. ☕ Preserve every condition. 🎯
 
-An engineer asks: 🧐🔧 🎯
+**Example request:**  
+“Create a program for a college that calculates a student's result from five subject marks. 💜 Each mark is out of 100. ✨ The student passes only if every subject mark is at least 33.” 😄
 
-> What are the rules? What information do I need? What conditions determine the result?
+**Restatement:**  
+“Read exactly five subject marks, validate that each is in the range 0–100, and report PASS only when all five marks are at least 33. 🧠 Otherwise report FAIL. ☕ The specification still needs to say whether invalid input should be rejected or re-entered.” 📥
 
-Let's design the logic first. 💜
+Notice the final sentence: it identifies an unanswered design decision instead of silently inventing behaviour. 💜
 
-```text
-INPUT: Student's marks
+### Your turn 1 — Restate
 
-IF marks >= 40
-    DISPLAY "PASS"
-ELSE
-    DISPLAY "FAIL"
-```
+A library wants a feature that “shows overdue books”. ✨ Write a one-sentence restatement and list three details you would clarify. 😄
 
-Visualisation: ✨
+<details>
+<summary>Show a sample answer</summary>
 
-```mermaid
-flowchart TD
-    A([Start]) --> B[/Enter Marks/]
-    B --> C{"Marks >= 40?"}
-    C -->|Yes| D["Display PASS"]
-    C -->|No| E["Display FAIL"]
-    D --> F([End])
-    E --> F
-```
+“Display books whose return deadline is earlier than the chosen reference date and which have not been returned.” 🧠
 
-Notice something? 😄 👀 ☕
+Clarify: ☕
+1. Does the feature show overdue books for one member or all members?
+2. Is the due date inclusive or does a book become overdue the following day?
+3. How are returned, lost or renewed books treated?
 
-We solved the problem without writing a single line of C, Python or Java. 🧠
-
-That's the power of computational thinking. 🧠 🧠⚡ 💜
+Other well-reasoned answers are possible. 🎯 The important thing is to expose missing rules. 💜
+</details>
 
 ---
 
-# 💻 04. Programming Languages We Will Explore 🧰
+## 3. Identify inputs, processing and outputs
 
-## 🔹 C Programming
+A useful first model is **IPO: Input → Processing → Output**. 📥
 
-C is where we'll understand what happens closer to the machine. ✨
-
-Topics include: 😄
-
-- Variables and data types
-- Operators and expressions
-- Conditional statements
-- Loops
-- Functions
-- Arrays and strings
-- Pointers
-- Structures and unions
-- Dynamic memory allocation
-- File handling
-- Preprocessor directives
-- Recursion
-
-**Tutor's warning:** Pointers are not monsters. They're just addresses. But yes, they can cause some spectacular bugs. 😂💀🫠
-
-## 🐍 Python Programming
-
-Python focuses on readable syntax and practical development. ☕
-
-Topics include: 🔍
-
-- Variables and data types
-- Operators
-- Conditions and loops
-- Functions
-- Lists, tuples, sets and dictionaries
-- Strings
-- Modules and packages
-- File handling
-- Exception handling
-- Object-oriented foundations
-
-We'll also explore practical applications such as automation and data processing. 🎯
-
-## ⚡ C++ Programming Fundamentals
-
-We'll explore: 💜
-
-- C++ syntax and program structure
-- Variables and data types
-- Operators and control flow
-- Functions
-- Arrays and strings
-- References
-- Basic memory concepts
-- Introduction to the C++ standard library
-
-Advanced object-oriented programming and data structures will be covered in their respective subjects. 🧑‍💻
-
-## ☕ Java Programming Fundamentals
-
-We'll cover: 😄
-
-- Java program structure
-- Variables and data types
-- Operators
-- Conditional statements
-- Loops
-- Methods
-- Arrays and strings
-- Basic exception handling
-- Introduction to Java's execution environment
-
-## 🌐 JavaScript Programming Fundamentals
-
-We'll learn: 🌱
-
-- JavaScript syntax
-- Variables and data types
-- Operators
-- Conditions and loops
-- Functions
-- Arrays and objects
-- Scope
-- Basic DOM manipulation
-- Browser execution basics
-
-Advanced frontend development will be explored separately. 🔍
-
----
-
-# 🧩 05. How We Will Actually Learn 🫶
-
-Reading definitions for hours and pretending to understand them is NOT learning. 🌱 😴📖 (We've all been there. 💜 No judgement. ✨ 🥲) 😄
-
-We will follow an interactive learning cycle. 🌱
-
-```mermaid
-flowchart TD
-    A["📖 Understand the Concept"] --> B["👀 Visualise It"]
-    B --> C["🧑‍🏫 Study a Practical Example"]
-    C --> D["⌨️ Write Your Own Solution"]
-    D --> E["🔍 Perform a Dry Run"]
-    E --> F["🧪 Test Different Cases"]
-    F --> G{"Does It Work?"}
-    G -->|No| H["🐛 Debug & Understand the Mistake"]
-    H --> D
-    G -->|Yes| I["🚀 Apply It to a New Problem"]
-```
-
-Every chapter will use an appropriate combination of: 🔍
-
-| Learning component | Purpose |
-|---|---|
-| 📚 Concept Explanation | Understand the actual meaning of a topic. |
-| 🧠 Intuition Building | Understand WHY something works. |
-| 🎨 Visualisation | Use diagrams, illustrations and execution traces. |
-| 🧑‍💻 Code Examples | Observe concepts in real programs. |
-| 🔬 Code Walkthrough | Understand execution line by line. |
-| 🧪 Practical Exercises | Apply knowledge independently. |
-| 🏗️ Engineering Applications | Discover how concepts are used in real systems. |
-| 🎯 Assessments | Check whether you actually understand the topic. |
-| 💬 Interview Questions | Prepare to explain concepts clearly. |
-
-### Our tutor's golden rule 🏅
-
-> Never memorise code that you don't understand. If you cannot explain what a line does, you haven't mastered it yet.
-
----
-
-# 🛠️ 06. Practical Learning & Projects 🧪🚀
-
-We won't spend the entire course staring at code editors. 📚 😤 💜
-
-We'll build things. 🛠️ 🔨😎 😄
-
-### Beginner Projects
-
-| Project | Concepts |
-|---|---|
-| 🔢 Simple Calculator | Operators, conditions, functions |
-| 🎓 Student Result Calculator | Input, validation, conditions |
-| 🏧 ATM Logic Simulator | Decisions, transactions, validation |
-| 🔐 Password Validator | Strings, conditions, Boolean logic |
-| 🎲 Number Guessing Game | Loops, conditions, random numbers |
-| 🧾 Mini Billing System | Arithmetic, input, output |
-| 📊 Marks Management System | Arrays, functions, data processing |
-
-Projects will gradually become more complex as your knowledge improves. 🚀
-
-Some projects will be implemented in multiple languages so that you can compare different approaches. 🚀
-
----
-
-# 🧪 07. Problem Bank 🧩
-
-Every course will have its own problem bank. 🧠
-
-We'll organise exercises according to difficulty. 💜
-
-| Level | Difficulty | What to expect |
+| Part | Question | Student-result example |
 |---|---|---|
-| 🟢 Level 1 | Beginner | Basic syntax and straightforward logic |
-| 🟡 Level 2 | Easy | Conditions, loops and simple calculations |
-| 🟠 Level 3 | Intermediate | Multi-step problems and combinations of concepts |
-| 🔴 Level 4 | Advanced | Complex reasoning and edge cases |
-| 🟣 Level 5 | Engineering Challenges | Practical scenarios and implementation challenges |
+| Input | What data enters the system? | Five marks |
+| Processing | What rules are applied? | Validate range; check pass threshold |
+| Output | What must the system produce? | PASS or FAIL, optionally with a reason |
 
-**No copy-paste learning!** 🙅‍♂️📋
-
-Solutions will include explanations, dry runs and alternative approaches where useful. ✨
-
----
-
-# 🏗️ 08. Real-World Engineering Connections 🌍
-
-Programming fundamentals are everywhere. 🧑‍💻
-
-| Concept | Real-world application |
-|---|---|
-| Conditions | Banking transaction validation |
-| Loops | Processing thousands of records |
-| Functions | Reusable application components |
-| Arrays | Managing collections of information |
-| Pointers | Memory management and systems programming |
-| Recursion | Tree traversal and divide-and-conquer algorithms |
-| File Handling | Reading and writing application data |
-| Debugging | Finding and fixing software defects |
-
-We'll connect theory to systems that engineers actually build. 🛠️
-
----
-
-# 🎓 09. Academic & Examination Alignment 📝
-
-Since university fundamentals matter too, we'll maintain an academic learning track. 🌱
-
-Each relevant chapter will distinguish: 🎯
-
-- **📘 Academic Theory:** Definitions, explanations and diagrams.
-- **📝 Examination Preparation:** Important questions and answer-writing practice.
-- **💻 Programming Practice:** Implementation-based questions.
-- **🏢 Industry Extension:** Concepts beyond the university syllabus.
-
-AKTU-specific syllabus topics and examination material will be identified separately rather than incorrectly labelling every additional topic as official AKTU content. 📝
-
----
-
-# 📂 10. Repository Structure 🗂️
-
-Our folder organisation will remain consistent. ✨
-
-```text
-01-programming-fundamentals/
-│
-├── README.md
-│
-├── 01-programming-logic-and-computational-thinking/
-│   ├── README.md
-│   ├── prerequisites.md
-│   ├── chapters/
-│   ├── practical-labs/
-│   └── problem-bank/
-│
-├── 02-c-programming/
-│   ├── README.md
-│   ├── prerequisites.md
-│   ├── chapters/
-│   ├── practical-labs/
-│   └── problem-bank/
-│
-├── 03-python-programming/
-│   ├── README.md
-│   ├── prerequisites.md
-│   ├── chapters/
-│   ├── practical-labs/
-│   └── problem-bank/
-│
-├── 04-cpp-programming-fundamentals/
-├── 05-java-programming-fundamentals/
-├── 06-javascript-programming-fundamentals/
-├── 07-problem-solving-fundamentals/
-├── 08-programming-tools-and-environment/
-│
-├── case-studies/
-└── assessments/
+```mermaid
+flowchart LR
+    A[Input: five marks] --> B[Validate each mark]
+    B --> C{All marks valid?}
+    C -- No --> D[Report invalid input]
+    C -- Yes --> E{Every mark >= 33?}
+    E -- Yes --> F[PASS]
+    E -- No --> G[FAIL]
 ```
 
-Each course will have its own learning documentation and practical material. 🌱
+### Input inventory
 
----
+For every input, record: 📥
 
-# 🏆 11. What Will You Be Able to Do? 💪
+- Name and meaning
+- Data type
+- Valid range or format
+- Whether it is required or optional
+- Whether it can be missing or repeated
 
-After completing this subject, you should be able to: ☕
+Example: 🧠
 
-- Understand fundamental programming concepts.
-- Think computationally and logically.
-- Design algorithms independently.
-- Implement solutions using multiple languages.
-- Understand basic memory and execution concepts.
-- Debug common programming errors.
-- Solve beginner-to-intermediate programming problems.
-- Build small functional applications.
-- Understand the foundations required for DSA and software engineering.
+| Input | Type | Validity | Required? |
+|---|---|---|---|
+| `marks` | List of integers | Exactly 5 values, each 0–100 | Yes |
+| `student_id` | String | Format defined by institution | Depends on scope |
 
-This subject is complete when you can solve problems independently—not merely when you've finished reading all the files. 🧠
+### Output inventory
 
----
+Be equally precise about outputs. 📤
 
-# 🎮 12. Interactive Learning Rules 🎲
+Weak: “Show the result.” 🎯
 
-Let's establish a few rules for our learning journey. 🌱 🤝💜 💜
+Better: “Return `PASS` if every valid mark is at least 33; otherwise return `FAIL`. 💜 For invalid marks, return an input-validation error and do not calculate a result.” 📥
 
-<details>
-<summary>🧠 Rule 01 — Think Before You Code 🤔💡</summary>
+### Your turn 2 — IPO table
 
-Before writing code, identify: ✨
-
-1. What is the problem?
-2. What inputs are required?
-3. What output is expected?
-4. What conditions must be satisfied?
-5. What could go wrong?
-
-</details>
+A food-delivery app calculates a delivery fee using distance and order value. 😄 List at least two inputs, one processing rule you would need clarified, and two possible outputs. 📥
 
 <details>
-<summary>🐛 Rule 02 — Bugs Are Learning Opportunities 😭➡️😂</summary>
+<summary>Show a sample answer</summary>
 
-When something breaks, don't immediately copy a solution from the internet. 😄
+- Inputs: delivery distance, order value, delivery location.
+- Processing clarification: Is the fee a flat amount, distance-based, or affected by free-delivery thresholds?
+- Outputs: final delivery fee; a validation or service-area message.
 
-First inspect: ☕
-
-- The expected result.
-- The actual result.
-- The input values.
-- The execution path.
-- The location of the logical mistake.
-
-A programmer who can debug independently is a valuable programmer. 🧑‍💻
-
-</details>
-
-<details>
-<summary>💬 Rule 03 — Ask Why, Not Just How 🧐</summary>
-
-Don't stop at: 🎯
-
-"How does this loop work?" 💜
-
-Also ask: ✨
-
-"Why does this loop terminate?" 🤔
-
-"Why would another approach be less efficient?" 🤔
-
-"What happens if the input is invalid?" 🔍
-
-</details>
-
-<details>
-<summary>🚀 Rule 04 — Build Something With Every Major Concept 🛠️🥳</summary>
-
-Whenever possible, connect a new concept to a small practical implementation. 🎯
-
-Knowledge becomes much easier to retain when you've actually used it. 💜
-
+The exact pricing rule cannot be assumed from the request. ☕
 </details>
 
 ---
 
-# 📊 13. Learning Progress 📈
+## 4. Constraints: the boundaries of a solution
 
-Update this section as you complete courses. 📚
+A **constraint** limits the valid inputs, acceptable solution or operating environment. 📥
 
-| Course | Status |
+Common categories: 💜
+
+| Constraint type | Example |
 |---|---|
-| 01. Programming Logic & Computational Thinking | ⬜ Not Started |
-| 02. C Programming | ⬜ Not Started |
-| 03. Python Programming | ⬜ Not Started |
-| 04. C++ Programming Fundamentals | ⬜ Not Started |
-| 05. Java Programming Fundamentals | ⬜ Not Started |
-| 06. JavaScript Programming Fundamentals | ⬜ Not Started |
-| 07. Problem-Solving Fundamentals | ⬜ Not Started |
-| 08. Programming Tools & Environment | ⬜ Not Started |
+| Input/domain | `1 ≤ n ≤ 100000` |
+| Value range | `-10^9 ≤ a[i] ≤ 10^9` |
+| Format | Date must follow `YYYY-MM-DD` |
+| Business rule | A user cannot book more than 5 active seats |
+| Performance | Search should complete within a stated response-time target |
+| Resource | Memory usage must stay within a stated limit |
+| Platform | Must run on the college's existing Linux server |
 
-**Progress:** 0 / 8 courses completed.
+### Why constraints matter
+
+Suppose a task says “sort the numbers”: ✨
+
+- If `n ≤ 20`, a simple quadratic algorithm may be acceptable.
+- If `n` can reach `10^6`, an `O(n²)` approach is generally unsuitable.
+- If values are restricted to a small range, a counting-based approach may be possible.
+
+The constraint influences algorithm selection. 📏 It is not decorative information. 🧠
+
+### Constraint checklist
+
+Before implementation, ask: ☕
+
+1. What is the minimum and maximum input size?
+2. What is the valid value range?
+3. Can values be negative, zero, duplicated or missing?
+4. Are there time or memory limits?
+5. Are there platform or business restrictions?
+
+**GATE connection:** Many algorithm questions become straightforward only after reading the input bounds. Bounds help determine whether an algorithm's time and space complexity are feasible.
 
 ---
 
-<div align="center">
+## 5. Functional and non-functional requirements
 
-## 💜 One Last Thing Before We Begin 🥹
+A **functional requirement** states what the system must do. 📋
 
-You don't have to become an expert overnight. 😄 🌙 ☕
+A **non-functional requirement (NFR)** describes a quality or operating condition under which it must do it. 📋
 
-You just have to become a little better at understanding problems every day. 🧠 🌱 🎯
+| Functional requirement | Non-functional requirement |
+|---|---|
+| A user can search for a book by title | Search results should appear within the agreed response-time target |
+| The system calculates a delivery fee | Fee calculation must be reliable and auditable |
+| A student can view marks | Only authorised users may access the result |
+| A user can reset a password | Reset tokens must be protected and expire according to policy |
 
-One concept. 💜 One program. 🧑‍💻 One bug fixed. 🐛 One more thing understood. ☕ 🧩💻✨ 🔍
+### Common NFR categories
 
-And someday, you'll look at a complicated software system and realise: 🎯
+- Performance
+- Security
+- Reliability and availability
+- Usability and accessibility
+- Maintainability
+- Scalability
+- Compatibility
+- Privacy
 
-*"Wait... I actually understand how this works."*
+An NFR should be measurable where possible. ✨
 
-That's the moment we're working towards. 💜 🫶🚀 ✨
+Weak: “The app should be fast.” 😄
 
-**Happy Coding!** 👨‍💻✨💜🎉
+Better: “For the agreed workload and test environment, 95% of search requests should complete within 500 ms.” 🧪
 
-*Remember: The computer is not wrong. It is simply following your instructions with terrifying accuracy.* 😂
+The numerical target is an example, not a universal standard. ☕ Real targets must be agreed with stakeholders and validated against the deployment environment. 🎯
 
-</div>
+### Your turn 3 — Classify
+
+Classify each statement as functional (F) or non-functional (NF): 💜
+
+1. A customer can download an invoice.
+2. The invoice page must be usable with a keyboard.
+3. An administrator can deactivate an account.
+4. Account deactivation must be recorded in an audit log.
+
+<details>
+<summary>Show answers and reasoning</summary>
+
+1. F — defines a system capability.
+2. NF — describes accessibility/usability quality.
+3. F — defines an administrator capability.
+4. Usually F as written because it requires a specific system behaviour (recording an event). The audit-log quality may also have NFRs such as retention, integrity and availability.
+
+Classification can depend on how a requirement is decomposed. 📋 Explain your reasoning, not just the label. 😄
+</details>
+
+---
+
+## 6. Ambiguity, assumptions and clarification
+
+An **ambiguous requirement** has more than one reasonable interpretation. 📋
+
+Examples: ☕
+
+- “Show recent orders.” Recent means last 7 days, last 30 days or latest 10?
+- “Allow large files.” How large?
+- “Calculate average marks.” Arithmetic mean? Include absent subjects? Ignore invalid marks?
+- “Send a reminder before the deadline.” How long before, and in which time zone?
+
+### The clarification loop
+
+```mermaid
+flowchart TD
+    A[Requirement received] --> B[Identify unclear terms]
+    B --> C[Write focused questions]
+    C --> D[Ask stakeholder]
+    D --> E[Record agreed decision]
+    E --> F[Update specification and tests]
+```
+
+### Assumption log
+
+When a decision cannot be obtained immediately, document the assumption explicitly. 💡
+
+| ID | Unresolved point | Temporary assumption | Risk | Owner/status |
+|---|---|---|---|---|
+| A-01 | Meaning of recent | Latest 10 orders | Medium | Confirm with product owner |
+| A-02 | Empty search query | Show validation message | Low | Proposed |
+
+Do not hide assumptions inside code. 💻 Hidden assumptions become unexpected behaviour. 💡
+
+### Asking better questions
+
+Weak: “What do you mean?” 😄
+
+Better: 🧠
+- “Should ‘recent’ mean the latest 10 records or records from the last 30 days?”
+- “Should an order exactly at the minimum value qualify for the discount?”
+- “If a user submits the form twice, should the second submission create another record?”
+
+Good clarification questions are specific, neutral and answerable. ☕
+
+---
+
+## 7. Edge cases and boundary analysis
+
+An **edge case** is an unusual, extreme or boundary situation that may expose a defect. 🔍
+
+For a function that accepts marks from 0 to 100: 💜
+
+| Case | Example | Expected behaviour |
+|---|---:|---|
+| Minimum valid | 0 | Accept |
+| Maximum valid | 100 | Accept |
+| Just below minimum | -1 | Reject |
+| Just above maximum | 101 | Reject |
+| Missing input | No mark supplied | Reject or request input |
+| Wrong type | `"eighty"` | Reject |
+| Boundary pass | 33 | Pass that subject |
+| Just below pass | 32 | Fail that subject |
+
+### Boundary-value analysis
+
+For a valid range `[min, max]`, useful tests often include: 🧪
+
+- `min`
+- `min - 1`
+- `min + 1`
+- `max - 1`
+- `max`
+- `max + 1`
+
+This is a test-design technique, not a guarantee that these are the only cases required. 🧪
+
+### Other edge-case families
+
+- Empty collection
+- One-element collection
+- Duplicate values
+- Negative and zero values
+- Very large values
+- Invalid formats
+- Missing fields
+- Repeated requests
+- Network interruption or partial failure
+- Time-zone and date-boundary behaviour
+
+### Your turn 4 — Find edge cases
+
+A function accepts an integer age from 18 through 60, inclusive. 🧠 Write six test values that cover both boundaries and invalid neighbours. 🧪
+
+<details>
+<summary>Show a sample test set</summary>
+
+`17, 18, 19, 59, 60, 61` 🎯
+
+Expected: 18 and 60 are valid; 17 and 61 are invalid. 💜 The values 19 and 59 test just inside the boundaries. 🧪
+</details>
+
+---
+
+## 8. Convert requirements into acceptance criteria
+
+An **acceptance criterion** is a condition that must be satisfied for a feature to be accepted. ✅
+
+A useful format is: 🧠
+
+**Given** a starting context, **when** an action occurs, **then** an observable result should follow.
+
+Example: ☕
+
+- Given five valid marks are entered,
+- when every mark is at least 33,
+- then the system reports `PASS`.
+
+Another: 🎯
+
+- Given one mark is 101,
+- when the result is submitted,
+- then the system reports a validation error and does not produce a pass/fail result.
+
+Acceptance criteria should be observable and testable. 🧪 Avoid words such as “nice”, “good” or “user-friendly” without measurable clarification. ✨
+
+---
+
+## 9. Build a test-case table before coding
+
+A test case connects an input situation to an expected outcome. 🧪
+
+| ID | Scenario | Input | Expected result |
+|---|---|---|---|
+| TC-01 | All subjects pass | `[45, 50, 33, 70, 80]` | PASS |
+| TC-02 | One subject below threshold | `[45, 50, 32, 70, 80]` | FAIL |
+| TC-03 | Minimum marks everywhere | `[0, 0, 0, 0, 0]` | FAIL |
+| TC-04 | Maximum marks everywhere | `[100, 100, 100, 100, 100]` | PASS |
+| TC-05 | Out-of-range value | `[45, 50, 101, 70, 80]` | Validation error |
+| TC-06 | Wrong number of marks | `[45, 50, 70]` | Validation error |
+
+A good test suite includes normal cases, boundary cases, invalid cases and cases that challenge assumptions. 🧪
+
+### Testing vocabulary
+
+- **Test input:** Data supplied to the system.
+- **Expected result:** Correct behaviour defined by the specification.
+- **Actual result:** What the implementation produces.
+- **Defect:** A difference caused by an error in the product.
+- **Regression test:** A test rerun to check that a change did not break existing behaviour.
+
+---
+
+## 10. Engineering case study — Food delivery fee
+
+A product manager sends this request: ☕
+
+> “Calculate delivery charges fairly. Nearby orders should be cheaper, large orders may get free delivery, and unavailable locations should be handled.”
+
+Do not jump into Python yet. 🎯 This is intentionally incomplete. 💜
+
+### Step A — Identify what is known
+
+- Delivery fee depends on distance.
+- Order value may affect the fee.
+- Service availability depends on location.
+
+### Step B — Identify what is missing
+
+- How is distance measured: straight-line, road distance or delivery-zone band?
+- What counts as nearby?
+- What is the free-delivery threshold?
+- Is the threshold inclusive?
+- Are taxes or surge charges included?
+- What happens outside the service area?
+- Can a promotional offer override the standard fee?
+
+### Step C — Draft a specification
+
+A possible *proposal for stakeholder approval*: ✨
+
+1. Input: destination, road distance, order subtotal and applicable promotion.
+2. Validate that the destination is serviceable.
+3. Apply the agreed distance-based fee schedule.
+4. Apply free delivery only when the approved threshold and promotion rules are satisfied.
+5. Return the fee breakdown or a clear serviceability error.
+
+This is not the final business rule. 😄 The actual fee bands and thresholds must come from the product owner. 🧠
+
+### Step D — Draft acceptance criteria
+
+- A non-serviceable destination produces a clear unavailable-location result.
+- A serviceable destination receives a fee calculated from the approved fee schedule.
+- An order exactly at the approved free-delivery threshold follows the agreed inclusive/exclusive rule.
+- The response explains the fee components.
+
+### Engineering lesson
+
+Requirements analysis is a collaboration activity. 📋 Developers should expose missing decisions, not invent business policy. 🎯
+
+---
+
+## 11. Guided practical lab — Student Result Specification
+
+**Objective:** Produce a precise specification and test plan before writing the program.
+
+### Given brief
+
+Build a console-based student result calculator. 💜 It accepts marks for five subjects, each out of 100. ✨ A student passes only when every subject mark is at least 33. 😄
+
+### Tasks
+
+1. Restate the problem.
+2. List inputs, outputs and data types.
+3. Define valid ranges and input-count constraints.
+4. Write functional requirements.
+5. Write at least two non-functional requirements.
+6. List at least five edge cases.
+7. Write four acceptance criteria.
+8. Create at least eight test cases.
+9. List unresolved questions and assumptions.
+10. 🧠 Only after completing the specification, implement the program in C or Python. ☕
+
+### Starter Python implementation
+
+This starter checks the basic rules. 🎯 Extend it with clear error handling and tests. 🧪
+
+```python
+def calculate_result(marks):
+    if len(marks) != 5:
+        raise ValueError("Exactly five marks are required.")
+
+    if any(not isinstance(mark, int) or isinstance(mark, bool)
+           for mark in marks):
+        raise ValueError("Every mark must be an integer.")
+
+    if any(mark < 0 or mark > 100 for mark in marks):
+        raise ValueError("Marks must be between 0 and 100.")
+
+    return "PASS" if all(mark >= 33 for mark in marks) else "FAIL"
+
+
+print(calculate_result([45, 50, 33, 70, 80]))
+```
+
+Expected output: 📤
+
+```text
+PASS
+```
+
+**Think like an engineer:** Should decimal marks be accepted? What about `33.5`? The current implementation rejects floats. That is a specification choice and should be confirmed, not silently changed.
+
+### Practical deliverables
+
+Submit these files in your repository or lab folder: 😄
+
+- `problem-restatement.md`
+- `requirements.md`
+- `assumptions-log.md`
+- `test-cases.md`
+- `student_result.py` or `student_result.c`
+- `README.md` explaining how to run and test the solution
+
+### Suggested review rubric
+
+| Criterion | Marks |
+|---|---:|
+| Correct restatement and scope | 10 |
+| Complete input/output analysis | 15 |
+| Constraints and assumptions | 15 |
+| Functional and non-functional requirements | 10 |
+| Edge-case coverage | 15 |
+| Acceptance criteria | 10 |
+| Test-case quality | 15 |
+| Clear implementation and documentation | 10 |
+| **Total** | **100** |
+
+---
+
+## 12. Coding practice — analyse before implementing
+
+For each problem, first write: inputs, outputs, constraints, assumptions and at least three edge cases. 🧠 Then implement. ☕
+
+### Beginner
+
+1. **Even or odd:** Given an integer, determine whether it is even or odd. Clarify how negative values are handled.
+2. **Largest of three:** Find the largest of three integers. Include ties.
+3. **Count vowels:** Given a string, count vowels. Decide how uppercase letters and spaces are handled.
+
+### Intermediate
+
+4. **Second largest distinct value:** Given an array, return the second-largest distinct value. What if fewer than two distinct values exist?
+5. **Valid password checker:** Define length, character and security rules before implementation. Do not invent a security policy.
+6. **Library fine calculator:** Identify due date, return date, grace period, fee bands and maximum fine. Ask for missing policy details.
+
+### Engineering challenge
+
+7. **Duplicate payment submission:** A user taps “Pay” twice because the screen appears frozen. Write the problem specification. Identify the risks, expected system behaviour, edge cases and acceptance criteria. Do not implement a payment system; focus on requirements and safe handling of duplicate requests.
+
+---
+
+## 13. AKTU exam preparation
+
+### Important theory questions
+
+1. Define a problem and explain the importance of problem analysis in programming.
+2. Explain the Input–Process–Output model with a suitable example.
+3. Differentiate between an algorithm, a program and a problem specification.
+4. What are constraints? Explain their role in algorithm design.
+5. Differentiate between functional and non-functional requirements.
+6. Define edge cases and explain boundary-value analysis.
+7. What is ambiguity in a problem statement? How can it be resolved?
+8. Explain how test cases are derived from requirements.
+
+### Short-answer practice
+
+**Q1.** What is the purpose of restating a problem?  
+**Answer:** To confirm the goal and conditions in precise language before designing a solution.
+
+**Q2.** Is “the application should be fast” a measurable NFR?  
+**Answer:** Not yet. It needs a defined workload, environment and response-time target.
+
+**Q3.** For an allowed range of 1 to 50 inclusive, name the two immediately invalid boundary neighbours.  
+**Answer:** 0 and 51.
+
+These are chapter practice questions, not claimed AKTU previous-year questions. 📘
+
+---
+
+## 14. GATE CSE practice
+
+Problem understanding supports GATE topics such as Programming and Data Structures, Algorithms, Discrete Mathematics and Computer Organization. 🧠 This section contains **original GATE-style practice questions**, not verified previous-year questions. 🎯
+
+### MCQ 1 — Boundary condition
+
+An integer input `x` is valid when `10 ≤ x ≤ 20`. 📥 Which value is invalid? 🧠
+
+A. ☕ 10 🎯
+B. 💜 15 ✨
+C. 😄 20 🧠
+D. ☕ 21 🎯
+
+<details>
+<summary>Reveal answer</summary>
+
+**Correct: D (21).** The interval is inclusive, so 10 and 20 are valid. 21 exceeds the upper bound.
+</details>
+
+### MSQ 2 — Test design
+
+A function accepts a non-empty array of integers. 💜 Which inputs are useful when designing tests? 🧪
+
+A. 😄 One-element array 🧠
+B. ☕ Array containing duplicate values 🎯
+C. 💜 Array containing negative values ✨
+D. 😄 Empty array, as a valid input 📥
+
+<details>
+<summary>Reveal answer</summary>
+
+**Correct: A, B and C.** They explore useful input characteristics. D is not a valid input under the stated precondition, but it can still be tested as an invalid-input/robustness test if the implementation is expected to reject it. The question asks which are useful test inputs, so D is also useful for robustness testing; however, it is not a valid-domain test. Read the wording carefully.
+</details>
+
+### NAT 3 — Test count
+
+A function accepts integers in the inclusive range `[1, 100]`. ☕ A boundary-focused test set contains: 🧪
+
+`0, 1, 2, 99, 100, 101` 💜
+
+How many values in this set are valid? ✨
+
+<details>
+<summary>Reveal answer</summary>
+
+**Answer: 4.** The valid values are 1, 2, 99 and 100.
+</details>
+
+### GATE-style reasoning prompt
+
+Why can input constraints change the choice of algorithm even when the required output remains the same? 📥
+
+<details>
+<summary>Reveal a sample explanation</summary>
+
+Constraints determine the maximum workload and value domain. 📏 An algorithm with high asymptotic time complexity may be acceptable for tiny inputs but infeasible for large inputs. 📥 Value restrictions may also enable specialised algorithms. ⚙️ Therefore, algorithm selection must consider input bounds and resource limits. 📥
+</details>
+
+---
+
+## 15. Debugging and code-review mindset
+
+When a solution fails, do not immediately patch the line that appears suspicious. ✨
+
+Use this sequence: 😄
+
+1. Re-read the specification.
+2. Reproduce the failure with a minimal test.
+3. Compare actual and expected behaviour.
+4. Check whether the test exposes a code defect or an unclear requirement.
+5. Fix the root cause.
+6. Add a regression test.
+
+### Review checklist
+
+- Does the code implement the agreed specification?
+- Are all input constraints validated?
+- Are boundary values handled?
+- Are error messages useful?
+- Are assumptions documented?
+- Are tests independent and repeatable?
+- Does the implementation reject invalid data safely?
+
+---
+
+## 16. Knowledge check — close the session
+
+Try answering before opening each reveal. 🧠
+
+<details>
+<summary>1. Why is coding before requirement analysis risky?</summary>
+
+Because the developer may implement an incorrect interpretation, overlook constraints or miss important cases. 📏 This creates defects and rework. 🎯
+</details>
+
+<details>
+<summary>2. What is the difference between a constraint and an assumption?</summary>
+
+A constraint is a rule or limit that governs the solution. 📏 An assumption is a provisional belief used when information is missing; it should be recorded and confirmed. 💡
+</details>
+
+<details>
+<summary>3. Is “user can reset password” functional or non-functional?</summary>
+
+Functional. 😄 It describes a capability. 🧠 Security and response-time expectations around the reset process are quality requirements. 📋
+</details>
+
+<details>
+<summary>4. Why test values immediately below and above a valid range?</summary>
+
+They help reveal off-by-one errors in boundary checks. 🎯
+</details>
+
+<details>
+<summary>5. What should happen when a requirement is ambiguous?</summary>
+
+Identify the ambiguity, ask a focused clarification question, record the agreed decision and update acceptance criteria and tests. 🧪
+</details>
+
+---
+
+## 17. Chapter completion checklist
+
+Mark this chapter complete only when you can: 📚
+
+- [ ] Restate an unfamiliar problem accurately.
+- [ ] Identify inputs, outputs and processing.
+- [ ] Extract domain and performance constraints.
+- [ ] Distinguish functional and non-functional requirements.
+- [ ] Record assumptions and ask clarification questions.
+- [ ] Identify edge cases and boundary values.
+- [ ] Write acceptance criteria.
+- [ ] Build a test-case table before coding.
+- [ ] Complete the Student Result Specification lab.
+- [ ] Solve at least five coding-practice problems.
+
+### Reflection — your engineering log
+
+Write short answers in your learning journal: 😄
+
+1. Which requirement did you initially assume without evidence?
+2. Which edge case changed your understanding of the problem?
+3. What would you ask a stakeholder before implementation?
+4. What will you do differently before writing code next time?
+
+### Chapter 02 complete
+
+You have practised a professional habit: **understand, clarify, specify, test — then implement.** 🧪
+
+Next session: **Chapter 03 — Problem Decomposition.** We will learn how to split a complex problem into smaller, manageable subproblems without losing the overall goal. 🧠
