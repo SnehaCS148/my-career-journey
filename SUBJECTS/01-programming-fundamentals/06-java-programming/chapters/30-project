@@ -1,0 +1,3286 @@
+
+# Chapter 30 — Java Engineering Project: Student Management System
+
+### ☕ Java Programming Fundamentals — Final Internship Day
+
+**Role:** Junior Java Software Developer  
+**Department:** Software Engineering & Backend Development  
+**Project:** Student Management System  
+**Difficulty:** Beginner → Intermediate → Engineering Challenge
+
+---
+
+# 🎯 1. Project Learning Objectives
+
+By completing this project, you will learn how to:
+
+1. Convert requirements into software features.
+2. Design a Java application.
+3. Apply Object-Oriented Programming.
+4. Create classes and objects.
+5. Implement encapsulation.
+6. Use inheritance and polymorphism.
+7. Apply abstraction and interfaces.
+8. Use collections.
+9. Use generics.
+10. Implement exception handling.
+11. Use lambda expressions.
+12. Apply Stream API.
+13. Perform file operations.
+14. Connect Java with MySQL.
+15. Implement CRUD operations.
+16. Use PreparedStatement.
+17. Handle database transactions.
+18. Validate user input.
+19. Organize source code into packages.
+20. Write automated tests.
+21. Debug application errors.
+22. Follow professional development practices.
+
+---
+
+# 🧸 PART A — UNDERSTANDING THE PROJECT
+
+# 2. What Are We Building?
+
+Imagine tum ek college mein software developer intern ho.
+
+College management ne tumhari company ko ek project diya hai.
+
+**Project Name:** Student Management System
+
+College wants a software application that can manage student records.
+
+Currently, college employees maintain student information manually.
+
+Problems:
+
+- Finding student records takes too much time.
+- Updating marks is difficult.
+- Duplicate student records exist.
+- Searching students is inconvenient.
+- Records are not properly organized.
+- Reports require manual calculations.
+
+Your task is to build a software solution.
+
+### Project Requirements
+
+The application must support:
+
+| No. | Feature | Description |
+|---|---|---|
+| 1 | Add Student | Register a new student |
+| 2 | View Students | Display all students |
+| 3 | Search Student | Find student by ID |
+| 4 | Update Student | Modify student information |
+| 5 | Delete Student | Remove student record |
+| 6 | Search by Department | Filter students |
+| 7 | Sort Students | Sort by name or marks |
+| 8 | Calculate Average | Calculate average marks |
+| 9 | Generate Report | Produce student report |
+| 10 | Save Records | Persist student information |
+| 11 | Database Integration | Store records in MySQL |
+| 12 | Input Validation | Prevent invalid information |
+
+### What Will the Application Look Like?
+
+Initially, we will create a console-based application.
+
+Example:
+
+```text
+========================================
+       STUDENT MANAGEMENT SYSTEM
+========================================
+
+1. Add Student
+2. View All Students
+3. Search Student
+4. Update Student
+5. Delete Student
+6. Search by Department
+7. Sort Students
+8. Calculate Average Marks
+9. Generate Report
+10. Exit
+
+Enter your choice:
+```
+
+User enters:
+
+```text
+1
+```
+
+Application asks:
+
+```text
+Enter Student ID: 101
+
+Enter Name: Aman
+
+Enter Age: 20
+
+Enter Department: CSE
+
+Enter Marks: 90
+```
+
+Output:
+
+```text
+Student registered successfully! 🎉
+```
+
+That's our target!
+
+---
+
+# 3. Understanding Software Requirements
+
+Before writing code, software engineers understand requirements.
+
+### Functional Requirements
+
+Functional requirements describe what the application must do.
+
+Examples:
+
+- Register students.
+- Search students.
+- Update marks.
+- Delete records.
+- Generate reports.
+
+### Non-Functional Requirements
+
+Non-functional requirements describe how the application should behave.
+
+Examples:
+
+- Performance.
+- Security.
+- Reliability.
+- Maintainability.
+- Usability.
+- Scalability.
+
+### Example
+
+| Functional Requirement | Non-Functional Requirement |
+|---|---|
+| Add student | Registration should be reliable |
+| Search student | Search should be efficient |
+| Update marks | Updates should preserve data integrity |
+| Login | Credentials should be protected |
+| Generate report | Report should be accurate |
+
+**Engineering lesson:** A working program is not automatically a good software product.
+
+---
+
+# 🏗️ PART B — SOFTWARE ARCHITECTURE
+
+# 4. What Is Software Architecture?
+
+Imagine tum ek house build kar rahe ho.
+
+Kitchen, bedroom, bathroom aur living room ko random locations par nahi banate.
+
+You need a plan.
+
+Software applications also need a structure.
+
+That structure is called Software Architecture.
+
+### Definition
+
+Software Architecture describes the major components of a software system, their responsibilities and how they communicate.
+
+For our project:
+
+```text
+          USER
+           |
+           ▼
+     PRESENTATION
+         LAYER
+           |
+           ▼
+      SERVICE LAYER
+           |
+           ▼
+     REPOSITORY LAYER
+           |
+           ▼
+       JDBC / SQL
+           |
+           ▼
+        MYSQL DB
+```
+
+Let's understand each layer.
+
+### 1. Presentation Layer
+
+Responsible for interacting with users.
+
+Example:
+
+```text
+Enter Student ID:
+```
+
+### 2. Service Layer
+
+Contains application/business logic.
+
+Example:
+
+- Validate student marks.
+- Check duplicate IDs.
+- Calculate averages.
+- Enforce registration rules.
+
+### 3. Repository Layer
+
+Responsible for data access.
+
+Example:
+
+- Insert student.
+- Search student.
+- Update student.
+- Delete student.
+
+### 4. Database Layer
+
+Stores persistent information.
+
+Example:
+
+```text
+MySQL
+```
+
+### Why Separate Layers?
+
+Imagine everything is written inside one giant `Main.java`.
+
+After 5,000 lines:
+
+Developer: "Where is the delete method?"
+
+You: "Search kar lo bhai!" 😂
+
+Separation makes code easier to:
+
+- Understand.
+- Test.
+- Maintain.
+- Debug.
+- Extend.
+
+---
+
+# 5. Project Folder Structure
+
+We will use Maven for dependency management.
+
+Our project:
+
+```text
+StudentManagementSystem/
+│
+├── pom.xml
+│
+├── src/
+│   │
+│   ├── main/
+│   │   │
+│   │   ├── java/
+│   │   │   │
+│   │   │   └── com/
+│   │   │       └── college/
+│   │   │           └── sms/
+│   │   │
+│   │   │               ├── Main.java
+│   │   │               │
+│   │   │               ├── model/
+│   │   │               │   ├── Person.java
+│   │   │               │   └── Student.java
+│   │   │               │
+│   │   │               ├── repository/
+│   │   │               │   ├── StudentRepository.java
+│   │   │               │   └── JdbcStudentRepository.java
+│   │   │               │
+│   │   │               ├── service/
+│   │   │               │   └── StudentService.java
+│   │   │               │
+│   │   │               ├── exception/
+│   │   │               │   └── StudentNotFoundException.java
+│   │   │               │
+│   │   │               ├── config/
+│   │   │               │   └── DatabaseConfig.java
+│   │   │               │
+│   │   │               └── ui/
+│   │   │                   └── StudentConsole.java
+│   │   │
+│   │   └── resources/
+│   │       └── schema.sql
+│   │
+│   └── test/
+│       └── java/
+│
+└── README.md
+```
+
+### Understanding Packages
+
+Packages organize related Java classes.
+
+Example:
+
+```java
+package com.college.sms.model;
+```
+
+This declares the package of a Java class.
+
+### Important
+
+The directory structure should correspond to the package name.
+
+For example:
+
+```text
+com/college/sms/model/Student.java
+```
+
+---
+
+# 🧩 PART C — DESIGNING OUR DATABASE
+
+# 6. Database Design
+
+We will use MySQL.
+
+Our database name:
+
+```sql
+CREATE DATABASE CollegeDB;
+
+USE CollegeDB;
+```
+
+### Student Table
+
+```sql
+CREATE TABLE Students (
+
+    student_id INT PRIMARY KEY,
+
+    name VARCHAR(100) NOT NULL,
+
+    age INT NOT NULL,
+
+    department VARCHAR(50) NOT NULL,
+
+    email VARCHAR(150) UNIQUE,
+
+    marks DECIMAL(5,2) NOT NULL,
+
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    CHECK (age >= 16),
+
+    CHECK (marks >= 0 AND marks <= 100)
+
+);
+```
+
+### Understanding the Structure
+
+| Column | Data Type | Purpose |
+|---|---|---|
+| student_id | INT | Unique ID |
+| name | VARCHAR(100) | Student name |
+| age | INT | Student age |
+| department | VARCHAR(50) | Department |
+| email | VARCHAR(150) | Email address |
+| marks | DECIMAL(5,2) | Marks |
+| created_at | TIMESTAMP | Registration timestamp |
+
+### Why DECIMAL Instead of FLOAT?
+
+Marks can be represented as decimal values.
+
+For financial calculations, DECIMAL in SQL and BigDecimal in Java are especially important because they support decimal arithmetic without binary floating-point approximation.
+
+For this project, we will also use BigDecimal to represent marks.
+
+### Insert Sample Data
+
+```sql
+INSERT INTO Students
+
+(student_id, name, age, department, email, marks)
+
+VALUES
+
+(101, 'Aman', 20, 'CSE', 'aman@example.com', 90.00),
+
+(102, 'Rahul', 21, 'ECE', 'rahul@example.com', 80.00),
+
+(103, 'Sneha', 20, 'IT', 'sneha@example.com', 95.00);
+```
+
+---
+
+# 🧱 PART D — IMPLEMENTING OBJECT-ORIENTED DESIGN
+
+# 7. Creating the Person Class
+
+A student is a type of person.
+
+Instead of repeating common information, we can create a parent class.
+
+File:
+
+```text
+model/Person.java
+```
+
+Code:
+
+```java
+package com.college.sms.model;
+
+public abstract class Person {
+
+    private String name;
+
+    private int age;
+
+    public Person(String name, int age) {
+
+        this.name = name;
+
+        this.age = age;
+
+    }
+
+    public String getName() {
+
+        return name;
+
+    }
+
+    public int getAge() {
+
+        return age;
+
+    }
+
+    public abstract void displayDetails();
+
+}
+```
+
+### Concepts Used
+
+- Class.
+- Constructor.
+- Encapsulation.
+- Abstract class.
+- Inheritance foundation.
+
+### Why Private Fields?
+
+```java
+private String name;
+```
+
+This prevents direct external modification.
+
+Access is controlled through methods.
+
+This is encapsulation.
+
+---
+
+# 8. Creating the Student Class
+
+File:
+
+```text
+model/Student.java
+```
+
+Code:
+
+```java
+package com.college.sms.model;
+
+import java.math.BigDecimal;
+
+public class Student extends Person {
+
+    private final int studentId;
+
+    private String department;
+
+    private String email;
+
+    private BigDecimal marks;
+
+    public Student(
+
+        int studentId,
+
+        String name,
+
+        int age,
+
+        String department,
+
+        String email,
+
+        BigDecimal marks
+
+    ) {
+
+        super(name, age);
+
+        this.studentId = studentId;
+
+        this.department = department;
+
+        this.email = email;
+
+        this.marks = marks;
+
+    }
+
+    public int getStudentId() {
+
+        return studentId;
+
+    }
+
+    public String getDepartment() {
+
+        return department;
+
+    }
+
+    public String getEmail() {
+
+        return email;
+
+    }
+
+    public BigDecimal getMarks() {
+
+        return marks;
+
+    }
+
+    public void setDepartment(String department) {
+
+        this.department = department;
+
+    }
+
+    public void setEmail(String email) {
+
+        this.email = email;
+
+    }
+
+    public void setMarks(BigDecimal marks) {
+
+        this.marks = marks;
+
+    }
+
+    @Override
+
+    public void displayDetails() {
+
+        System.out.println(
+            "Student ID: " + studentId
+        );
+
+        System.out.println(
+            "Name: " + getName()
+        );
+
+        System.out.println(
+            "Age: " + getAge()
+        );
+
+        System.out.println(
+            "Department: " + department
+        );
+
+        System.out.println(
+            "Email: " + email
+        );
+
+        System.out.println(
+            "Marks: " + marks
+        );
+
+    }
+
+}
+```
+
+### Understanding Inheritance
+
+```java
+public class Student extends Person
+```
+
+Student inherits common behavior from Person.
+
+### Understanding super()
+
+```java
+super(name, age);
+```
+
+This calls the parent class constructor.
+
+### Understanding final
+
+```java
+private final int studentId;
+```
+
+Once initialized, the student ID cannot be reassigned.
+
+### OOP Concepts Used
+
+| Concept | Implementation |
+|---|---|
+| Class | Student |
+| Object | Student instance |
+| Encapsulation | Private fields |
+| Inheritance | Student extends Person |
+| Abstraction | Person abstract class |
+| Polymorphism | displayDetails() overriding |
+
+---
+
+# 9. Creating a Custom Exception
+
+Imagine user searches for student ID 999.
+
+But that student doesn't exist.
+
+We should communicate this problem clearly.
+
+File:
+
+```text
+exception/StudentNotFoundException.java
+```
+
+Code:
+
+```java
+package com.college.sms.exception;
+
+public class StudentNotFoundException
+    extends RuntimeException {
+
+    public StudentNotFoundException(String message) {
+
+        super(message);
+
+    }
+
+}
+```
+
+### Why Custom Exceptions?
+
+Instead of throwing a generic exception everywhere, we create a meaningful exception.
+
+Example:
+
+```java
+throw new StudentNotFoundException(
+    "Student not found with ID: " + id
+);
+```
+
+This improves clarity.
+
+---
+
+# 🗂️ PART E — REPOSITORY DESIGN
+
+# 10. What Is Repository Pattern?
+
+Imagine service layer wants to save a student.
+
+Should it directly know all SQL queries?
+
+Not necessarily.
+
+We can create a repository that handles data access.
+
+### Definition
+
+The Repository Pattern separates data-access logic from business logic.
+
+File:
+
+```text
+repository/StudentRepository.java
+```
+
+Code:
+
+```java
+package com.college.sms.repository;
+
+import com.college.sms.model.Student;
+
+import java.util.List;
+
+import java.util.Optional;
+
+public interface StudentRepository {
+
+    void save(Student student);
+
+    List<Student> findAll();
+
+    Optional<Student> findById(int id);
+
+    boolean update(Student student);
+
+    boolean deleteById(int id);
+
+}
+```
+
+### Why Interface?
+
+We define what the repository must do, without specifying how data is stored.
+
+Possible implementations:
+
+- MySQL repository.
+- PostgreSQL repository.
+- In-memory repository.
+- File-based repository.
+
+This is abstraction.
+
+---
+
+# 11. Database Configuration
+
+File:
+
+```text
+config/DatabaseConfig.java
+```
+
+Code:
+
+```java
+package com.college.sms.config;
+
+import java.sql.Connection;
+
+import java.sql.DriverManager;
+
+import java.sql.SQLException;
+
+public final class DatabaseConfig {
+
+    private static final String URL =
+        System.getenv("DB_URL");
+
+    private static final String USER =
+        System.getenv("DB_USER");
+
+    private static final String PASSWORD =
+        System.getenv("DB_PASSWORD");
+
+
+    private DatabaseConfig() {
+
+    }
+
+
+    public static Connection getConnection()
+        throws SQLException {
+
+        if (
+            URL == null ||
+            USER == null ||
+            PASSWORD == null
+        ) {
+
+            throw new IllegalStateException(
+                "Database configuration is missing"
+            );
+
+        }
+
+        return DriverManager.getConnection(
+            URL,
+            USER,
+            PASSWORD
+        );
+
+    }
+
+}
+```
+
+### Why Environment Variables?
+
+We should not hardcode database credentials in source code.
+
+Example environment variables:
+
+```text
+DB_URL=jdbc:mysql://localhost:3306/CollegeDB
+
+DB_USER=root
+
+DB_PASSWORD=your_database_password
+```
+
+Never commit actual secrets to GitHub.
+
+### Important
+
+This basic configuration creates connections through DriverManager.
+
+For a production application, use a managed DataSource and connection pool.
+
+---
+
+# 12. Implementing JDBC Repository
+
+File:
+
+```text
+repository/JdbcStudentRepository.java
+```
+
+Code:
+
+```java
+package com.college.sms.repository;
+
+import com.college.sms.config.DatabaseConfig;
+
+import com.college.sms.model.Student;
+
+import java.math.BigDecimal;
+
+import java.sql.*;
+
+import java.util.ArrayList;
+
+import java.util.List;
+
+import java.util.Optional;
+
+
+public class JdbcStudentRepository
+    implements StudentRepository {
+
+
+    @Override
+
+    public void save(Student student) {
+
+        String sql = """
+
+            INSERT INTO Students
+
+            (
+                student_id,
+                name,
+                age,
+                department,
+                email,
+                marks
+            )
+
+            VALUES (?, ?, ?, ?, ?, ?)
+
+        """;
+
+
+        try (
+
+            Connection connection =
+                DatabaseConfig.getConnection();
+
+            PreparedStatement statement =
+                connection.prepareStatement(sql)
+
+        ) {
+
+            statement.setInt(
+                1,
+                student.getStudentId()
+            );
+
+            statement.setString(
+                2,
+                student.getName()
+            );
+
+            statement.setInt(
+                3,
+                student.getAge()
+            );
+
+            statement.setString(
+                4,
+                student.getDepartment()
+            );
+
+            statement.setString(
+                5,
+                student.getEmail()
+            );
+
+            statement.setBigDecimal(
+                6,
+                student.getMarks()
+            );
+
+
+            statement.executeUpdate();
+
+
+        } catch (SQLException e) {
+
+            throw new RuntimeException(
+                "Unable to save student",
+                e
+            );
+
+        }
+
+    }
+
+
+    @Override
+
+    public List<Student> findAll() {
+
+        String sql =
+            "SELECT * FROM Students";
+
+        List<Student> students =
+            new ArrayList<>();
+
+
+        try (
+
+            Connection connection =
+                DatabaseConfig.getConnection();
+
+            PreparedStatement statement =
+                connection.prepareStatement(sql);
+
+            ResultSet result =
+                statement.executeQuery()
+
+        ) {
+
+            while (result.next()) {
+
+                students.add(mapRow(result));
+
+            }
+
+        } catch (SQLException e) {
+
+            throw new RuntimeException(
+                "Unable to retrieve students",
+                e
+            );
+
+        }
+
+        return students;
+
+    }
+
+
+    @Override
+
+    public Optional<Student> findById(int id) {
+
+        String sql = """
+
+            SELECT *
+
+            FROM Students
+
+            WHERE student_id = ?
+
+        """;
+
+
+        try (
+
+            Connection connection =
+                DatabaseConfig.getConnection();
+
+            PreparedStatement statement =
+                connection.prepareStatement(sql)
+
+        ) {
+
+            statement.setInt(1, id);
+
+
+            try (
+                ResultSet result =
+                    statement.executeQuery()
+            ) {
+
+                if (result.next()) {
+
+                    return Optional.of(
+                        mapRow(result)
+                    );
+
+                }
+
+            }
+
+        } catch (SQLException e) {
+
+            throw new RuntimeException(
+                "Unable to find student",
+                e
+            );
+
+        }
+
+        return Optional.empty();
+
+    }
+
+
+    @Override
+
+    public boolean update(Student student) {
+
+        String sql = """
+
+            UPDATE Students
+
+            SET
+                name = ?,
+                age = ?,
+                department = ?,
+                email = ?,
+                marks = ?
+
+            WHERE student_id = ?
+
+        """;
+
+
+        try (
+
+            Connection connection =
+                DatabaseConfig.getConnection();
+
+            PreparedStatement statement =
+                connection.prepareStatement(sql)
+
+        ) {
+
+            statement.setString(
+                1,
+                student.getName()
+            );
+
+            statement.setInt(
+                2,
+                student.getAge()
+            );
+
+            statement.setString(
+                3,
+                student.getDepartment()
+            );
+
+            statement.setString(
+                4,
+                student.getEmail()
+            );
+
+            statement.setBigDecimal(
+                5,
+                student.getMarks()
+            );
+
+            statement.setInt(
+                6,
+                student.getStudentId()
+            );
+
+
+            return statement.executeUpdate() > 0;
+
+
+        } catch (SQLException e) {
+
+            throw new RuntimeException(
+                "Unable to update student",
+                e
+            );
+
+        }
+
+    }
+
+
+    @Override
+
+    public boolean deleteById(int id) {
+
+        String sql = """
+
+            DELETE FROM Students
+
+            WHERE student_id = ?
+
+        """;
+
+
+        try (
+
+            Connection connection =
+                DatabaseConfig.getConnection();
+
+            PreparedStatement statement =
+                connection.prepareStatement(sql)
+
+        ) {
+
+            statement.setInt(1, id);
+
+            return statement.executeUpdate() > 0;
+
+
+        } catch (SQLException e) {
+
+            throw new RuntimeException(
+                "Unable to delete student",
+                e
+            );
+
+        }
+
+    }
+
+
+    private Student mapRow(ResultSet result)
+        throws SQLException {
+
+        return new Student(
+
+            result.getInt("student_id"),
+
+            result.getString("name"),
+
+            result.getInt("age"),
+
+            result.getString("department"),
+
+            result.getString("email"),
+
+            result.getBigDecimal("marks")
+
+        );
+
+    }
+
+}
+```
+
+### Important Concepts
+
+**1. PreparedStatement**
+
+Protects parameter values against SQL injection.
+
+**2. ResultSet**
+
+Reads query results.
+
+**3. Optional**
+
+Represents a result that may or may not exist.
+
+**4. ArrayList**
+
+Stores retrieved students.
+
+**5. try-with-resources**
+
+Automatically closes JDBC resources.
+
+**6. mapRow()**
+
+Converts one database row into a Java object.
+
+### Important Production Note
+
+This repository is a learning implementation.
+
+It wraps SQLExceptions in RuntimeException for simplicity. A production application should use a carefully designed persistence exception hierarchy and preserve meaningful database error information.
+
+---
+
+# 🧠 PART F — SERVICE LAYER
+
+# 13. What Is Business Logic?
+
+Suppose user tries to register:
+
+```text
+Marks: 150
+```
+
+Should we insert it?
+
+No!
+
+Maximum marks are 100.
+
+This is a business rule.
+
+The service layer is responsible for enforcing such application rules.
+
+### Definition
+
+Business Logic represents the rules and operations that define how an application behaves.
+
+Examples:
+
+- Marks must be between 0 and 100.
+- Student ID must be positive.
+- Student name cannot be empty.
+- Student age must satisfy college policy.
+- Duplicate student IDs are not allowed.
+
+---
+
+# 14. Creating StudentService
+
+File:
+
+```text
+service/StudentService.java
+```
+
+Code:
+
+```java
+package com.college.sms.service;
+
+import com.college.sms.exception.StudentNotFoundException;
+
+import com.college.sms.model.Student;
+
+import com.college.sms.repository.StudentRepository;
+
+import java.math.BigDecimal;
+
+import java.util.List;
+
+import java.util.Comparator;
+
+import java.util.Optional;
+
+
+public class StudentService {
+
+    private final StudentRepository repository;
+
+
+    public StudentService(
+        StudentRepository repository
+    ) {
+
+        this.repository = repository;
+
+    }
+
+
+    // Register Student
+
+    public void registerStudent(Student student) {
+
+        validateStudent(student);
+
+        if (
+            repository.findById(
+                student.getStudentId()
+            ).isPresent()
+        ) {
+
+            throw new IllegalArgumentException(
+                "Student ID already exists"
+            );
+
+        }
+
+        repository.save(student);
+
+    }
+
+
+    // Get All Students
+
+    public List<Student> getAllStudents() {
+
+        return repository.findAll();
+
+    }
+
+
+    // Find Student
+
+    public Student getStudent(int id) {
+
+        return repository.findById(id)
+
+            .orElseThrow(
+                () -> new StudentNotFoundException(
+                    "Student not found: " + id
+                )
+            );
+
+    }
+
+
+    // Update Student
+
+    public void updateStudent(Student student) {
+
+        validateStudent(student);
+
+        boolean updated =
+            repository.update(student);
+
+        if (!updated) {
+
+            throw new StudentNotFoundException(
+                "Student not found: " +
+                student.getStudentId()
+            );
+
+        }
+
+    }
+
+
+    // Delete Student
+
+    public void deleteStudent(int id) {
+
+        boolean deleted =
+            repository.deleteById(id);
+
+        if (!deleted) {
+
+            throw new StudentNotFoundException(
+                "Student not found: " + id
+            );
+
+        }
+
+    }
+
+
+    // Search Department
+
+    public List<Student> searchByDepartment(
+        String department
+    ) {
+
+        return repository.findAll()
+
+            .stream()
+
+            .filter(student ->
+
+                student.getDepartment()
+                    .equalsIgnoreCase(department)
+
+            )
+
+            .toList();
+
+    }
+
+
+    // Sort Students by Marks
+
+    public List<Student> sortByMarks() {
+
+        return repository.findAll()
+
+            .stream()
+
+            .sorted(
+                Comparator.comparing(
+                    Student::getMarks
+                ).reversed()
+            )
+
+            .toList();
+
+    }
+
+
+    // Calculate Average Marks
+
+    public BigDecimal calculateAverageMarks() {
+
+        List<Student> students =
+            repository.findAll();
+
+        if (students.isEmpty()) {
+
+            return BigDecimal.ZERO;
+
+        }
+
+        BigDecimal total =
+            students.stream()
+
+                .map(Student::getMarks)
+
+                .reduce(
+                    BigDecimal.ZERO,
+                    BigDecimal::add
+                );
+
+        return total.divide(
+            BigDecimal.valueOf(students.size()),
+            2,
+            java.math.RoundingMode.HALF_UP
+        );
+
+    }
+
+
+    // Validate Student
+
+    private void validateStudent(Student student) {
+
+        if (student == null) {
+
+            throw new IllegalArgumentException(
+                "Student cannot be null"
+            );
+
+        }
+
+        if (
+            student.getStudentId() <= 0
+        ) {
+
+            throw new IllegalArgumentException(
+                "Student ID must be positive"
+            );
+
+        }
+
+        if (
+            student.getName() == null ||
+            student.getName().isBlank()
+        ) {
+
+            throw new IllegalArgumentException(
+                "Student name cannot be empty"
+            );
+
+        }
+
+        if (
+            student.getAge() < 16 ||
+            student.getAge() > 100
+        ) {
+
+            throw new IllegalArgumentException(
+                "Invalid student age"
+            );
+
+        }
+
+        if (
+            student.getDepartment() == null ||
+            student.getDepartment().isBlank()
+        ) {
+
+            throw new IllegalArgumentException(
+                "Department cannot be empty"
+            );
+
+        }
+
+        if (
+            student.getEmail() == null ||
+            student.getEmail().isBlank()
+        ) {
+
+            throw new IllegalArgumentException(
+                "Email cannot be empty"
+            );
+
+        }
+
+        if (
+            student.getMarks() == null ||
+            student.getMarks().compareTo(
+                BigDecimal.ZERO
+            ) < 0 ||
+            student.getMarks().compareTo(
+                BigDecimal.valueOf(100)
+            ) > 0
+        ) {
+
+            throw new IllegalArgumentException(
+                "Marks must be between 0 and 100"
+            );
+
+        }
+
+    }
+
+}
+```
+
+### Concepts Used
+
+| Concept | Usage |
+|---|---|
+| Constructor Injection | Repository passed into service |
+| Interface | StudentRepository |
+| Encapsulation | Private repository field |
+| Optional | Missing student handling |
+| Lambda | Filtering |
+| Method Reference | Student::getMarks |
+| Stream API | Search and sorting |
+| BigDecimal | Accurate decimal calculations |
+| Custom Exception | StudentNotFoundException |
+
+### Important Engineering Note
+
+This beginner-friendly service performs a separate lookup before insertion to detect duplicate IDs.
+
+That check alone cannot prevent concurrent duplicate registrations.
+
+The database primary key must remain the final authority. Production systems should handle duplicate-key violations from the database correctly.
+
+Also, loading every student to search or calculate averages is acceptable for a small learning project. Larger applications should move filtering and aggregation into SQL.
+
+---
+
+# 🖥️ PART G — USER INTERFACE
+
+# 15. Creating Console Interface
+
+File:
+
+```text
+ui/StudentConsole.java
+```
+
+Code:
+
+```java
+package com.college.sms.ui;
+
+import com.college.sms.model.Student;
+
+import com.college.sms.service.StudentService;
+
+import java.math.BigDecimal;
+
+import java.util.List;
+
+import java.util.Scanner;
+
+
+public class StudentConsole {
+
+    private final StudentService service;
+
+    private final Scanner scanner;
+
+
+    public StudentConsole(
+        StudentService service
+    ) {
+
+        this.service = service;
+
+        this.scanner = new Scanner(System.in);
+
+    }
+
+
+    public void start() {
+
+        boolean running = true;
+
+        while (running) {
+
+            showMenu();
+
+            System.out.print("Enter choice: ");
+
+            String choice = scanner.nextLine().trim();
+
+            try {
+
+                switch (choice) {
+
+                    case "1" -> addStudent();
+
+                    case "2" -> viewStudents();
+
+                    case "3" -> searchStudent();
+
+                    case "4" -> updateMarks();
+
+                    case "5" -> deleteStudent();
+
+                    case "6" -> searchDepartment();
+
+                    case "7" -> sortStudents();
+
+                    case "8" -> showAverage();
+
+                    case "9" -> {
+
+                        running = false;
+
+                        System.out.println(
+                            "Thank you for using SMS!"
+                        );
+
+                    }
+
+                    default -> System.out.println(
+                        "Invalid choice!"
+                    );
+
+                }
+
+            } catch (RuntimeException e) {
+
+                System.out.println(
+                    "Error: " + e.getMessage()
+                );
+
+            }
+
+        }
+
+        scanner.close();
+
+    }
+
+
+    private void showMenu() {
+
+        System.out.println("\n==============================");
+
+        System.out.println(
+            "   STUDENT MANAGEMENT SYSTEM"
+        );
+
+        System.out.println("==============================");
+
+        System.out.println("1. Add Student");
+
+        System.out.println("2. View Students");
+
+        System.out.println("3. Search Student");
+
+        System.out.println("4. Update Marks");
+
+        System.out.println("5. Delete Student");
+
+        System.out.println("6. Search Department");
+
+        System.out.println("7. Sort Students");
+
+        System.out.println("8. Calculate Average");
+
+        System.out.println("9. Exit");
+
+    }
+
+
+    private void addStudent() {
+
+        System.out.print("Student ID: ");
+
+        int id =
+            Integer.parseInt(scanner.nextLine());
+
+        System.out.print("Name: ");
+
+        String name =
+            scanner.nextLine();
+
+        System.out.print("Age: ");
+
+        int age =
+            Integer.parseInt(scanner.nextLine());
+
+        System.out.print("Department: ");
+
+        String department =
+            scanner.nextLine();
+
+        System.out.print("Email: ");
+
+        String email =
+            scanner.nextLine();
+
+        System.out.print("Marks: ");
+
+        BigDecimal marks =
+            new BigDecimal(scanner.nextLine());
+
+        Student student = new Student(
+
+            id,
+
+            name,
+
+            age,
+
+            department,
+
+            email,
+
+            marks
+
+        );
+
+        service.registerStudent(student);
+
+        System.out.println(
+            "Student registered successfully!"
+        );
+
+    }
+
+
+    private void viewStudents() {
+
+        List<Student> students =
+            service.getAllStudents();
+
+        if (students.isEmpty()) {
+
+            System.out.println("No students found.");
+
+            return;
+
+        }
+
+        students.forEach(
+            Student::displayDetails
+        );
+
+    }
+
+
+    private void searchStudent() {
+
+        System.out.print("Enter Student ID: ");
+
+        int id =
+            Integer.parseInt(scanner.nextLine());
+
+        Student student =
+            service.getStudent(id);
+
+        student.displayDetails();
+
+    }
+
+
+    private void updateMarks() {
+
+        System.out.print("Enter Student ID: ");
+
+        int id =
+            Integer.parseInt(scanner.nextLine());
+
+        Student existing =
+            service.getStudent(id);
+
+        System.out.print("Enter new marks: ");
+
+        BigDecimal marks =
+            new BigDecimal(scanner.nextLine());
+
+        Student updated = new Student(
+
+            existing.getStudentId(),
+
+            existing.getName(),
+
+            existing.getAge(),
+
+            existing.getDepartment(),
+
+            existing.getEmail(),
+
+            marks
+
+        );
+
+        service.updateStudent(updated);
+
+        System.out.println(
+            "Marks updated successfully!"
+        );
+
+    }
+
+
+    private void deleteStudent() {
+
+        System.out.print("Enter Student ID: ");
+
+        int id =
+            Integer.parseInt(scanner.nextLine());
+
+        service.deleteStudent(id);
+
+        System.out.println(
+            "Student deleted successfully!"
+        );
+
+    }
+
+
+    private void searchDepartment() {
+
+        System.out.print("Enter Department: ");
+
+        String department =
+            scanner.nextLine();
+
+        List<Student> students =
+            service.searchByDepartment(department);
+
+        students.forEach(
+            Student::displayDetails
+        );
+
+    }
+
+
+    private void sortStudents() {
+
+        List<Student> students =
+            service.sortByMarks();
+
+        students.forEach(
+            Student::displayDetails
+        );
+
+    }
+
+
+    private void showAverage() {
+
+        System.out.println(
+
+            "Average Marks: " +
+
+            service.calculateAverageMarks()
+
+        );
+
+    }
+
+}
+```
+
+### Important
+
+This is a teaching-oriented console implementation.
+
+For a production-quality UI, improve:
+
+- Input validation.
+- Confirmation before deletion.
+- Pagination.
+- Error messages.
+- Search filters.
+- Scanner lifecycle.
+- Logging.
+- User authentication.
+
+---
+
+# 16. Main Class — Application Entry Point
+
+File:
+
+```text
+Main.java
+```
+
+Code:
+
+```java
+package com.college.sms;
+
+import com.college.sms.repository.JdbcStudentRepository;
+
+import com.college.sms.repository.StudentRepository;
+
+import com.college.sms.service.StudentService;
+
+import com.college.sms.ui.StudentConsole;
+
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        try {
+
+            StudentRepository repository =
+                new JdbcStudentRepository();
+
+            StudentService service =
+                new StudentService(repository);
+
+            StudentConsole console =
+                new StudentConsole(service);
+
+            console.start();
+
+        } catch (Exception e) {
+
+            System.err.println(
+                "Application startup failed."
+            );
+
+            e.printStackTrace();
+
+        }
+
+    }
+
+}
+```
+
+### Understanding Dependency Injection
+
+```java
+StudentService service =
+    new StudentService(repository);
+```
+
+We pass the repository into the service.
+
+This is constructor injection.
+
+The service depends on an abstraction rather than directly constructing a specific database implementation.
+
+This improves testability and flexibility.
+
+---
+
+# 🧪 PART H — MAVEN CONFIGURATION
+
+# 17. Creating pom.xml
+
+Maven manages:
+
+- Dependencies.
+- Compilation.
+- Testing.
+- Packaging.
+- Build lifecycle.
+
+File:
+
+```text
+pom.xml
+```
+
+Example:
+
+```xml
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.college</groupId>
+
+    <artifactId>student-management-system</artifactId>
+
+    <version>1.0.0</version>
+
+
+    <properties>
+
+        <maven.compiler.release>21</maven.compiler.release>
+
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+    </properties>
+
+
+    <dependencies>
+
+        <dependency>
+
+            <groupId>com.mysql</groupId>
+
+            <artifactId>mysql-connector-j</artifactId>
+
+            <version>9.5.0</version>
+
+        </dependency>
+
+
+        <dependency>
+
+            <groupId>org.junit.jupiter</groupId>
+
+            <artifactId>junit-jupiter</artifactId>
+
+            <version>5.12.2</version>
+
+            <scope>test</scope>
+
+        </dependency>
+
+
+        <dependency>
+
+            <groupId>org.mockito</groupId>
+
+            <artifactId>mockito-core</artifactId>
+
+            <version>5.17.0</version>
+
+            <scope>test</scope>
+
+        </dependency>
+
+    </dependencies>
+
+
+    <build>
+
+        <plugins>
+
+            <plugin>
+
+                <groupId>org.apache.maven.plugins</groupId>
+
+                <artifactId>maven-compiler-plugin</artifactId>
+
+                <version>3.14.1</version>
+
+            </plugin>
+
+
+            <plugin>
+
+                <groupId>org.apache.maven.plugins</groupId>
+
+                <artifactId>maven-surefire-plugin</artifactId>
+
+                <version>3.5.3</version>
+
+            </plugin>
+
+        </plugins>
+
+    </build>
+
+</project>
+```
+
+### Version Note
+
+This configuration targets Java 21.
+
+The project uses:
+
+- Text blocks.
+- Switch expressions.
+- Stream.toList().
+- Modern Java syntax.
+
+Use a compatible JDK and dependency versions. For a real deployment, verify the current stable dependency releases and security advisories.
+
+---
+
+# 🧪 PART I — TESTING
+
+# 18. What Is Software Testing?
+
+Imagine tumne student registration feature banaya.
+
+Tumne Aman ko register kiya.
+
+It worked!
+
+Does that mean the application is perfect?
+
+No! 😂
+
+What if:
+
+- ID is negative?
+- Name is empty?
+- Marks are 150?
+- Student ID already exists?
+- Database is offline?
+- Email is invalid?
+
+Testing checks whether software behaves correctly under expected and unexpected conditions.
+
+### Definition
+
+Software Testing is the process of evaluating software to identify defects and verify that requirements are satisfied.
+
+---
+
+# 19. Types of Testing
+
+| Testing Type | Purpose |
+|---|---|
+| Unit Testing | Test individual components |
+| Integration Testing | Test component interaction |
+| System Testing | Test complete application |
+| Acceptance Testing | Verify user requirements |
+| Regression Testing | Ensure changes don't break existing behavior |
+
+### Example
+
+Unit test:
+
+```text
+Student validation works correctly.
+```
+
+Integration test:
+
+```text
+Java successfully inserts student into MySQL.
+```
+
+System test:
+
+```text
+Complete application performs student registration.
+```
+
+---
+
+# 20. Writing a Unit Test
+
+Let's test our service layer.
+
+We will mock StudentRepository.
+
+File:
+
+```text
+src/test/java/com/college/sms/service/StudentServiceTest.java
+```
+
+Example:
+
+```java
+package com.college.sms.service;
+
+import com.college.sms.model.Student;
+
+import com.college.sms.repository.StudentRepository;
+
+import org.junit.jupiter.api.Test;
+
+import org.junit.jupiter.api.BeforeEach;
+
+import org.junit.jupiter.api.extension.ExtendWith;
+
+import org.mockito.Mock;
+
+import org.mockito.InjectMocks;
+
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.math.BigDecimal;
+
+import java.util.Optional;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import static org.mockito.Mockito.*;
+
+
+@ExtendWith(MockitoExtension.class)
+
+class StudentServiceTest {
+
+    @Mock
+
+    private StudentRepository repository;
+
+
+    @InjectMocks
+
+    private StudentService service;
+
+
+    @Test
+
+    void shouldRegisterValidStudent() {
+
+        Student student = new Student(
+
+            101,
+
+            "Aman",
+
+            20,
+
+            "CSE",
+
+            "aman@example.com",
+
+            new BigDecimal("90.00")
+
+        );
+
+
+        when(
+            repository.findById(101)
+        ).thenReturn(Optional.empty());
+
+
+        service.registerStudent(student);
+
+
+        verify(
+            repository
+        ).save(student);
+
+    }
+
+
+    @Test
+
+    void shouldRejectInvalidMarks() {
+
+        Student student = new Student(
+
+            102,
+
+            "Rahul",
+
+            20,
+
+            "CSE",
+
+            "rahul@example.com",
+
+            new BigDecimal("150.00")
+
+        );
+
+
+        assertThrows(
+
+            IllegalArgumentException.class,
+
+            () -> service.registerStudent(student)
+
+        );
+
+
+        verify(
+            repository,
+            never()
+        ).save(any());
+
+    }
+
+}
+```
+
+### Understanding the Test
+
+`@Mock` creates a mock repository.
+
+`@InjectMocks` injects it into StudentService.
+
+`assertThrows()` checks that invalid marks produce an exception.
+
+`verify()` checks whether a method was called.
+
+### Expected Result
+
+```text
+Tests run: 2
+
+Failures: 0
+
+Errors: 0
+
+BUILD SUCCESS
+```
+
+Actual output depends on the Maven test runner.
+
+---
+
+# 21. Testing Categories for Our Project
+
+| Test | Input | Expected Result |
+|---|---|---|
+| Valid Student | Correct details | Registration succeeds |
+| Invalid ID | -10 | Validation error |
+| Empty Name | "" | Validation error |
+| Invalid Marks | 150 | Validation error |
+| Missing Student | 999 | StudentNotFoundException |
+| Duplicate ID | Existing ID | Database rejects duplicate |
+| Database Offline | No connection | Database error handled |
+| Empty Database | No students | Empty list |
+| Valid Update | Existing ID | Update succeeds |
+| Invalid Delete | Missing ID | Not found error |
+
+---
+
+# 🐞 PART J — DEBUGGING
+
+# 22. What Is Debugging?
+
+Imagine application crash ho gaya.
+
+You stare at screen:
+
+```text
+Exception in thread "main"
+```
+
+You:
+
+"WHY ME?!" 😭
+
+Debugging is the process of identifying and fixing software defects.
+
+### Common Debugging Tools
+
+- IDE debugger.
+- Breakpoints.
+- Step Into.
+- Step Over.
+- Watch Variables.
+- Stack Trace.
+- Logging.
+
+### Example Bug
+
+```java
+int marks = 90;
+
+int percentage = marks / 0;
+```
+
+This causes:
+
+```text
+ArithmeticException
+```
+
+### Debugging Process
+
+1. Reproduce the issue.
+2. Read the error message.
+3. Identify the failing line.
+4. Inspect variables.
+5. Understand root cause.
+6. Fix the issue.
+7. Run tests again.
+
+### Professional Rule
+
+Do not fix symptoms without understanding the root cause.
+
+---
+
+# 🧰 PART K — GIT AND PROJECT DOCUMENTATION
+
+# 23. What Is Git?
+
+Git is a distributed version control system.
+
+It tracks changes in source code.
+
+Imagine tumne project ka working version bana liya.
+
+Then you make a change.
+
+Suddenly everything breaks.
+
+Without version control:
+
+"Ab kya karun?" 💀
+
+With Git:
+
+You can inspect previous versions and restore appropriate changes.
+
+### Important Commands
+
+Initialize repository:
+
+```bash
+git init
+```
+
+Check changes:
+
+```bash
+git status
+```
+
+Add files:
+
+```bash
+git add .
+```
+
+Commit:
+
+```bash
+git commit -m "Initial student management system"
+```
+
+Create branch:
+
+```bash
+git switch -c feature/student-search
+```
+
+View history:
+
+```bash
+git log --oneline
+```
+
+### Recommended Git Workflow
+
+```text
+Create Feature
+      |
+      ▼
+Write Code
+      |
+      ▼
+Run Tests
+      |
+      ▼
+Review Changes
+      |
+      ▼
+Commit
+      |
+      ▼
+Open Pull Request
+      |
+      ▼
+Code Review
+      |
+      ▼
+Merge
+```
+
+---
+
+# 24. Creating README.md
+
+Every serious GitHub project should have documentation.
+
+Example:
+
+```markdown
+# Student Management System
+
+A Java-based Student Management System using JDBC and MySQL.
+
+## Features
+
+- Add Student
+- View Students
+- Search Student
+- Update Student
+- Delete Student
+- Department Filtering
+- Marks Calculation
+- MySQL Integration
+
+## Technologies
+
+- Java 21
+- Maven
+- MySQL
+- JDBC
+- JUnit 5
+- Mockito
+
+## Architecture
+
+Presentation Layer
+Service Layer
+Repository Layer
+Database Layer
+
+## Requirements
+
+- JDK 21
+- Maven
+- MySQL Server
+
+## Setup
+
+1. Clone the repository.
+2. Create CollegeDB.
+3. Execute schema.sql.
+4. Configure DB_URL.
+5. Configure DB_USER.
+6. Configure DB_PASSWORD.
+7. Run the application.
+
+## Testing
+
+Run:
+
+mvn test
+
+## Build
+
+Run:
+
+mvn clean package
+```
+
+---
+
+# 🏢 PART L — HYPOTHETICAL INDUSTRY REALITY CHECK
+
+# 25. Industry Scenario — College Management Platform
+
+Imagine a software company has deployed this application for a college.
+
+The college has:
+
+- 25,000 students.
+- Multiple departments.
+- Thousands of records.
+- Multiple administrative users.
+
+### Hypothetical Production Incident
+
+One morning, users report:
+
+"Student registration is slow, and sometimes duplicate records appear."
+
+This is a hypothetical engineering scenario.
+
+### Investigation
+
+Potential root causes:
+
+1. Every request creates a new database connection.
+2. Duplicate-check logic is not atomic.
+3. Database queries are inefficient.
+4. Missing indexes.
+5. Too many records are loaded into memory.
+6. Concurrent requests are not handled correctly.
+7. Database connection limit is reached.
+
+### Engineering Improvements
+
+| Problem | Improvement |
+|---|---|
+| Repeated connections | Connection pooling |
+| Duplicate registrations | Database unique constraints |
+| Slow searches | Proper indexes and query optimization |
+| Large result sets | Pagination |
+| Invalid input | Service-layer validation |
+| SQL injection | PreparedStatement |
+| Complex updates | Transactions |
+| Difficult debugging | Structured logging |
+| Regression bugs | Automated testing |
+| Difficult maintenance | Layered architecture |
+
+### Example: Pagination
+
+Instead of retrieving all students:
+
+```sql
+SELECT * FROM Students;
+```
+
+Retrieve a limited page.
+
+MySQL example:
+
+```sql
+SELECT *
+FROM Students
+ORDER BY student_id
+LIMIT 20 OFFSET 0;
+```
+
+Next page:
+
+```sql
+SELECT *
+FROM Students
+ORDER BY student_id
+LIMIT 20 OFFSET 20;
+```
+
+### Career Connection
+
+This project demonstrates foundational skills used in:
+
+- Java Backend Engineering.
+- Enterprise Software Development.
+- Android Backend Integration.
+- Database Engineering.
+- Open-Source Development.
+- Software Testing.
+- API Development.
+
+---
+
+# ⚙️ PART M — IMPORTANT ENGINEERING IMPROVEMENTS
+
+# 26. Is Our Project Production-Ready?
+
+Not yet.
+
+It is an educational application with a realistic layered structure, but several production concerns remain.
+
+### 1. Authentication
+
+Currently, users can access the console without logging in.
+
+Production applications need authentication.
+
+### 2. Authorization
+
+Not every user should be allowed to delete students or change marks.
+
+Use role-based permissions.
+
+Example:
+
+```text
+ADMIN → All Operations
+
+TEACHER → View and Update Marks
+
+STUDENT → View Own Records
+```
+
+### 3. Connection Pooling
+
+Use a managed DataSource.
+
+### 4. Database Migrations
+
+Use a migration tool such as Flyway or Liquibase.
+
+This makes database schema changes trackable and repeatable.
+
+### 5. Logging
+
+Use a logging framework rather than printing everything using System.out.println().
+
+### 6. API Layer
+
+A larger application may expose REST APIs using Spring Boot.
+
+### 7. Input Validation
+
+Validate all inputs, including those received from APIs.
+
+### 8. Concurrency
+
+Handle simultaneous updates safely.
+
+### 9. Data Integrity
+
+Use database constraints and transaction boundaries.
+
+### 10. Monitoring
+
+Monitor:
+
+- Database connections.
+- Query performance.
+- Application errors.
+- Response times.
+- Resource consumption.
+
+---
+
+# 🧠 PART N — COMPLETE JAVA CONCEPT REVISION
+
+# 27. Mapping Previous Chapters to This Project
+
+This is one of the most important sections.
+
+You must understand where each Java concept is actually used.
+
+| Java Concept | Project Usage |
+|---|---|
+| Variables | Store student details |
+| Data Types | IDs, age, marks |
+| Operators | Validation and calculations |
+| Conditions | Menu selection |
+| Loops | Menu repetition |
+| Methods | Project operations |
+| Arrays | Temporary data handling |
+| Strings | Names and departments |
+| Classes | Student and Person |
+| Objects | Student instances |
+| Constructors | Initialize objects |
+| Encapsulation | Private fields |
+| Inheritance | Student extends Person |
+| Polymorphism | Method overriding |
+| Abstraction | Person and repository interface |
+| Interfaces | StudentRepository |
+| Exceptions | Invalid and missing records |
+| Generics | List<Student> |
+| Collections | ArrayList |
+| Lambda | Filtering |
+| Method References | Student::getMarks |
+| Stream API | Search and aggregation |
+| Optional | Student lookup |
+| File Handling | Report generation |
+| Serialization | Object persistence experiments |
+| JDBC | Database connectivity |
+| SQL | Data operations |
+| Transactions | Atomic database operations |
+| Multithreading | Concurrent processing concepts |
+
+### The Most Important Lesson
+
+You are no longer studying Java concepts separately.
+
+You are combining them to solve one software problem.
+
+That is software engineering.
+
+---
+
+# 🎓 PART O — INTERVIEW PREPARATION
+
+# 28. Important Beginner Interview Questions
+
+1. What is Java?
+2. What is JVM?
+3. What is JDK?
+4. What is JRE?
+5. What is OOP?
+6. Explain the four pillars of OOP.
+7. What is encapsulation?
+8. What is inheritance?
+9. What is polymorphism?
+10. What is abstraction?
+11. Difference between abstract class and interface.
+12. What is method overloading?
+13. What is method overriding?
+14. What is exception handling?
+15. Difference between checked and unchecked exceptions.
+16. What are generics?
+17. What is Collection Framework?
+18. Difference between ArrayList and LinkedList.
+19. Difference between HashMap and TreeMap.
+20. What is lambda expression?
+21. What is Stream API?
+22. What is Optional?
+23. What is file handling?
+24. What is serialization?
+25. What is JDBC?
+26. Difference between Statement and PreparedStatement.
+27. What is ResultSet?
+28. What is SQL Injection?
+29. What are ACID properties?
+30. What is connection pooling?
+
+# 29. Important Project-Based Interview Questions
+
+1. Explain your Student Management System.
+2. Why did you choose layered architecture?
+3. Why did you create a StudentRepository interface?
+4. Why did you use PreparedStatement?
+5. How do you handle missing student records?
+6. How do you validate marks?
+7. Why did you use BigDecimal?
+8. How do you prevent duplicate student IDs?
+9. How do you handle database connection failure?
+10. How would you scale the application?
+11. How would you add authentication?
+12. How would you implement pagination?
+13. How would you test the service layer?
+14. What happens if two administrators update the same student?
+15. How would you improve performance?
+
+---
+
+# 🧪 PART P — FINAL INTERNSHIP ASSIGNMENTS
+
+# 30. Beginner Challenge — Improve the Console Application
+
+Implement:
+
+1. Confirmation before deleting students.
+2. Search by name.
+3. Search by department.
+4. Sort by student ID.
+5. Sort by marks.
+6. Count students.
+7. Calculate highest marks.
+8. Calculate lowest marks.
+9. Calculate average marks.
+10. Generate a text report.
+
+**Skills Tested:**
+
+- Methods.
+- Collections.
+- Lambda.
+- Stream API.
+- File Handling.
+
+---
+
+# 31. Intermediate Challenge — Add REST API
+
+Convert the application into a backend REST API using Spring Boot.
+
+Suggested endpoints:
+
+| HTTP Method | Endpoint | Operation |
+|---|---|---|
+| GET | /students | Get all students |
+| GET | /students/{id} | Get one student |
+| POST | /students | Add student |
+| PUT | /students/{id} | Update student |
+| DELETE | /students/{id} | Delete student |
+
+Learn:
+
+- HTTP.
+- REST.
+- JSON.
+- Controllers.
+- Services.
+- Repositories.
+- Dependency Injection.
+- DTOs.
+- Validation.
+- Exception Handling.
+
+**Skills Tested:**
+
+- Java Backend.
+- API Design.
+- Architecture.
+- Database Integration.
+
+---
+
+# 32. Engineering Challenge — Production-Oriented Student Management System
+
+Build an improved version with:
+
+### Core Features
+
+- Student Registration.
+- Student Login.
+- Admin Login.
+- Role-Based Access.
+- Student Search.
+- Marks Management.
+- Department Management.
+- Report Generation.
+
+### Engineering Features
+
+- Spring Boot REST API.
+- MySQL.
+- Connection Pooling.
+- Database Migrations.
+- Authentication.
+- Authorization.
+- Input Validation.
+- Centralized Exception Handling.
+- Unit Testing.
+- Integration Testing.
+- Logging.
+- API Documentation.
+- Docker.
+- GitHub Actions CI.
+
+### Expected Architecture
+
+```text
+             CLIENT
+               |
+               ▼
+          REST CONTROLLER
+               |
+               ▼
+          SERVICE LAYER
+               |
+               ▼
+        REPOSITORY LAYER
+               |
+               ▼
+          JPA / JDBC
+               |
+               ▼
+             MYSQL
+```
+
+This is an extension challenge, not a requirement for completing the beginner Java module.
+
+---
+
+# 🏆 PART Q — FINAL JAVA PROGRAMMING FUNDAMENTALS EXAM
+
+# 33. Important 2-Mark Questions
+
+1. Define Java.
+2. What is JVM?
+3. Define JDK.
+4. Define JRE.
+5. What is Bytecode?
+6. What is a Variable?
+7. Define Data Type.
+8. What is Type Casting?
+9. What is a Method?
+10. Define Recursion.
+11. What is an Array?
+12. Define String.
+13. What is a Class?
+14. What is an Object?
+15. Define Constructor.
+16. What is Encapsulation?
+17. What is Inheritance?
+18. Define Polymorphism.
+19. What is Abstraction?
+20. What is an Interface?
+21. Define Exception.
+22. What are Generics?
+23. What is Multithreading?
+24. What is Synchronization?
+25. Define Collection.
+26. What is HashMap?
+27. Define Lambda Expression.
+28. What is Stream API?
+29. Define Serialization.
+30. What is JDBC?
+
+# 34. Important 5-Mark Questions
+
+1. Explain Java Architecture.
+2. Explain JVM, JDK and JRE.
+3. Explain primitive and reference data types.
+4. Explain type conversion.
+5. Explain conditional statements.
+6. Explain loops.
+7. Explain methods and recursion.
+8. Explain arrays.
+9. Explain String and StringBuilder.
+10. Explain classes and objects.
+11. Explain constructors.
+12. Explain encapsulation and access modifiers.
+13. Explain inheritance and method overriding.
+14. Explain runtime polymorphism.
+15. Differentiate abstract classes and interfaces.
+16. Explain exception handling.
+17. Explain generic classes and methods.
+18. Explain multithreading.
+19. Explain synchronization.
+20. Explain Java Collections Framework.
+21. Explain HashMap.
+22. Explain lambda expressions.
+23. Explain Stream API.
+24. Explain file handling.
+25. Explain serialization and deserialization.
+26. Explain JDBC architecture.
+27. Explain PreparedStatement.
+28. Explain database transactions.
+
+# 35. Important 10-Mark Questions
+
+1. Explain Java architecture with a diagram.
+2. Explain OOP principles with examples.
+3. Explain inheritance and polymorphism with Java programs.
+4. Explain abstract classes and interfaces.
+5. Explain exception handling with suitable examples.
+6. Explain generics and type safety.
+7. Explain multithreading and synchronization.
+8. Explain Java Collections Framework.
+9. Explain Map interface and HashMap.
+10. Explain lambda expressions and functional interfaces.
+11. Explain Stream API.
+12. Explain file handling using Java I/O.
+13. Explain serialization and deserialization.
+14. Explain JDBC architecture and connectivity.
+15. Explain Statement and PreparedStatement.
+16. Explain database transactions and ACID properties.
+17. Develop a Student Management System using Java and MySQL.
+
+---
+
+# 🧠 PART R — FINAL KNOWLEDGE CHECK
+
+Try answering these questions without looking at the chapter.
+
+### Project Architecture
+
+1. What is Software Architecture?
+2. What are Functional Requirements?
+3. What are Non-Functional Requirements?
+4. What is Layered Architecture?
+5. Explain Presentation Layer.
+6. Explain Service Layer.
+7. Explain Repository Layer.
+8. Why should business logic be separated from database logic?
+
+### OOP
+
+9. What is Encapsulation?
+10. Why are fields private?
+11. What is Inheritance?
+12. Why does Student extend Person?
+13. What is Abstraction?
+14. Why is StudentRepository an interface?
+15. What is Dependency Injection?
+16. Explain Constructor Injection.
+
+### Database
+
+17. What is a Primary Key?
+18. What is a Foreign Key?
+19. Why is DECIMAL used for exact decimal values?
+20. What is PreparedStatement?
+21. What is SQL Injection?
+22. Why are transactions important?
+
+### Java Engineering
+
+23. Why do we use Collections?
+24. What is Optional?
+25. How is Stream API used in this project?
+26. Why do we use custom exceptions?
+27. Why is validation important?
+28. What is Unit Testing?
+29. What is Integration Testing?
+30. What is Debugging?
+31. Why do we use Git?
+32. What is Maven?
+33. What is Connection Pooling?
+34. How would you improve this application for production?
+
+---
+
+# 🏁 36. FINAL INTERNSHIP COMPLETION CHECKLIST
+
+| Skill | Expected Ability |
+|---|---|
+| Java Fundamentals | Write basic Java programs |
+| Data Types | Select appropriate types |
+| Conditions | Implement decision-making |
+| Loops | Implement iteration |
+| Methods | Design reusable methods |
+| Arrays | Process structured data |
+| Strings | Manipulate text |
+| Classes | Design objects |
+| Constructors | Initialize objects |
+| Encapsulation | Protect object state |
+| Inheritance | Reuse common behavior |
+| Polymorphism | Implement dynamic behavior |
+| Abstraction | Design abstractions |
+| Interfaces | Define contracts |
+| Exception Handling | Handle failures |
+| Generics | Write type-safe code |
+| Multithreading | Understand concurrency |
+| Collections | Store and manage objects |
+| Lambda | Use functional programming |
+| Stream API | Process collections |
+| File Handling | Read and write files |
+| Serialization | Understand object persistence |
+| JDBC | Connect to databases |
+| SQL | Perform database operations |
+| Architecture | Organize application layers |
+| Testing | Verify application behavior |
+| Debugging | Identify and fix defects |
+| Git | Track source-code changes |
+| Documentation | Explain project setup |
+
+---
+
+# 🎉 37. CONGRATULATIONS — JAVA PROGRAMMING FUNDAMENTALS COMPLETED!
+
+You have reached the final chapter of Module 06.
+
+30 chapters.
+
+From:
+
+```java
+System.out.println("Hello World");
+```
+
+To:
+
+```java
+StudentService service =
+    new StudentService(repository);
+```
+
+What a journey! 😭🎉
+
+You started by learning how to print a message.
+
+Now you understand how to:
+
+- Design classes.
+- Build reusable components.
+- Organize packages.
+- Implement OOP.
+- Handle exceptions.
+- Work with collections.
+- Use functional programming.
+- Manage files.
+- Connect databases.
+- Execute SQL.
+- Design application layers.
+- Write tests.
+- Debug software.
+- Build a complete application.
+
+But remember:
+
+**Finishing a chapter does not automatically make you an expert.**
+
+Your understanding becomes real when you can build, debug, explain and improve software independently.
+
+---
+
+# 🧠 SENIOR ENGINEER'S FINAL MESSAGE
+
+A beginner asks:
+
+"Which Java syntax should I memorize?"
+
+A programmer asks:
+
+"How do I implement this feature?"
+
+A software engineer asks:
+
+"How should I design this system so that it remains correct, maintainable, secure and extensible?"
+
+A senior engineer asks:
+
+"What happens when this system grows, fails, receives invalid input or faces concurrent requests?"
+
+That is the transition we are trying to develop.
+
+**Programming is not just writing code. It is solving problems through code.** 🚀
+
+---
+
+# 🌟 MODULE 06 — JAVA PROGRAMMING FUNDAMENTALS
+
+## FINAL STATUS
+
+| Chapter | Topic | Status |
+|---|---|---|
+| 01 | Introduction to Java Programming | Covered |
+| 02 | Java Architecture | Covered |
+| 03 | Installation and Environment | Covered |
+| 04 | Program Structure and Execution | Covered |
+| 05 | Variables and Data Types | Covered |
+| 06 | Operators and Expressions | Covered |
+| 07 | Conditional Statements | Covered |
+| 08 | Loops | Covered |
+| 09 | Methods and Recursion | Covered |
+| 10 | Arrays | Covered |
+| 11 | Strings | Covered |
+| 12 | Varargs and Command-Line Arguments | Covered |
+| 13 | Classes and Objects | Covered |
+| 14 | Constructors and Static | Covered |
+| 15 | Encapsulation and Packages | Covered |
+| 16 | Inheritance | Covered |
+| 17 | Polymorphism | Covered |
+| 18 | Abstraction and Interfaces | Covered |
+| 19 | Final, Object and Nested Classes | Covered |
+| 20 | Exception Handling | Covered |
+| 21 | Generics | Covered |
+| 22 | Multithreading | Covered |
+| 23 | Collections Framework | Covered |
+| 24 | List, Set, Queue and Deque | Covered |
+| 25 | Map and Comparators | Covered |
+| 26 | Lambda Expressions | Covered |
+| 27 | Stream API | Covered |
+| 28 | File Handling and NIO | Covered |
+| 29 | JDBC and SQL | Covered |
+| 30 | Java Engineering Project | Covered |
+
+**Module 06: 30/30 chapters completed.** 🏆
