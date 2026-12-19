@@ -1,0 +1,3659 @@
+
+# Chapter 19 — Final Keyword, Object Class, Nested & Inner Classes
+
+### ☕ Java Programming Internship — Day 19
+
+**Role:** Junior Java Developer Intern  
+**Department:** Object-Oriented Software Engineering  
+**Level:** Beginner → Intermediate → Engineering Practice  
+**Mission:** Understand immutability-related restrictions, Java's root Object class, object methods, and different types of nested classes.
+
+---
+
+# 🎯 1. Today's Learning Objectives
+
+By the end of this chapter, you will understand:
+
+### Part A — Final Keyword 🔐
+
+1. What is the `final` keyword?
+2. Final variables.
+3. Final reference variables.
+4. Final methods.
+5. Final classes.
+6. Blank final variables.
+7. Static final constants.
+8. Final parameters.
+9. Final vs immutability.
+10. `final`, `finally` and `finalize()` differences.
+
+### Part B — Object Class 🧬
+
+11. What is the Object class?
+12. Why is Object the root class?
+13. `toString()`.
+14. `equals()`.
+15. `hashCode()`.
+16. `getClass()`.
+17. `clone()`.
+18. `wait()`, `notify()` and `notifyAll()`.
+19. `==` vs `equals()`.
+20. The equals-hashCode contract.
+
+### Part C — Nested & Inner Classes 🏗️
+
+21. What is a nested class?
+22. Static nested classes.
+23. Non-static inner classes.
+24. Member inner classes.
+25. Local inner classes.
+26. Anonymous inner classes.
+27. Accessing outer class members.
+28. Anonymous classes vs lambda expressions.
+29. Practical engineering implementation.
+
+### Internship Mission 🚀
+
+Build a secure Student Management System using final fields, Object class methods and nested classes.
+
+---
+
+# 🔐 PART A — THE FINAL KEYWORD
+
+# 🧸 2. What Is the `final` Keyword?
+
+Imagine tumhare school ka registration number hai:
+
+```text
+SCHOOL-ID: 2026-001
+```
+
+Kya school har din apna registration number change kar sakta hai?
+
+No!
+
+It should remain fixed.
+
+Java mein `final` keyword ka use kisi variable, method ya class par restrictions lagane ke liye hota hai.
+
+### Definition
+
+The `final` keyword is a non-access modifier used to restrict reassignment of variables, overriding of methods and inheritance of classes.
+
+Simple language:
+
+**`final` ka matlab hai kisi particular programming element par specified type ka restriction lagana.**
+
+Java mein `final` three major places par use hota hai:
+
+| Usage | Meaning |
+|---|---|
+| Final Variable | Cannot be reassigned after initialization |
+| Final Method | Cannot be overridden |
+| Final Class | Cannot be extended |
+
+Let's understand each one.
+
+---
+
+# 🟢 3. Final Variables
+
+### Definition
+
+A final variable is a variable that can be assigned only once.
+
+Once initialized, its value cannot be reassigned.
+
+### Example
+
+```java
+public class Main {
+
+    public static void main(String[] args) {
+
+        final int age = 20;
+
+        System.out.println(age);
+
+    }
+
+}
+```
+
+Output:
+
+```text
+20
+```
+
+Now try:
+
+```java
+final int age = 20;
+
+age = 25;
+```
+
+Compilation error!
+
+Why?
+
+Because `age` has already been initialized.
+
+Java does not allow reassignment.
+
+### Visual Explanation
+
+```text
+final int age = 20;
+
+       age
+        |
+        ▼
+       20
+
+       🔒
+
+Reassignment not allowed!
+```
+
+### Another Example
+
+```java
+final double PI = 3.14159;
+
+System.out.println(PI);
+```
+
+Output:
+
+```text
+3.14159
+```
+
+This is a suitable example of a value that should not be reassigned.
+
+### Naming Convention
+
+Java developers commonly use uppercase names with underscores for constants.
+
+Examples:
+
+```java
+MAX_USERS
+
+MIN_AGE
+
+DEFAULT_TIMEOUT
+
+DATABASE_PORT
+```
+
+This is a convention, not a language requirement.
+
+---
+
+# 🧠 4. Final Variables Must Be Initialized
+
+A final variable must receive exactly one definite assignment before it is read.
+
+### Example 1 — Initialization During Declaration
+
+```java
+final int age = 20;
+```
+
+Valid.
+
+### Example 2 — Initialization Later
+
+```java
+final int age;
+
+age = 20;
+
+System.out.println(age);
+```
+
+Valid.
+
+### Example 3 — Multiple Assignments
+
+```java
+final int age;
+
+age = 20;
+
+age = 25;
+```
+
+Compilation error.
+
+### Important
+
+The compiler checks whether the final variable is definitely assigned exactly once along the relevant execution paths.
+
+This is called **definite assignment analysis**.
+
+---
+
+# 🧩 5. Types of Final Variables
+
+Final variables can be classified according to where and how they are declared.
+
+## 5.1 Final Local Variable
+
+Declared inside a method.
+
+```java
+class Student {
+
+    void display() {
+
+        final int marks = 90;
+
+        System.out.println(marks);
+
+    }
+
+}
+```
+
+The variable cannot be reassigned after initialization.
+
+## 5.2 Final Instance Variable
+
+Belongs to an object.
+
+```java
+class Student {
+
+    final int rollNumber;
+
+    Student(int rollNumber) {
+
+        this.rollNumber = rollNumber;
+
+    }
+
+}
+```
+
+Each Student object receives its own roll number during construction.
+
+Example:
+
+```java
+Student s1 = new Student(101);
+
+Student s2 = new Student(102);
+```
+
+The final field is initialized separately for each object.
+
+## 5.3 Final Static Variable
+
+Belongs to the class rather than an individual object.
+
+```java
+class University {
+
+    static final String NAME = "AKTU";
+
+}
+```
+
+Usage:
+
+```java
+System.out.println(University.NAME);
+```
+
+Output:
+
+```text
+AKTU
+```
+
+This is commonly used for class-level constants.
+
+## 5.4 Static Final Constant
+
+A commonly used constant pattern:
+
+```java
+class AppConfig {
+
+    public static final int MAX_LOGIN_ATTEMPTS = 5;
+
+}
+```
+
+Meaning:
+
+- `public`: accessible wherever Java access rules permit.
+- `static`: associated with the class.
+- `final`: cannot be reassigned.
+- `int`: data type.
+
+---
+
+# 🧠 6. What Is a Blank Final Variable?
+
+Imagine the university gives every student a unique roll number.
+
+But the roll number is not known when the Student class is written.
+
+It becomes available when the student object is created.
+
+We can use a blank final variable.
+
+### Definition
+
+A blank final variable is a final variable declared without an initial value and initialized later at a permitted initialization point.
+
+### Example
+
+```java
+class Student {
+
+    final int rollNumber;
+
+    Student(int rollNumber) {
+
+        this.rollNumber = rollNumber;
+
+    }
+
+}
+```
+
+Main:
+
+```java
+public class Main {
+
+    public static void main(String[] args) {
+
+        Student s1 = new Student(101);
+
+        Student s2 = new Student(102);
+
+        System.out.println(s1.rollNumber);
+
+        System.out.println(s2.rollNumber);
+
+    }
+
+}
+```
+
+Output:
+
+```text
+101
+102
+```
+
+### What Happened?
+
+Student has:
+
+```java
+final int rollNumber;
+```
+
+The constructor initializes it.
+
+After initialization, the value cannot be reassigned.
+
+### Important
+
+A blank final instance field can be initialized in an appropriate constructor or instance initialization context.
+
+A blank final static field can be initialized in a static initializer.
+
+---
+
+# 🧸 7. Final Reference Variables
+
+This is a very important concept.
+
+Many beginners think:
+
+"If a reference is final, the object also becomes completely immutable."
+
+That is incorrect.
+
+Let's understand.
+
+### Example
+
+```java
+class Student {
+
+    String name;
+
+    Student(String name) {
+
+        this.name = name;
+
+    }
+
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        final Student student = new Student("Aman");
+
+        student.name = "Rahul";
+
+        System.out.println(student.name);
+
+    }
+
+}
+```
+
+Output:
+
+```text
+Rahul
+```
+
+Why is this allowed?
+
+Because:
+
+```java
+final Student student
+```
+
+prevents reassignment of the reference.
+
+It does not automatically prevent modification of the referenced object's fields.
+
+### Visual Explanation
+
+Initially:
+
+```text
+student
+   |
+   ▼
+Student Object
+name = Aman
+```
+
+After:
+
+```java
+student.name = "Rahul";
+```
+
+The reference still points to the same object.
+
+Only the object's state changed.
+
+### What Is Not Allowed?
+
+```java
+student = new Student("Sneha");
+```
+
+Compilation error.
+
+Because the final reference cannot be reassigned.
+
+### Memory Trick 🧠
+
+```text
+FINAL REFERENCE
+    |
+    ├── Cannot point to another object
+    |
+    └── Referenced object may still be mutable
+```
+
+---
+
+# 🔒 8. Final Methods
+
+Now imagine a banking application.
+
+The company has a security method:
+
+```java
+validateIdentity()
+```
+
+The company does not want subclasses to replace its implementation.
+
+Java allows us to declare a method as final.
+
+### Definition
+
+A final method is a method that cannot be overridden by subclasses.
+
+### Example
+
+```java
+class BankAccount {
+
+    final void validateAccount() {
+
+        System.out.println("Account validated");
+
+    }
+
+}
+
+class SavingsAccount extends BankAccount {
+
+    // Cannot override validateAccount()
+
+}
+```
+
+Usage:
+
+```java
+public class Main {
+
+    public static void main(String[] args) {
+
+        SavingsAccount account = new SavingsAccount();
+
+        account.validateAccount();
+
+    }
+
+}
+```
+
+Output:
+
+```text
+Account validated
+```
+
+### What Happens If We Override It?
+
+Incorrect:
+
+```java
+class SavingsAccount extends BankAccount {
+
+    @Override
+    void validateAccount() {
+
+        System.out.println("Different validation");
+
+    }
+
+}
+```
+
+Compilation error.
+
+Because `validateAccount()` is final.
+
+### Why Use Final Methods?
+
+1. Protect important inherited behavior.
+2. Prevent unwanted overriding.
+3. Preserve certain class contracts.
+4. Help maintain predictable behavior.
+
+### Important
+
+A final method can still be inherited and called by subclasses.
+
+It simply cannot be overridden.
+
+Also, a final method is not automatically private or static.
+
+---
+
+# 🏗️ 9. Final Classes
+
+Imagine Java provides a class whose inheritance is intentionally restricted.
+
+A subclass should not be allowed to extend it.
+
+Java provides final classes.
+
+### Definition
+
+A final class is a class that cannot be extended by another class.
+
+### Example
+
+```java
+final class SecurityManager {
+
+    void checkSecurity() {
+
+        System.out.println("Security checked");
+
+    }
+
+}
+```
+
+Now:
+
+```java
+class CustomSecurityManager extends SecurityManager {
+}
+```
+
+Compilation error!
+
+Because SecurityManager is final.
+
+### Real Java Example
+
+Java's String class is final.
+
+```java
+public final class String
+```
+
+This prevents subclasses from extending String.
+
+### Why Are Final Classes Useful?
+
+- Prevent unwanted inheritance.
+- Preserve implementation assumptions.
+- Support immutable class design.
+- Protect certain class behaviors.
+- Make APIs more predictable.
+
+### Important
+
+A final class can still create objects.
+
+Example:
+
+```java
+final class Student {
+}
+
+Student student = new Student();
+```
+
+Valid!
+
+Remember:
+
+**Final class cannot be inherited, but it can be instantiated.**
+
+---
+
+# ⚖️ 10. Final Variable vs Final Method vs Final Class
+
+Very important examination topic.
+
+| Final Element | Restriction |
+|---|---|
+| Final Variable | Cannot be reassigned |
+| Final Method | Cannot be overridden |
+| Final Class | Cannot be extended |
+
+### Example Summary
+
+```java
+final int age = 20;
+```
+
+Value cannot be reassigned.
+
+```java
+final void display() {
+}
+```
+
+Method cannot be overridden.
+
+```java
+final class Student {
+}
+```
+
+Class cannot be extended.
+
+---
+
+# 🧩 11. Final Parameters
+
+The `final` keyword can also be used with method parameters.
+
+### Example
+
+```java
+class Calculator {
+
+    void calculate(final int number) {
+
+        System.out.println(number);
+
+    }
+
+}
+```
+
+Here:
+
+```java
+final int number
+```
+
+means the parameter cannot be reassigned inside the method.
+
+Incorrect:
+
+```java
+void calculate(final int number) {
+
+    number = 50;
+
+}
+```
+
+Compilation error.
+
+### Why Use Final Parameters?
+
+- Prevent accidental reassignment.
+- Make method logic easier to reason about.
+- Communicate that the parameter should remain unchanged.
+
+Modern Java code does not require final on every parameter. Use it when it improves clarity or is required by a particular design.
+
+---
+
+# 🔄 12. Final vs Immutability
+
+This is a very important distinction.
+
+### What Is Immutability?
+
+An immutable object is an object whose observable state cannot change after construction.
+
+Example:
+
+```java
+String name = "Aman";
+```
+
+String objects are immutable.
+
+When you write:
+
+```java
+name = name + " Singh";
+```
+
+Java creates or uses another String value and assigns its reference to `name`.
+
+The original String object is not modified.
+
+### Is Every Final Object Immutable?
+
+No!
+
+Example:
+
+```java
+final StringBuilder builder = new StringBuilder("Hello");
+
+builder.append(" Java");
+
+System.out.println(builder);
+```
+
+Output:
+
+```text
+Hello Java
+```
+
+Why?
+
+Because StringBuilder is mutable.
+
+The final reference cannot be reassigned, but the object can be modified.
+
+### Comparison
+
+| Final Reference | Immutable Object |
+|---|---|
+| Prevents reference reassignment | Prevents observable state modification |
+| Object may still be mutable | State cannot change after construction |
+| A language-level reference restriction | A property of an object's design |
+
+### How to Design an Immutable Class
+
+A simple approach:
+
+1. Declare the class final, if inheritance is not needed.
+2. Make fields private.
+3. Make fields final.
+4. Initialize all fields through constructors.
+5. Do not provide setters.
+6. Avoid exposing mutable internal objects.
+7. Make defensive copies where necessary.
+
+### Example
+
+```java
+final class Student {
+
+    private final String name;
+
+    private final int age;
+
+    Student(String name, int age) {
+
+        this.name = name;
+
+        this.age = age;
+
+    }
+
+    public String getName() {
+
+        return name;
+
+    }
+
+    public int getAge() {
+
+        return age;
+
+    }
+
+}
+```
+
+Usage:
+
+```java
+Student student = new Student("Aman", 20);
+
+System.out.println(student.getName());
+```
+
+This class has no setters and its fields cannot be reassigned after construction.
+
+Because String is immutable and age is primitive, exposing these values through getters does not expose mutable internal state.
+
+### Engineering Note
+
+If an immutable class contains mutable objects such as Date, arrays or collections, simply declaring their references final is not enough.
+
+You may need defensive copying and immutable views.
+
+---
+
+# ⚠️ 13. Difference Between `final`, `finally` and `finalize()`
+
+This question is frequently asked in Java examinations and interviews.
+
+All three names look similar, but they are different.
+
+| `final` | `finally` | `finalize()` |
+|---|---|---|
+| Keyword | Block | Method |
+| Restricts reassignment, overriding or inheritance | Used with exception handling | Legacy garbage-collection-related cleanup hook |
+| Used with variables, methods and classes | Usually follows try/catch | Defined in Object |
+| Prevents specified changes | Executes during normal completion of the try/catch construct, subject to abrupt termination caveats | Deprecated for removal |
+
+### Example — final
+
+```java
+final int age = 20;
+```
+
+### Example — finally
+
+```java
+try {
+
+    System.out.println("Inside try");
+
+}
+finally {
+
+    System.out.println("Finally block");
+
+}
+```
+
+Output:
+
+```text
+Inside try
+Finally block
+```
+
+A finally block is normally executed when control leaves the associated try/catch construct, including through many exception and return paths. It is not guaranteed if the JVM terminates abruptly.
+
+### Example — finalize()
+
+Historically:
+
+```java
+protected void finalize() throws Throwable {
+}
+```
+
+This method was associated with finalization.
+
+However, finalization is deprecated for removal and should not be used for resource cleanup.
+
+Prefer:
+
+- try-with-resources.
+- AutoCloseable.
+- Explicit resource management.
+
+We will study exception handling and resource management in detail in Chapter 20.
+
+---
+
+# 🧬 PART B — THE OBJECT CLASS
+
+# 🧸 14. What Is the Object Class?
+
+Imagine a family tree.
+
+There is a great-grandparent at the top.
+
+Many generations come below.
+
+Java also has a fundamental parent class called:
+
+```java
+Object
+```
+
+### Definition
+
+The Object class is the root class of the Java class hierarchy.
+
+It is located in:
+
+```java
+java.lang.Object
+```
+
+Every Java class directly or indirectly inherits from Object, except that interfaces themselves are not classes.
+
+### Example
+
+```java
+class Student {
+}
+```
+
+This is conceptually equivalent to:
+
+```java
+class Student extends Object {
+}
+```
+
+You do not need to write:
+
+```java
+extends Object
+```
+
+because Java provides this inheritance automatically when no other superclass is specified.
+
+### Another Example
+
+```java
+class Person {
+}
+
+class Student extends Person {
+}
+```
+
+Inheritance hierarchy:
+
+```text
+Object
+   |
+ Person
+   |
+ Student
+```
+
+Student indirectly inherits from Object.
+
+### Important
+
+Java classes have one direct superclass.
+
+But a class can implement multiple interfaces.
+
+---
+
+# 🧠 15. Why Is Object Class Important?
+
+Object provides common methods that are available to Java classes.
+
+Some important methods are:
+
+| Method | Purpose |
+|---|---|
+| `toString()` | Returns a string representation |
+| `equals()` | Compares objects according to defined equality |
+| `hashCode()` | Returns an integer hash value |
+| `getClass()` | Returns the runtime class |
+| `clone()` | Creates a field-by-field copy when supported |
+| `wait()` | Causes the current thread to wait |
+| `notify()` | Wakes one waiting thread |
+| `notifyAll()` | Wakes all threads waiting on that object's monitor |
+
+We will study the most important ones carefully.
+
+---
+
+# 📝 16. The `toString()` Method
+
+Imagine you create a Student object.
+
+```java
+Student student = new Student();
+```
+
+Now:
+
+```java
+System.out.println(student);
+```
+
+What should Java display?
+
+If you do not override `toString()`, the inherited implementation generally produces a string containing the class name and a hash-code-related representation.
+
+It does not automatically display all your fields.
+
+### Definition
+
+The `toString()` method returns a string representation of an object.
+
+Its signature is:
+
+```java
+public String toString()
+```
+
+### Example Without Overriding
+
+```java
+class Student {
+
+    String name = "Aman";
+
+    int age = 20;
+
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Student student = new Student();
+
+        System.out.println(student);
+
+    }
+
+}
+```
+
+You may see output similar to:
+
+```text
+Student@5acf9800
+```
+
+The exact output is implementation-dependent.
+
+### Overriding toString()
+
+Let's improve it.
+
+```java
+class Student {
+
+    String name;
+
+    int age;
+
+    Student(String name, int age) {
+
+        this.name = name;
+
+        this.age = age;
+
+    }
+
+    @Override
+    public String toString() {
+
+        return "Student{name='" + name +
+               "', age=" + age + "}";
+
+    }
+
+}
+```
+
+Main:
+
+```java
+public class Main {
+
+    public static void main(String[] args) {
+
+        Student student = new Student("Aman", 20);
+
+        System.out.println(student);
+
+    }
+
+}
+```
+
+Output:
+
+```text
+Student{name='Aman', age=20}
+```
+
+### Why Is This Useful?
+
+- Debugging.
+- Logging.
+- Object inspection.
+- Better readability.
+- Testing.
+
+### Engineering Practice
+
+Avoid putting passwords, authentication tokens or other sensitive data in `toString()`.
+
+Logs can be stored or exposed in places where you did not expect.
+
+---
+
+# ⚖️ 17. The `equals()` Method
+
+Imagine two students:
+
+```text
+Student 1:
+Name = Aman
+Roll = 101
+
+Student 2:
+Name = Aman
+Roll = 101
+```
+
+Are they equal?
+
+From a student-record perspective, perhaps yes.
+
+But they are two separately created objects.
+
+Java's default `equals()` implementation in Object compares reference identity, just like `==`.
+
+We can override it to define logical equality.
+
+### Definition
+
+The `equals()` method is used to determine whether two objects are logically equal according to a class's equality rules.
+
+Signature:
+
+```java
+public boolean equals(Object obj)
+```
+
+### Example Without Overriding
+
+```java
+class Student {
+
+    int rollNumber;
+
+    Student(int rollNumber) {
+
+        this.rollNumber = rollNumber;
+
+    }
+
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Student s1 = new Student(101);
+
+        Student s2 = new Student(101);
+
+        System.out.println(s1.equals(s2));
+
+    }
+
+}
+```
+
+Output:
+
+```text
+false
+```
+
+Why?
+
+Because the two objects are different references.
+
+The default Object implementation does not compare roll numbers.
+
+### Overriding equals()
+
+```java
+import java.util.Objects;
+
+class Student {
+
+    int rollNumber;
+
+    Student(int rollNumber) {
+
+        this.rollNumber = rollNumber;
+
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+
+        if (this == obj) {
+
+            return true;
+
+        }
+
+        if (!(obj instanceof Student other)) {
+
+            return false;
+
+        }
+
+        return rollNumber == other.rollNumber;
+
+    }
+
+}
+```
+
+Main:
+
+```java
+public class Main {
+
+    public static void main(String[] args) {
+
+        Student s1 = new Student(101);
+
+        Student s2 = new Student(101);
+
+        Student s3 = new Student(102);
+
+        System.out.println(s1.equals(s2));
+
+        System.out.println(s1.equals(s3));
+
+    }
+
+}
+```
+
+Output:
+
+```text
+true
+false
+```
+
+### Explanation
+
+First:
+
+```java
+if (this == obj)
+```
+
+Checks whether both references point to the same object.
+
+Second:
+
+```java
+if (!(obj instanceof Student other))
+```
+
+Checks whether the other object is compatible with Student and creates a pattern variable.
+
+Finally:
+
+```java
+return rollNumber == other.rollNumber;
+```
+
+Compares the logical identity field.
+
+### Important
+
+The equality rules depend on the class's requirements.
+
+For Student, perhaps roll number defines identity.
+
+For another class, several fields may be needed.
+
+---
+
+# 🔍 18. Difference Between `==` and `equals()`
+
+Extremely important interview topic.
+
+| `==` | `equals()` |
+|---|---|
+| Operator | Method |
+| Compares primitive values | Can compare logical object equality |
+| For references, compares identity | Depends on implementation |
+| Cannot be overridden | Can be overridden |
+| Works with primitive types | Works with reference types |
+
+### Example With Strings
+
+```java
+String a = new String("Java");
+
+String b = new String("Java");
+
+System.out.println(a == b);
+
+System.out.println(a.equals(b));
+```
+
+Output:
+
+```text
+false
+true
+```
+
+Why?
+
+`a == b` checks whether both references point to the same object.
+
+`a.equals(b)` checks String content equality.
+
+### Memory Trick
+
+```text
+== 
+Same reference? 🔗
+
+equals()
+Same logical value? ❤️
+```
+
+Remember that `equals()` only provides logical comparison when the class implements suitable equality behavior.
+
+---
+
+# 🔐 19. The `hashCode()` Method
+
+Now imagine a library has thousands of books.
+
+You need to search quickly.
+
+Instead of comparing every book with every other book, hash-based data structures use hash values to organize objects.
+
+Java provides:
+
+```java
+hashCode()
+```
+
+### Definition
+
+The `hashCode()` method returns an integer hash value associated with an object.
+
+Signature:
+
+```java
+public int hashCode()
+```
+
+It is commonly used by:
+
+- HashMap.
+- HashSet.
+- Hashtable.
+- Other hash-based data structures.
+
+### Example
+
+```java
+class Student {
+
+    int rollNumber;
+
+    Student(int rollNumber) {
+
+        this.rollNumber = rollNumber;
+
+    }
+
+    @Override
+    public int hashCode() {
+
+        return Integer.hashCode(rollNumber);
+
+    }
+
+}
+```
+
+Usage:
+
+```java
+Student s1 = new Student(101);
+
+System.out.println(s1.hashCode());
+```
+
+Output:
+
+```text
+101
+```
+
+This example deliberately uses the roll number as the hash value.
+
+A real hash function may be more sophisticated.
+
+---
+
+# ⚖️ 20. The equals() and hashCode() Contract
+
+This is extremely important.
+
+Java defines a contract between `equals()` and `hashCode()`.
+
+### Rule 1
+
+If two objects are equal according to `equals()`, they must have the same hash code.
+
+```text
+a.equals(b) == true
+
+Therefore:
+
+a.hashCode() == b.hashCode()
+```
+
+### Rule 2
+
+If two objects have the same hash code, they are not necessarily equal.
+
+```text
+a.hashCode() == b.hashCode()
+
+Does NOT guarantee:
+
+a.equals(b) == true
+```
+
+This situation is called a hash collision.
+
+### Rule 3
+
+The hash code should remain consistent while information used in equality comparisons remains unchanged.
+
+### Example
+
+```java
+import java.util.Objects;
+
+class Student {
+
+    private final int rollNumber;
+
+    private final String name;
+
+    Student(int rollNumber, String name) {
+
+        this.rollNumber = rollNumber;
+
+        this.name = name;
+
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+
+        if (this == obj) {
+
+            return true;
+
+        }
+
+        if (!(obj instanceof Student other)) {
+
+            return false;
+
+        }
+
+        return rollNumber == other.rollNumber
+                && Objects.equals(name, other.name);
+
+    }
+
+    @Override
+    public int hashCode() {
+
+        return Objects.hash(rollNumber, name);
+
+    }
+
+}
+```
+
+Now equal Student objects produce equal hash codes.
+
+### Why Is This Important?
+
+Consider HashSet.
+
+```java
+import java.util.HashSet;
+
+HashSet<Student> students = new HashSet<>();
+
+students.add(new Student(101, "Aman"));
+
+students.add(new Student(101, "Aman"));
+
+System.out.println(students.size());
+```
+
+With the correct equals and hashCode implementation, output:
+
+```text
+1
+```
+
+Without the correct contract, hash-based collections may behave unexpectedly.
+
+### Senior Engineer's Rule
+
+Whenever you override `equals()`, you should also implement `hashCode()` consistently.
+
+---
+
+# 🧬 21. The `getClass()` Method
+
+Sometimes you need to know the runtime class of an object.
+
+Java provides:
+
+```java
+getClass()
+```
+
+### Definition
+
+The `getClass()` method returns the runtime Class object representing the actual class of an object.
+
+### Example
+
+```java
+class Animal {
+}
+
+class Dog extends Animal {
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Animal animal = new Dog();
+
+        System.out.println(animal.getClass().getName());
+
+    }
+
+}
+```
+
+Output:
+
+```text
+Dog
+```
+
+The exact fully qualified name depends on the package.
+
+### Important
+
+Reference type:
+
+```java
+Animal
+```
+
+Actual object type:
+
+```java
+Dog
+```
+
+Therefore:
+
+```java
+animal.getClass()
+```
+
+returns the runtime class Dog.
+
+### Related Method
+
+```java
+getSimpleName()
+```
+
+Example:
+
+```java
+System.out.println(animal.getClass().getSimpleName());
+```
+
+Output:
+
+```text
+Dog
+```
+
+---
+
+# 🧪 22. The `clone()` Method
+
+Imagine you have a Student object.
+
+You want another object containing a copy of its field values.
+
+Java's Object class provides:
+
+```java
+clone()
+```
+
+### Definition
+
+The `clone()` method creates and returns a field-by-field copy of an object when cloning is supported.
+
+### Important
+
+Object's `clone()` is protected.
+
+A class generally needs to implement Cloneable and expose an appropriate public clone method if it wants to support this traditional cloning mechanism.
+
+### Example
+
+```java
+class Student implements Cloneable {
+
+    int rollNumber;
+
+    String name;
+
+    Student(int rollNumber, String name) {
+
+        this.rollNumber = rollNumber;
+
+        this.name = name;
+
+    }
+
+    @Override
+    public Student clone() {
+
+        try {
+
+            return (Student) super.clone();
+
+        }
+
+        catch (CloneNotSupportedException e) {
+
+            throw new AssertionError(e);
+
+        }
+
+    }
+
+}
+```
+
+Main:
+
+```java
+public class Main {
+
+    public static void main(String[] args) {
+
+        Student s1 = new Student(101, "Aman");
+
+        Student s2 = s1.clone();
+
+        System.out.println(s1.name);
+
+        System.out.println(s2.name);
+
+    }
+
+}
+```
+
+Output:
+
+```text
+Aman
+Aman
+```
+
+### What Type of Copy Is This?
+
+This is a shallow copy.
+
+For primitive fields, values are copied.
+
+For reference fields, references are copied.
+
+Therefore, mutable referenced objects may be shared between the original and cloned objects.
+
+### Shallow Copy vs Deep Copy
+
+| Shallow Copy | Deep Copy |
+|---|---|
+| Copies top-level field values | Copies nested objects as well, according to the chosen strategy |
+| Nested references may be shared | Nested mutable state is independently copied |
+| Usually simpler | Requires more careful implementation |
+| `Object.clone()` performs a shallow field copy | Must be designed explicitly |
+
+### Engineering Advice
+
+Traditional Cloneable/clone has design limitations.
+
+Modern Java code often prefers:
+
+- Copy constructors.
+- Static factory methods.
+- Explicit copying methods.
+
+Example:
+
+```java
+Student copy = new Student(original);
+```
+
+This is often easier to understand and maintain.
+
+---
+
+# 🧵 23. wait(), notify() and notifyAll()
+
+These are methods inherited from Object.
+
+They are used in Java's monitor-based thread coordination.
+
+We will study multithreading deeply in Chapter 22.
+
+For now, understand the basic purpose.
+
+### `wait()`
+
+Causes the current thread to wait until notified or otherwise interrupted.
+
+### `notify()`
+
+Wakes one thread waiting on the object's monitor.
+
+### `notifyAll()`
+
+Wakes all threads waiting on the object's monitor.
+
+### Important Rules
+
+1. These methods must be called while the current thread owns the object's monitor.
+2. Otherwise, Java throws IllegalMonitorStateException.
+3. `wait()` releases that object's monitor while waiting.
+4. `notify()` does not immediately release the monitor.
+5. The awakened thread must compete to reacquire the monitor.
+
+### Example
+
+```java
+class SharedResource {
+
+    synchronized void waitForSignal()
+            throws InterruptedException {
+
+        System.out.println("Thread is waiting");
+
+        wait();
+
+        System.out.println("Thread resumed");
+
+    }
+
+    synchronized void sendSignal() {
+
+        notify();
+
+    }
+
+}
+```
+
+This is only an introductory illustration.
+
+A real producer-consumer implementation should generally use appropriate synchronization utilities, conditions or blocking queues.
+
+---
+
+# 🏗️ PART C — NESTED & INNER CLASSES
+
+# 🧸 24. What Is a Nested Class?
+
+Imagine a university.
+
+Inside the university, we have:
+
+- Departments.
+- Libraries.
+- Laboratories.
+- Classrooms.
+
+These are smaller organizational units inside a larger unit.
+
+Java also allows us to define a class inside another class.
+
+### Definition
+
+A nested class is a class declared inside another class or interface.
+
+### Basic Syntax
+
+```java
+class OuterClass {
+
+    class InnerClass {
+
+    }
+
+}
+```
+
+Here:
+
+- OuterClass = enclosing class.
+- InnerClass = nested class.
+
+### Why Do We Need Nested Classes?
+
+1. Better logical grouping.
+2. Encapsulation of helper classes.
+3. Improved organization.
+4. Access to enclosing class members.
+5. Better API design.
+6. Support for specialized implementation details.
+
+### Types of Nested Classes
+
+Java has two broad categories:
+
+```text
+             Nested Classes
+                   |
+          ┌────────┴────────┐
+          |                 |
+      Static Nested      Inner Classes
+         Class           (Non-static)
+                            |
+                ┌───────────┼───────────┐
+                |           |           |
+             Member       Local      Anonymous
+             Inner        Class       Class
+             Class
+```
+
+Let's understand them one by one.
+
+---
+
+# 🟢 25. Static Nested Class
+
+A static nested class is a nested class declared using the `static` keyword.
+
+### Definition
+
+A static nested class is a class declared inside another class using the static keyword.
+
+It does not require an instance of the outer class for its creation.
+
+### Example
+
+```java
+class University {
+
+    static class Department {
+
+        void display() {
+
+            System.out.println("CSE Department");
+
+        }
+
+    }
+
+}
+```
+
+Main:
+
+```java
+public class Main {
+
+    public static void main(String[] args) {
+
+        University.Department department =
+            new University.Department();
+
+        department.display();
+
+    }
+
+}
+```
+
+Output:
+
+```text
+CSE Department
+```
+
+### Important
+
+Notice:
+
+```java
+University.Department
+```
+
+The nested class is accessed using the outer class name.
+
+And:
+
+```java
+new University.Department();
+```
+
+No University object is needed.
+
+### Can a Static Nested Class Access Outer Instance Variables Directly?
+
+No.
+
+Example:
+
+```java
+class University {
+
+    int students = 5000;
+
+    static class Department {
+
+        void display() {
+
+            // System.out.println(students);
+
+        }
+
+    }
+
+}
+```
+
+The direct access is invalid because `students` belongs to a University object.
+
+A static nested class does not automatically have an enclosing University instance.
+
+### Can It Access Static Members?
+
+Yes!
+
+```java
+class University {
+
+    static String name = "AKTU";
+
+    static class Department {
+
+        void display() {
+
+            System.out.println(name);
+
+        }
+
+    }
+
+}
+```
+
+Valid.
+
+### Can It Access Private Members?
+
+Yes.
+
+A nested class can access private members of its enclosing class, subject to the required instance context.
+
+Java's access rules permit this.
+
+---
+
+# 🔵 26. Non-Static Inner Class
+
+Now imagine a specific University building.
+
+Inside that building, you have a classroom.
+
+That classroom belongs to a particular University object.
+
+This is the intuition behind a non-static inner class.
+
+### Definition
+
+A non-static inner class is a nested class that belongs to an instance of the enclosing class.
+
+It requires an enclosing outer object for creation.
+
+### Example
+
+```java
+class University {
+
+    String universityName = "AKTU";
+
+    class Department {
+
+        void display() {
+
+            System.out.println(universityName);
+
+        }
+
+    }
+
+}
+```
+
+Main:
+
+```java
+public class Main {
+
+    public static void main(String[] args) {
+
+        University university = new University();
+
+        University.Department department =
+            university.new Department();
+
+        department.display();
+
+    }
+
+}
+```
+
+Output:
+
+```text
+AKTU
+```
+
+### Important Syntax
+
+```java
+university.new Department();
+```
+
+Why?
+
+Because Department is a non-static inner class.
+
+It belongs to a particular University object.
+
+### Visual Explanation
+
+```text
+University Object
+       |
+       ├── universityName = AKTU
+       |
+       └── Department Object
+                |
+                └── Can access outer instance members
+```
+
+### Accessing Private Members
+
+A non-static inner class can access private members of its enclosing class.
+
+Example:
+
+```java
+class University {
+
+    private String secret = "Private Data";
+
+    class Department {
+
+        void show() {
+
+            System.out.println(secret);
+
+        }
+
+    }
+
+}
+```
+
+This is valid.
+
+---
+
+# ⚖️ 27. Static Nested Class vs Non-Static Inner Class
+
+Very important AKTU question.
+
+| Static Nested Class | Non-Static Inner Class |
+|---|---|
+| Declared using `static` | Declared without `static` |
+| Does not require outer instance for creation | Requires an enclosing outer instance |
+| Cannot directly access outer instance members | Can access outer instance members |
+| Can access outer static members directly | Can access outer static and instance members |
+| Created using `new Outer.Nested()` | Created using `outer.new Inner()` |
+
+### Memory Trick
+
+```text
+STATIC NESTED
+No outer object needed.
+
+
+NON-STATIC INNER
+Outer object required.
+```
+
+---
+
+# 🧠 28. Member Inner Class
+
+A member inner class is simply a non-static nested class declared directly as a member of the outer class.
+
+Example:
+
+```java
+class Car {
+
+    private String model = "Tesla";
+
+    class Engine {
+
+        void start() {
+
+            System.out.println(model + " engine started");
+
+        }
+
+    }
+
+}
+```
+
+Main:
+
+```java
+public class Main {
+
+    public static void main(String[] args) {
+
+        Car car = new Car();
+
+        Car.Engine engine = car.new Engine();
+
+        engine.start();
+
+    }
+
+}
+```
+
+Output:
+
+```text
+Tesla engine started
+```
+
+### Why Is It Useful?
+
+It is useful when an inner class logically belongs to a specific outer object.
+
+For example:
+
+- Car and Engine.
+- University and Department.
+- Account and TransactionView.
+- GUI Window and EventHandler.
+
+These are conceptual examples. Whether a nested class is the best design depends on the actual application.
+
+---
+
+# 🟡 29. Local Inner Class
+
+Now imagine you create a helper class inside a method.
+
+This class is only needed within that method.
+
+Java supports local classes.
+
+### Definition
+
+A local class is a class declared inside a method, constructor or an appropriate local block.
+
+### Example
+
+```java
+class University {
+
+    void display() {
+
+        class Department {
+
+            void show() {
+
+                System.out.println("CSE Department");
+
+            }
+
+        }
+
+        Department department = new Department();
+
+        department.show();
+
+    }
+
+}
+```
+
+Main:
+
+```java
+public class Main {
+
+    public static void main(String[] args) {
+
+        University university = new University();
+
+        university.display();
+
+    }
+
+}
+```
+
+Output:
+
+```text
+CSE Department
+```
+
+### Important
+
+The local class is accessible only within the scope where it is declared.
+
+You cannot normally instantiate it from outside that method.
+
+### Can a Local Class Access Local Variables?
+
+Yes, if those local variables are final or effectively final.
+
+Example:
+
+```java
+class University {
+
+    void display() {
+
+        String name = "AKTU";
+
+        class Department {
+
+            void show() {
+
+                System.out.println(name);
+
+            }
+
+        }
+
+        Department department = new Department();
+
+        department.show();
+
+    }
+
+}
+```
+
+Output:
+
+```text
+AKTU
+```
+
+Why is this allowed?
+
+Because `name` is not reassigned after initialization.
+
+It is effectively final.
+
+### What Does Effectively Final Mean?
+
+A variable is effectively final if it is initialized once and never reassigned, even if the `final` keyword is not written.
+
+Incorrect:
+
+```java
+String name = "AKTU";
+
+name = "Other University";
+```
+
+Now name is not effectively final.
+
+A local class cannot capture it as a local variable.
+
+---
+
+# 🟣 30. Anonymous Inner Class
+
+Now comes a funny one.
+
+Imagine you need a temporary helper class.
+
+You don't want to create a separate named class.
+
+You just want to implement something once and use it immediately.
+
+Java provides anonymous classes.
+
+### Definition
+
+An anonymous class is a local class without a declared name, created and instantiated in a single expression.
+
+### Example
+
+```java
+abstract class Animal {
+
+    abstract void sound();
+
+}
+```
+
+Main:
+
+```java
+public class Main {
+
+    public static void main(String[] args) {
+
+        Animal animal = new Animal() {
+
+            @Override
+            void sound() {
+
+                System.out.println("Dog barks");
+
+            }
+
+        };
+
+        animal.sound();
+
+    }
+
+}
+```
+
+Output:
+
+```text
+Dog barks
+```
+
+### What Happened?
+
+Normally, we might create:
+
+```java
+class Dog extends Animal {
+
+    @Override
+    void sound() {
+
+        System.out.println("Dog barks");
+
+    }
+
+}
+```
+
+But here we directly created an anonymous subclass.
+
+No explicit class name was required.
+
+### Another Example With Interface
+
+```java
+interface Greeting {
+
+    void sayHello();
+
+}
+```
+
+Usage:
+
+```java
+public class Main {
+
+    public static void main(String[] args) {
+
+        Greeting greeting = new Greeting() {
+
+            @Override
+            public void sayHello() {
+
+                System.out.println("Hello Aman!");
+
+            }
+
+        };
+
+        greeting.sayHello();
+
+    }
+
+}
+```
+
+Output:
+
+```text
+Hello Aman!
+```
+
+### Important
+
+An anonymous class:
+
+- Has no source-level declared name.
+- Is created and instantiated in one expression.
+- Can extend one class or implement one interface.
+- Can override or implement methods.
+- Can access enclosing members.
+- Can capture final or effectively final local variables.
+
+---
+
+# ⚖️ 31. Local Class vs Anonymous Class
+
+| Local Class | Anonymous Class |
+|---|---|
+| Has a declared name | No declared source-level name |
+| Declared inside a method/block | Declared and instantiated in one expression |
+| Can be instantiated multiple times within scope | Usually created for one immediate use |
+| Can declare constructors | Cannot declare an ordinary named constructor |
+| Useful for reusable local helper types | Useful for one-off specialized implementations |
+
+---
+
+# ⚡ 32. Anonymous Classes vs Lambda Expressions
+
+This is a useful connection to Chapter 26.
+
+Imagine:
+
+```java
+interface Greeting {
+
+    void sayHello();
+
+}
+```
+
+### Anonymous Class
+
+```java
+Greeting greeting = new Greeting() {
+
+    @Override
+    public void sayHello() {
+
+        System.out.println("Hello!");
+
+    }
+
+};
+```
+
+### Lambda Expression
+
+```java
+Greeting greeting = () -> {
+
+    System.out.println("Hello!");
+
+};
+```
+
+Both can implement this functional interface.
+
+### Difference
+
+| Anonymous Class | Lambda Expression |
+|---|---|
+| Can implement an interface or extend a class | Implements a functional interface |
+| Can contain additional fields and methods | Represents the functional interface's single abstract operation |
+| Has its own `this` referring to the anonymous object | `this` refers to the enclosing context |
+| More verbose | Usually shorter |
+| Can be used with non-functional interfaces | Requires a functional interface target |
+
+### Important
+
+Lambdas are not simply shorter anonymous classes.
+
+Their semantics, particularly around `this`, scope and generated implementation, are different.
+
+---
+
+# 🧠 33. The `this` Keyword Inside Inner Classes
+
+This is an important detail.
+
+Consider:
+
+```java
+class University {
+
+    String name = "AKTU";
+
+    class Department {
+
+        String name = "CSE";
+
+        void display() {
+
+            System.out.println(name);
+
+            System.out.println(this.name);
+
+            System.out.println(University.this.name);
+
+        }
+
+    }
+
+}
+```
+
+Main:
+
+```java
+public class Main {
+
+    public static void main(String[] args) {
+
+        University university = new University();
+
+        University.Department department =
+            university.new Department();
+
+        department.display();
+
+    }
+
+}
+```
+
+Output:
+
+```text
+CSE
+CSE
+AKTU
+```
+
+### Explanation
+
+```java
+name
+```
+
+Uses the nearest applicable variable.
+
+```java
+this.name
+```
+
+Refers to the current Department object's name.
+
+```java
+University.this.name
+```
+
+Refers to the enclosing University object's name.
+
+### Memory Trick
+
+```text
+this
+Current inner object.
+
+
+OuterClass.this
+Enclosing outer object.
+```
+
+---
+
+# 🧩 34. Accessing Outer Class Members
+
+Let's understand a complete example.
+
+```java
+class Outer {
+
+    private int value = 100;
+
+    class Inner {
+
+        void display() {
+
+            System.out.println(value);
+
+        }
+
+    }
+
+}
+```
+
+The inner class can access:
+
+- Public outer members.
+- Protected outer members.
+- Package-private outer members.
+- Private outer members.
+
+Access is subject to the normal Java language rules and enclosing-instance availability.
+
+### Why Is This Useful?
+
+It allows a nested class to work closely with its enclosing class without exposing all internal details publicly.
+
+However, do not use nested classes as an excuse to make everything tightly coupled.
+
+Use them when the nested type genuinely belongs to the outer type's implementation or conceptual structure.
+
+---
+
+# 🧪 35. Practical Internship Lab — Student Management System
+
+Now your senior developer gives you a real engineering task.
+
+We need to create a Student Management System.
+
+Requirements:
+
+1. Student ID must not change after creation.
+2. Student name must be initialized safely.
+3. Student objects should have readable string representations.
+4. Two students with the same ID should be logically equal.
+5. A nested class should represent student academic information.
+
+Let's implement it.
+
+### Step 01 — Student Class
+
+```java
+import java.util.Objects;
+
+final class Student {
+
+    private final int studentId;
+
+    private final String name;
+
+    private final AcademicRecord record;
+
+    Student(int studentId, String name, double marks) {
+
+        if (studentId <= 0) {
+
+            throw new IllegalArgumentException(
+                "Invalid student ID"
+            );
+
+        }
+
+        if (name == null || name.isBlank()) {
+
+            throw new IllegalArgumentException(
+                "Student name cannot be empty"
+            );
+
+        }
+
+        if (!Double.isFinite(marks)
+                || marks < 0
+                || marks > 100) {
+
+            throw new IllegalArgumentException(
+                "Invalid marks"
+            );
+
+        }
+
+        this.studentId = studentId;
+
+        this.name = name;
+
+        this.record = new AcademicRecord(marks);
+
+    }
+
+    public int getStudentId() {
+
+        return studentId;
+
+    }
+
+    public String getName() {
+
+        return name;
+
+    }
+
+    public AcademicRecord getRecord() {
+
+        return record;
+
+    }
+
+    @Override
+    public String toString() {
+
+        return "Student{" +
+                "studentId=" + studentId +
+                ", name='" + name + '\'' +
+                ", marks=" + record.getMarks() +
+                '}';
+
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+
+        if (this == obj) {
+
+            return true;
+
+        }
+
+        if (!(obj instanceof Student other)) {
+
+            return false;
+
+        }
+
+        return studentId == other.studentId;
+
+    }
+
+    @Override
+    public int hashCode() {
+
+        return Objects.hash(studentId);
+
+    }
+
+    class AcademicRecord {
+
+        private final double marks;
+
+        AcademicRecord(double marks) {
+
+            this.marks = marks;
+
+        }
+
+        public double getMarks() {
+
+            return marks;
+
+        }
+
+    }
+
+}
+```
+
+### Step 02 — Main Program
+
+```java
+public class Main {
+
+    public static void main(String[] args) {
+
+        Student s1 = new Student(
+            101,
+            "Aman",
+            90
+        );
+
+        Student s2 = new Student(
+            102,
+            "Rahul",
+            85
+        );
+
+        Student s3 = new Student(
+            101,
+            "Aman Singh",
+            95
+        );
+
+        System.out.println(s1);
+
+        System.out.println(s2);
+
+        System.out.println(
+            s1.getRecord().getMarks()
+        );
+
+        System.out.println(
+            s1.equals(s3)
+        );
+
+    }
+
+}
+```
+
+### Output
+
+```text
+Student{studentId=101, name='Aman', marks=90.0}
+
+Student{studentId=102, name='Rahul', marks=85.0}
+
+90.0
+
+true
+```
+
+### What Did We Implement?
+
+| Concept | Implementation |
+|---|---|
+| Final Class | Student |
+| Final Instance Fields | studentId, name, record |
+| Constructor Validation | Student constructor |
+| Object Class | Student inherits Object |
+| `toString()` | Readable student information |
+| `equals()` | Student ID comparison |
+| `hashCode()` | Consistent with equality |
+| Non-Static Inner Class | AcademicRecord |
+
+### Important Design Observation
+
+The AcademicRecord class belongs to a particular Student object.
+
+That is why a non-static inner class is suitable for this educational example.
+
+However, if academic records need an independent lifecycle or reuse outside Student, a separate top-level class may be a better design.
+
+Also, the `record` field is final, but immutability comes from the AcademicRecord class's design: its marks field is final and there is no setter.
+
+---
+
+# 🧪 36. Testing the Student Management System
+
+A professional developer verifies behavior.
+
+| Test Case | Expected Result |
+|---|---|
+| Valid student ID | Object created |
+| ID = 0 | Rejected |
+| Negative ID | Rejected |
+| Empty name | Rejected |
+| Valid marks | Object created |
+| Marks below 0 | Rejected |
+| Marks above 100 | Rejected |
+| Same student ID | Objects considered equal |
+| Different student ID | Objects not equal |
+| `toString()` | Readable output |
+
+### Important Test
+
+```java
+Student s1 = new Student(101, "Aman", 90);
+
+Student s2 = new Student(101, "Rahul", 80);
+
+System.out.println(s1.equals(s2));
+```
+
+Output:
+
+```text
+true
+```
+
+Why?
+
+Because our equality contract defines student identity using studentId only.
+
+This is a design choice.
+
+If the application requires name and marks to participate in equality, the implementation must be changed consistently.
+
+---
+
+# 🏢 37. Hypothetical Industry Reality Check — Immutable Configuration Bug
+
+Imagine a software company has a payment application.
+
+It stores a configuration object:
+
+```java
+class PaymentConfig {
+
+    String providerName;
+
+    int timeout;
+
+}
+```
+
+Different parts of the application can modify these fields.
+
+One module changes the timeout.
+
+Another module expects the original value.
+
+A production bug occurs because different components observe unexpected configuration changes.
+
+### Problem
+
+Shared configuration state is mutable and uncontrolled.
+
+### Root Cause
+
+The design does not protect important configuration values.
+
+### Solution
+
+Create an immutable configuration class.
+
+```java
+final class PaymentConfig {
+
+    private final String providerName;
+
+    private final int timeout;
+
+    PaymentConfig(String providerName, int timeout) {
+
+        if (providerName == null || providerName.isBlank()) {
+
+            throw new IllegalArgumentException(
+                "Invalid provider name"
+            );
+
+        }
+
+        if (timeout <= 0) {
+
+            throw new IllegalArgumentException(
+                "Invalid timeout"
+            );
+
+        }
+
+        this.providerName = providerName;
+
+        this.timeout = timeout;
+
+    }
+
+    public String getProviderName() {
+
+        return providerName;
+
+    }
+
+    public int getTimeout() {
+
+        return timeout;
+
+    }
+
+}
+```
+
+### What Improved?
+
+- Class cannot be subclassed.
+- Fields cannot be reassigned after initialization.
+- No setters are exposed.
+- Invalid configuration is rejected.
+- Shared state becomes easier to reason about.
+
+### Testing Strategy
+
+1. Test valid configuration.
+2. Test invalid timeout.
+3. Test empty provider name.
+4. Verify no setter exists.
+5. Verify getters return expected values.
+6. If mutable fields are later introduced, test defensive-copy behavior.
+
+### Trade-Off
+
+Immutable objects may require creating new instances when configuration changes.
+
+That is generally a good trade-off for stable configuration, but not every object needs to be immutable.
+
+### Career Connection
+
+This knowledge is important for:
+
+- Java backend development.
+- Android application architecture.
+- Thread-safe configuration.
+- Domain models.
+- API design.
+- Secure software engineering.
+
+---
+
+# ⚠️ 38. Common Beginner Mistakes
+
+### Mistake 01 — Thinking Final Reference Means Immutable Object
+
+Incorrect assumption:
+
+```java
+final StringBuilder builder = new StringBuilder("Java");
+```
+
+You can still modify the StringBuilder.
+
+### Mistake 02 — Thinking Final Class Cannot Create Objects
+
+Incorrect assumption.
+
+A final class can be instantiated normally.
+
+It simply cannot be extended.
+
+### Mistake 03 — Thinking Final Method Cannot Be Called
+
+A final method can be inherited and called.
+
+It cannot be overridden.
+
+### Mistake 04 — Overriding equals() Without hashCode()
+
+This violates the equals-hashCode contract if equal objects can have different hash codes.
+
+### Mistake 05 — Comparing Strings Using `==`
+
+For content comparison, use:
+
+```java
+a.equals(b);
+```
+
+### Mistake 06 — Thinking getClass() Returns Reference Type
+
+It returns the runtime class of the object.
+
+### Mistake 07 — Thinking clone() Creates a Deep Copy
+
+Object's clone performs a shallow field copy.
+
+### Mistake 08 — Creating a Non-Static Inner Class Without an Outer Object
+
+Incorrect:
+
+```java
+University.Department department =
+    new University.Department();
+```
+
+For a non-static inner class, use:
+
+```java
+University university = new University();
+
+University.Department department =
+    university.new Department();
+```
+
+### Mistake 09 — Confusing Static Nested and Inner Classes
+
+Static nested classes do not require an enclosing object.
+
+Non-static inner classes do.
+
+### Mistake 10 — Thinking Anonymous Classes Have No Object
+
+They create objects.
+
+They simply have no declared source-level class name.
+
+### Mistake 11 — Capturing Reassigned Local Variables
+
+Local and anonymous classes cannot capture local variables that are neither final nor effectively final.
+
+### Mistake 12 — Using finalize() for Resource Cleanup
+
+Do not rely on finalization.
+
+Use try-with-resources and AutoCloseable.
+
+---
+
+# 🧰 39. Professional Coding Practices
+
+1. Use `final` for values that should not be reassigned.
+2. Prefer immutable objects for stable domain data and configuration.
+3. Keep fields private.
+4. Use final classes when inheritance should be prohibited.
+5. Use final methods when overriding must be prevented.
+6. Override `equals()` and `hashCode()` consistently.
+7. Implement readable `toString()` methods.
+8. Avoid exposing sensitive information in logs.
+9. Prefer copy constructors or factories over traditional cloning when appropriate.
+10. Use static nested classes for helper types that do not need an enclosing instance.
+11. Use non-static inner classes when a type genuinely belongs to a particular outer object.
+12. Use local and anonymous classes only when they improve clarity.
+13. Avoid unnecessary nesting.
+14. Keep object lifecycle and ownership clear.
+15. Test equality behavior and hash-based collection behavior.
+
+### Senior Engineer's Rule
+
+Before declaring something final, ask:
+
+"Should this value, behavior or class really be restricted from changing or extending?"
+
+Before creating a nested class, ask:
+
+"Does this class logically belong inside the enclosing class?"
+
+Good Java design is about choosing restrictions and relationships intentionally.
+
+---
+
+# 🎓 40. AKTU Semester Examination Preparation
+
+## Important 2-Mark Questions
+
+1. Define the final keyword.
+2. What is a final variable?
+3. What is a final method?
+4. What is a final class?
+5. What is a blank final variable?
+6. What is a static final variable?
+7. Differentiate final and finally.
+8. What is the Object class?
+9. What is the purpose of `toString()`?
+10. What is the purpose of `equals()`?
+11. What is the purpose of `hashCode()`?
+12. What is the `getClass()` method?
+13. What is a nested class?
+14. What is an inner class?
+15. What is a static nested class?
+16. What is a local inner class?
+17. What is an anonymous inner class?
+18. What is a shallow copy?
+
+## Important 5-Mark Questions
+
+1. Explain the final keyword with examples.
+2. Explain final variables, methods and classes.
+3. Explain blank final variables.
+4. Explain final reference variables.
+5. Differentiate final, finally and finalize().
+6. Explain the Object class and its methods.
+7. Explain `toString()` and `equals()`.
+8. Explain the equals-hashCode contract.
+9. Differentiate `==` and `equals()`.
+10. Explain the `clone()` method.
+11. Explain static nested classes.
+12. Explain member inner classes.
+13. Explain local inner classes.
+14. Explain anonymous inner classes.
+15. Differentiate static nested and non-static inner classes.
+
+## Important 10-Mark Questions
+
+1. Explain the final keyword and its applications with suitable programs.
+2. Explain the Object class and its important methods.
+3. Explain `equals()` and `hashCode()` with a Java program.
+4. Differentiate `==` and `equals()` with examples.
+5. Explain different types of nested classes in Java.
+6. Explain static nested and non-static inner classes.
+7. Explain local and anonymous inner classes.
+8. Explain shallow copy and deep copy.
+9. Explain immutable class design using the final keyword.
+10. Design a Student Management System using nested classes and Object methods.
+
+### AKTU Answer-Writing Strategy
+
+For a final keyword question:
+
+1. Definition.
+2. Final variable.
+3. Final method.
+4. Final class.
+5. Programs.
+6. Differences.
+
+For Object class:
+
+1. Definition.
+2. Root class hierarchy.
+3. Important methods.
+4. Examples.
+5. Applications.
+
+For nested classes:
+
+1. Definition.
+2. Classification diagram.
+3. Static nested class.
+4. Member inner class.
+5. Local class.
+6. Anonymous class.
+7. Comparison.
+
+---
+
+# 🧪 41. Internship Assignments
+
+Your senior developer has assigned three tasks.
+
+## 🟢 Assignment 01 — Beginner
+
+### Task: Employee Configuration
+
+Create an Employee class with:
+
+```java
+final int employeeId;
+
+final String name;
+
+static final String COMPANY_NAME;
+```
+
+Requirements:
+
+1. Initialize employeeId through the constructor.
+2. Initialize name through the constructor.
+3. Prevent reassignment.
+4. Display employee details.
+5. Explain final instance fields vs static final fields.
+
+Skills tested:
+
+- Final variables.
+- Blank final variables.
+- Static final constants.
+- Constructors.
+
+## 🟡 Assignment 02 — Intermediate
+
+### Task: Product Equality System
+
+Create a Product class.
+
+Fields:
+
+- Product ID.
+- Product name.
+- Price.
+
+Requirements:
+
+1. Override `toString()`.
+2. Override `equals()`.
+3. Override `hashCode()`.
+4. Define equality using Product ID.
+5. Store products in a HashSet.
+6. Test duplicate products.
+
+Skills tested:
+
+- Object class.
+- Object methods.
+- Equality contract.
+- Hash-based collections.
+
+## 🔴 Assignment 03 — Engineering Challenge
+
+### Task: Nested University Management System
+
+Create:
+
+```text
+University
+   |
+   ├── Department
+   |
+   ├── Student
+   |
+   └── static nested class UniversityInfo
+```
+
+Requirements:
+
+1. Use a static nested class.
+2. Use a non-static inner class.
+3. Add a local class inside a method.
+4. Create an anonymous implementation of an interface.
+5. Use `final` where appropriate.
+6. Override `toString()`.
+7. Implement `equals()` and `hashCode()` consistently.
+8. Explain which nested class is best for each responsibility.
+9. Test object equality and nested object creation.
+
+Skills tested:
+
+- Nested classes.
+- Inner classes.
+- Object class.
+- Final keyword.
+- Interface implementation.
+- Object-oriented design.
+
+---
+
+# 🧠 42. Final Knowledge Check
+
+Answer these without looking at the notes.
+
+1. What is the final keyword?
+2. What are the three major uses of final?
+3. Can a final variable be initialized later?
+4. What is a blank final variable?
+5. What is a final reference variable?
+6. Can a final reference point to a mutable object?
+7. Can a final method be inherited?
+8. Can a final class be instantiated?
+9. What is the difference between final and immutability?
+10. What is the difference between final, finally and finalize()?
+11. What is the Object class?
+12. Why is Object called the root class?
+13. What is `toString()`?
+14. What is `equals()`?
+15. What is `hashCode()`?
+16. Explain the equals-hashCode contract.
+17. Differentiate `==` and `equals()`.
+18. What is `getClass()`?
+19. What is shallow copying?
+20. What is deep copying?
+21. What is a nested class?
+22. What is a static nested class?
+23. What is a non-static inner class?
+24. What is a local class?
+25. What is an anonymous class?
+26. What is the difference between static nested and inner classes?
+27. What is an effectively final variable?
+28. How does `OuterClass.this` work?
+29. What is the difference between anonymous classes and lambda expressions?
+30. Why should finalization not be used for resource cleanup?
+
+---
+
+# 🏁 43. Internship Day 19 — Completion Checklist
+
+| Skill | Expected Ability |
+|---|---|
+| Final Variables | Prevent reassignment |
+| Final Reference | Understand reference restrictions |
+| Blank Final | Initialize through constructors |
+| Static Final | Define class-level constants |
+| Final Methods | Prevent overriding |
+| Final Classes | Prevent inheritance |
+| Immutability | Design objects with stable state |
+| Object Class | Understand root inheritance |
+| `toString()` | Generate readable representations |
+| `equals()` | Implement logical equality |
+| `hashCode()` | Follow equality contract |
+| `getClass()` | Inspect runtime class |
+| `clone()` | Understand shallow copying |
+| Static Nested Class | Create without outer instance |
+| Member Inner Class | Access enclosing instance |
+| Local Class | Define a local helper type |
+| Anonymous Class | Create one-off implementation |
+| `this` | Identify current object |
+| `OuterClass.this` | Access enclosing object |
+
+---
+
+# 🎉 Congratulations, Junior Java Developer!
+
+You have completed a very important Java OOP chapter.
+
+Let's revise the core concepts.
+
+### 🔐 Final Variable
+
+```java
+final int age = 20;
+```
+
+Cannot be reassigned.
+
+### 🛡️ Final Method
+
+```java
+final void display() {
+}
+```
+
+Cannot be overridden.
+
+### 🚫 Final Class
+
+```java
+final class Student {
+}
+```
+
+Cannot be extended.
+
+### 🧬 Object Class
+
+```java
+class Student {
+}
+```
+
+Every ordinary Java class ultimately inherits from Object.
+
+### 📝 toString()
+
+```java
+@Override
+public String toString() {
+    return "Student";
+}
+```
+
+Provides a readable object representation.
+
+### ⚖️ equals()
+
+```java
+s1.equals(s2);
+```
+
+Checks logical equality according to the class implementation.
+
+### 🔐 hashCode()
+
+```java
+s1.hashCode();
+```
+
+Provides a hash value consistent with the equals contract.
+
+### 🏗️ Static Nested Class
+
+```java
+class Outer {
+
+    static class Inner {
+    }
+
+}
+```
+
+No enclosing object required.
+
+### 🔵 Non-Static Inner Class
+
+```java
+class Outer {
+
+    class Inner {
+    }
+
+}
+```
+
+Requires an enclosing object.
+
+---
+
+## 🧠 The Engineering Mindset
+
+A beginner thinks:
+
+"How do I stop someone from changing this variable?"
+
+A programmer thinks:
+
+"Should I declare this variable final?"
+
+An engineer thinks:
+
+"What parts of this system must remain stable, what state should be immutable, how should object equality work, and which implementation details should be hidden inside nested types?"
+
+**Good software is not only about writing functionality. It is also about protecting important assumptions and designing predictable objects.** 🚀
+
+---
+
+# 🚀 NEXT INTERNSHIP DAY
+
+## Chapter 20 — Exception Handling & Custom Exceptions
+
+Imagine tumhara program ek restaurant hai. 🍕
+
+Customer pizza order karta hai.
+
+But suddenly:
+
+- Pizza ingredients khatam.
+- Payment fails.
+- Internet disconnect.
+- Wrong order ID.
+- Database unavailable.
+
+Should the entire restaurant shut down? 😂
+
+Of course not!
+
+A professional application must handle unexpected situations gracefully.
+
+That is where Java Exception Handling comes in.
+
+In Chapter 20, we will learn:
+
+- What are errors and exceptions?
+- Exception hierarchy.
+- Checked exceptions.
+- Unchecked exceptions.
+- `try` and `catch`.
+- Multiple catch blocks.
+- `finally`.
+- `throw`.
+- `throws`.
+- Custom exceptions.
+- Exception propagation.
+- Try-with-resources.
+- AutoCloseable.
+- Best practices and debugging.
+
+**Next day, we will teach Java how to survive when things go wrong instead of crying and closing the application!** 😂🛡️
