@@ -1,0 +1,2221 @@
+# 🏆 Module 48 — OOP Engineering Projects and Capstone
+
+> **Stage VIII — Production Engineering | Subject 03 — Object-Oriented Programming & Multi-Language Software Engineering**
+
+**Module ID:** `STAGE-VIII-M48`  
+**Module Type:** Final Engineering Projects, Capstone, Portfolio Development and Mastery Demonstration  
+**Training Level:** L2 → L3 → L4 — Independent Development → Team-Level Engineering → Professional Project Ownership  
+**Language Coverage:** C++20/23, Java, Python, C#, JavaScript, TypeScript, Kotlin, Swift, Go and Rust.
+
+---
+
+# 🎯 1. Welcome to the Final Module!
+
+Imagine that you have spent several months learning software engineering.
+
+You understand:
+
+- Classes and objects.
+- Encapsulation and abstraction.
+- Inheritance and polymorphism.
+- Memory management.
+- Multiple programming languages.
+- UML and software architecture.
+- SOLID principles.
+- Design patterns.
+- Dependency injection.
+- Refactoring.
+- Unit and integration testing.
+- Git and GitHub.
+- Build systems.
+- CI/CD.
+- Production application development.
+
+Now imagine someone asks:
+
+**"Build us a complete software product. Explain your architecture, demonstrate the implementation, show us your tests, justify your technology choices and prove that your application works."**
+
+Can you do it?
+
+That is the question this module answers. 😎
+
+## 🧠 The final transformation
+
+```text
+             LEARN CONCEPTS
+                   |
+                   v
+            UNDERSTAND SYSTEMS
+                   |
+                   v
+             DESIGN SOLUTIONS
+                   |
+                   v
+           IMPLEMENT APPLICATIONS
+                   |
+                   v
+             TEST COMPONENTS
+                   |
+                   v
+          INTEGRATE THE SYSTEM
+                   |
+                   v
+           REVIEW AND REFACTOR
+                   |
+                   v
+            BUILD AND DEPLOY
+                   |
+                   v
+          DOCUMENT AND PRESENT
+                   |
+                   v
+          DEMONSTRATE MASTERY
+```
+
+This module turns accumulated knowledge into demonstrable engineering capability.
+
+## 🏆 Main objectives
+
+By completing Module 48, you should be able to:
+
+1. Independently analyse a software problem.
+2. Convert requirements into a domain model.
+3. Design an object-oriented application architecture.
+4. Select appropriate programming languages and technologies.
+5. Implement maintainable software.
+6. Apply SOLID and design patterns appropriately.
+7. Manage object lifecycles and resources safely.
+8. Design and integrate databases and APIs.
+9. Implement security and validation.
+10. Write automated tests.
+11. Debug and improve software.
+12. Collaborate using professional Git workflows.
+13. Configure builds and CI/CD.
+14. Deploy and verify applications.
+15. Document engineering decisions.
+16. Present and defend technical choices.
+17. Demonstrate practical mastery through completed projects.
+
+---
+
+# 🧩 2. What Is an Engineering Capstone?
+
+Let's understand the word first.
+
+A capstone is a culminating project that brings together knowledge and skills acquired throughout a programme.
+
+Imagine learning to drive.
+
+You have studied:
+
+- Steering.
+- Braking.
+- Gear shifting.
+- Traffic signs.
+- Road safety.
+- Vehicle maintenance.
+
+But knowing these things individually doesn't prove that you can drive through an actual city.
+
+You need to combine everything.
+
+A software engineering capstone works similarly. 🚗
+
+## 2.1 Normal programming exercise vs engineering project vs capstone
+
+| Dimension | Programming exercise | Engineering project | Capstone |
+|---|---|---|---|
+| Scope | Small | Medium or large | Comprehensive |
+| Requirements | Given | Analysed | Independently developed |
+| Architecture | Limited | Designed | Justified and evaluated |
+| Implementation | Focused | Integrated | Complete product |
+| Testing | Basic | Structured | Comprehensive |
+| Documentation | Minimal | Professional | Complete |
+| Delivery | Usually local | Deployable | Demonstrable and maintainable |
+| Evaluation | Correctness | Engineering quality | Overall mastery |
+
+## 2.2 What makes a project an engineering project?
+
+A project should demonstrate more than source code.
+
+It should contain evidence of:
+
+- Problem analysis.
+- Requirements engineering.
+- Software design.
+- Implementation.
+- Testing.
+- Quality assurance.
+- Collaboration.
+- Documentation.
+- Build and delivery.
+- Maintenance considerations.
+
+**A repository containing thousands of lines of code is not automatically an engineering achievement.**
+
+The quality of the solution and the evidence supporting it matter much more.
+
+---
+
+# 🏗️ 3. Subject 03 — Complete Learning Architecture
+
+Let's revisit the eight stages.
+
+| Stage | Name | Modules | Engineering capability |
+|---|---|---:|---|
+| I | Foundations | 01–06 | Understand and model problems |
+| II | Classes and Objects | 07–12 | Build encapsulated object models |
+| III | Lifecycle and Memory | 13–18 | Manage memory and resources |
+| IV | Inheritance and Polymorphism | 19–24 | Build extensible object systems |
+| V | Multi-Language Engineering | 25–30 | Implement and compare language models |
+| VI | Design and Architecture | 31–36 | Design complete software systems |
+| VII | Professional Design | 37–42 | Engineer maintainable architectures |
+| VIII | Production Engineering | 43–48 | Test, deliver and maintain software |
+
+## 3.1 How the modules connect
+
+```text
+STAGE I
+Problem understanding
+      |
+      v
+STAGE II
+Object modelling
+      |
+      v
+STAGE III
+Memory and ownership
+      |
+      v
+STAGE IV
+Extensibility and behaviour
+      |
+      v
+STAGE V
+Multi-language implementation
+      |
+      v
+STAGE VI
+Architecture and system design
+      |
+      v
+STAGE VII
+Professional design and refactoring
+      |
+      v
+STAGE VIII
+Testing, delivery and capstone
+      |
+      v
+ENGINEERING MASTERY
+```
+
+The stages are not independent islands.
+
+Each stage supplies capabilities required by the next one.
+
+---
+
+# 🧭 4. Capstone Engineering Lifecycle
+
+Before selecting a project, understand the complete workflow.
+
+A professional software project generally progresses through these activities:
+
+## Phase 1 — Problem Discovery
+
+Understand:
+
+- Who needs the application?
+- What problem does it solve?
+- Who will use it?
+- What are the constraints?
+- What does success look like?
+
+## Phase 2 — Requirements Engineering
+
+Produce:
+
+- Functional requirements.
+- Non-functional requirements.
+- User stories.
+- Acceptance criteria.
+- Constraints.
+- Scope definition.
+
+## Phase 3 — Analysis and Modelling
+
+Identify:
+
+- Domain entities.
+- Value objects.
+- Relationships.
+- Responsibilities.
+- System boundaries.
+- Business rules.
+
+## Phase 4 — Architecture and Design
+
+Create:
+
+- System architecture.
+- Component architecture.
+- UML diagrams.
+- Database model.
+- API contracts.
+- Architectural Decision Records.
+
+## Phase 5 — Implementation
+
+Develop:
+
+- Domain components.
+- Application services.
+- Infrastructure adapters.
+- User interfaces.
+- APIs.
+- Integrations.
+
+## Phase 6 — Quality Engineering
+
+Perform:
+
+- Unit testing.
+- Integration testing.
+- End-to-end testing.
+- Static analysis.
+- Security checks.
+- Performance testing.
+
+## Phase 7 — Integration and Collaboration
+
+Use:
+
+- Git branches.
+- Pull requests.
+- Code reviews.
+- Issue tracking.
+- Release planning.
+
+## Phase 8 — Delivery
+
+Perform:
+
+- Build automation.
+- Packaging.
+- CI/CD.
+- Staging deployment.
+- Release preparation.
+- Production deployment where appropriate.
+
+## Phase 9 — Maintenance and Evolution
+
+Handle:
+
+- Bug fixes.
+- Refactoring.
+- Dependency updates.
+- Security patches.
+- Performance improvements.
+- Documentation updates.
+
+### Visualising the engineering lifecycle
+
+```text
+       DISCOVER
+          |
+          v
+       REQUIREMENTS
+          |
+          v
+        ANALYSE
+          |
+          v
+         DESIGN
+          |
+          v
+       IMPLEMENT
+          |
+          v
+         TEST
+          |
+          v
+        REVIEW
+          |
+          v
+        DELIVER
+          |
+          v
+       MAINTAIN
+          |
+          +-----------> EVOLVE
+                           |
+                           v
+                       NEW RELEASE
+```
+
+Real projects use iterative cycles rather than completing every activity exactly once.
+
+---
+
+# 🏆 5. The Subject 03 Engineering Project Portfolio
+
+This programme includes twelve progressive projects.
+
+They are designed to demonstrate different aspects of object-oriented and professional software engineering.
+
+| Project ID | Project | Primary learning outcome |
+|---|---|---|
+| P01 | Student Management System | Classes and encapsulation |
+| P02 | Banking Simulation | State, invariants and abstraction |
+| P03 | Resource Management Library | Ownership and memory safety |
+| P04 | Notification Framework | Polymorphism and interfaces |
+| P05 | Multi-Language Task Manager | Language comparison |
+| P06 | Modular Chat Application | Software architecture |
+| P07 | Plugin-Based Application | SOLID and design patterns |
+| P08 | Logging Framework | API design and extensibility |
+| P09 | Configuration Management System | Parsing and error handling |
+| P10 | Cross-Language Service Framework | Interoperability |
+| P11 | Production-Style Application | Testing, CI/CD and releases |
+| P12 | Final Engineering Capstone | Complete engineering lifecycle |
+
+These projects form a portfolio, not twelve unrelated coding assignments.
+
+Where appropriate, earlier projects can be improved and reused in later projects.
+
+---
+
+# 🧱 6. Project P01 — Student Management System
+
+**Project ID:** `SUBJECT-03-P01`
+
+### 🎯 Objective
+
+Build a basic system to manage university students.
+
+### Functional requirements
+
+- Register students.
+- View student details.
+- Update student information.
+- Search students.
+- Delete or deactivate records according to the chosen data policy.
+
+### OOP concepts
+
+- Classes.
+- Objects.
+- Constructors.
+- Encapsulation.
+- Access control.
+- Methods.
+- Collections.
+
+### Suggested domain model
+
+```text
+       STUDENT
+          |
+          +---- ID
+          |
+          +---- NAME
+          |
+          +---- EMAIL
+          |
+          +---- DEPARTMENT
+          |
+          +---- STATUS
+```
+
+### Example implementation in Python
+
+```python
+class Student:
+    def __init__(self, student_id, name, email):
+        if not student_id or not name or not email:
+            raise ValueError("Student details are required")
+
+        self.student_id = student_id
+        self.name = name
+        self.email = email
+
+    def update_email(self, email):
+        if not email:
+            raise ValueError("Email is required")
+
+        self.email = email
+```
+
+### Professional deliverables
+
+```text
+P01/
+├── README.md
+├── REQUIREMENTS.md
+├── DOMAIN_MODEL.md
+├── CLASS_DIAGRAM.md
+├── SOURCE_CODE/
+├── TESTS/
+└── PROJECT_REVIEW.md
+```
+
+### Completion evidence
+
+- Working student registration.
+- Validated input.
+- Object-oriented implementation.
+- Automated tests.
+- Documentation.
+
+---
+
+# 🏦 7. Project P02 — Banking Simulation
+
+**Project ID:** `SUBJECT-03-P02`
+
+### 🎯 Objective
+
+Develop a simplified banking application that models accounts and financial transactions.
+
+### Functional requirements
+
+- Create accounts.
+- Deposit funds.
+- Withdraw funds.
+- Transfer money.
+- View transaction history.
+- Validate transaction rules.
+
+### Important engineering concepts
+
+- Encapsulation.
+- Class invariants.
+- Abstraction.
+- State transitions.
+- Exception handling.
+- Transactions.
+- Money representation.
+- Audit logging.
+
+### Mathematical model
+
+Let:
+
+- \(B_0\) = Initial balance.
+- \(D\) = Deposit.
+- \(W\) = Withdrawal.
+- \(B_1\) = Final balance.
+
+Then:
+
+\[
+B_1 = B_0 + D - W
+\]
+
+Subject to:
+
+\[
+B_0 \geq 0
+\]
+
+\[
+D \geq 0
+\]
+
+\[
+W \geq 0
+\]
+
+And for a simple account that does not permit overdrafts:
+
+\[
+W \leq B_0 + D
+\]
+
+### Important engineering lesson
+
+Money should not ordinarily be represented using binary floating-point arithmetic.
+
+Use integer minor units or an appropriate decimal/fixed-point representation.
+
+### Advanced challenge
+
+Implement a transfer that updates two accounts atomically.
+
+If either side fails, the operation must not leave an inconsistent financial state.
+
+**Note:** This is an educational simulation, not a real banking system.
+
+---
+
+# 🧠 8. Project P03 — Resource Management Library
+
+**Project ID:** `SUBJECT-03-P03`
+
+### 🎯 Objective
+
+Build a reusable library that manages resources safely.
+
+Possible resources:
+
+- Files.
+- Memory buffers.
+- Database connections.
+- Network connections.
+- Temporary storage.
+
+### Important concepts
+
+- Object lifecycle.
+- Constructors and destructors.
+- Copy and move semantics.
+- RAII.
+- Smart pointers.
+- Ownership.
+- Resource cleanup.
+- Exception safety.
+
+### Ownership visualisation
+
+```text
+        RESOURCE OWNER
+              |
+              v
+        ACQUIRE RESOURCE
+              |
+              v
+         USE RESOURCE
+              |
+              v
+       RELEASE RESOURCE
+```
+
+### C++ example
+
+```cpp
+#include <fstream>
+#include <stdexcept>
+#include <string>
+
+class FileReader {
+private:
+    std::ifstream file;
+
+public:
+    explicit FileReader(const std::string& path)
+        : file(path) {
+
+        if (!file.is_open()) {
+            throw std::runtime_error("Unable to open file");
+        }
+    }
+
+    bool isOpen() const {
+        return file.is_open();
+    }
+};
+```
+
+The stream owns its underlying file resource and manages its lifecycle through RAII.
+
+### Completion evidence
+
+- Safe resource acquisition.
+- Correct cleanup.
+- Ownership documentation.
+- Exception-safety tests.
+- Memory/resource analysis.
+
+---
+
+# 🔔 9. Project P04 — Notification Framework
+
+**Project ID:** `SUBJECT-03-P04`
+
+### 🎯 Objective
+
+Design an extensible notification system.
+
+Possible notification channels:
+
+- Email.
+- SMS.
+- Push notification.
+- In-app notification.
+
+### Core design
+
+```text
+        NOTIFICATION INTERFACE
+                  |
+        +---------+---------+
+        |         |         |
+        v         v         v
+      EMAIL      SMS       PUSH
+```
+
+### Concepts demonstrated
+
+- Interfaces.
+- Abstract classes.
+- Runtime polymorphism.
+- Dependency injection.
+- Factory Method.
+- Adapter.
+- Strategy.
+- Error handling.
+
+### Advanced requirements
+
+- Retry failed deliveries.
+- Record delivery status.
+- Support additional providers.
+- Keep provider-specific details outside core business logic.
+
+### Important design principle
+
+Adding a new notification provider should not require rewriting unrelated application components.
+
+---
+
+# 🌐 10. Project P05 — Multi-Language Task Manager
+
+**Project ID:** `SUBJECT-03-P05`
+
+### 🎯 Objective
+
+Implement comparable task-management functionality using multiple programming languages.
+
+Recommended implementations:
+
+1. C++.
+2. Java.
+3. Python.
+4. TypeScript.
+
+Optional comparative implementations:
+
+5. C#.
+6. Kotlin.
+7. Go.
+8. Rust.
+
+### Core functionality
+
+- Create tasks.
+- Update tasks.
+- Assign priorities.
+- Change task status.
+- Filter tasks.
+- Search tasks.
+- Persist data.
+
+### Comparison objectives
+
+Compare:
+
+- Class and object models.
+- Memory management.
+- Encapsulation.
+- Interfaces and protocols.
+- Error handling.
+- Collections.
+- Build systems.
+- Testing tools.
+
+### Important rule
+
+Do not force every language to imitate C++ or Java.
+
+For example:
+
+- Go uses structs, methods and implicit interfaces.
+- Rust uses structs, traits and ownership.
+- JavaScript uses prototypes and class syntax.
+- Swift combines value types, reference types and protocols.
+
+The purpose is to understand different engineering models.
+
+---
+
+# 💬 11. Project P06 — Modular Chat Application
+
+**Project ID:** `SUBJECT-03-P06`
+
+### 🎯 Objective
+
+Build a modular messaging application.
+
+### Functional components
+
+- User identity.
+- Conversations.
+- Message sending.
+- Message history.
+- Notifications.
+- File attachments.
+- Message search.
+- Authentication.
+
+### Architecture
+
+```text
+              CHAT APPLICATION
+                      |
+        +-------------+-------------+
+        |             |             |
+        v             v             v
+     IDENTITY      MESSAGING      STORAGE
+        |             |             |
+        +-------------+-------------+
+                      |
+                      v
+                NOTIFICATION
+                      |
+                      v
+                  FRONTEND
+```
+
+### Engineering concepts
+
+- Modular architecture.
+- API contracts.
+- Event-driven communication.
+- Database persistence.
+- Authentication.
+- Asynchronous operations.
+- Integration testing.
+- Observability.
+
+### Advanced challenge
+
+Implement encrypted message handling with a clearly defined cryptographic protocol and key-management model.
+
+Do not invent encryption algorithms or treat ordinary transport encryption as equivalent to end-to-end encryption.
+
+---
+
+# 🧩 12. Project P07 — Plugin-Based Application
+
+**Project ID:** `SUBJECT-03-P07`
+
+### 🎯 Objective
+
+Create an application that supports independently developed extensions.
+
+Example:
+
+```text
+             CORE APPLICATION
+                    |
+           +--------+--------+
+           |        |        |
+           v        v        v
+         PLUGIN A PLUGIN B PLUGIN C
+           |        |        |
+           v        v        v
+        REPORTS   EXPORT   ANALYTICS
+```
+
+### Concepts
+
+- Abstraction.
+- Interfaces.
+- Dependency inversion.
+- Factory patterns.
+- Plugin discovery.
+- Modular architecture.
+- API versioning.
+- Compatibility.
+
+### Advanced engineering questions
+
+- How are plugins registered?
+- How are dependencies resolved?
+- What happens when a plugin fails?
+- How are plugin versions controlled?
+- Can an untrusted plugin access sensitive resources?
+
+A production plugin system needs an explicit trust and isolation model.
+
+---
+
+# 📝 13. Project P08 — Logging Framework
+
+**Project ID:** `SUBJECT-03-P08`
+
+### 🎯 Objective
+
+Develop a reusable logging library.
+
+### Requirements
+
+- Log levels.
+- Structured log messages.
+- Multiple output destinations.
+- Timestamp support.
+- Contextual information.
+- Configuration.
+- Filtering.
+
+### Example architecture
+
+```text
+            LOGGER INTERFACE
+                   |
+          +--------+--------+
+          |        |        |
+          v        v        v
+       CONSOLE    FILE    REMOTE
+        LOGGER   LOGGER   LOGGER
+```
+
+### Concepts
+
+- Abstraction.
+- Strategy.
+- Adapter.
+- Factory Method.
+- Dependency injection.
+- Resource lifecycle.
+- Thread safety.
+- Performance.
+
+### Security requirement
+
+The logger must not expose passwords, private keys, access tokens or unnecessary personal information.
+
+---
+
+# ⚙️ 14. Project P09 — Configuration Management System
+
+**Project ID:** `SUBJECT-03-P09`
+
+### 🎯 Objective
+
+Create a reusable configuration management component.
+
+### Requirements
+
+- Read configuration files.
+- Support environment variables.
+- Validate required values.
+- Provide typed access.
+- Handle missing configuration.
+- Support environment-specific settings.
+
+### Example
+
+```text
+       CONFIGURATION MANAGER
+                 |
+       +---------+---------+
+       |         |         |
+       v         v         v
+      JSON      YAML     ENVIRONMENT
+       |         |         |
+       +---------+---------+
+                 |
+                 v
+          VALIDATED CONFIG
+                 |
+                 v
+          APPLICATION
+```
+
+### Important distinction
+
+Configuration values and secrets are not the same thing.
+
+A production secret should be obtained through an appropriate secret-management mechanism.
+
+---
+
+# 🔗 15. Project P10 — Cross-Language Service Framework
+
+**Project ID:** `SUBJECT-03-P10`
+
+### 🎯 Objective
+
+Build a framework in which components written in different languages communicate through stable contracts.
+
+Example:
+
+```text
+           CLIENT APPLICATION
+                   |
+                   v
+               API GATEWAY
+                   |
+          +--------+--------+
+          |        |        |
+          v        v        v
+        JAVA     PYTHON     GO
+       SERVICE   SERVICE   SERVICE
+          |        |        |
+          +--------+--------+
+                   |
+                   v
+                DATABASE
+```
+
+### Concepts
+
+- Language interoperability.
+- HTTP APIs.
+- RPC.
+- Serialization.
+- API contracts.
+- Versioning.
+- Error handling.
+- Distributed systems.
+- Observability.
+
+### Important lesson
+
+Two components do not need to use the same language to cooperate.
+
+They need compatible communication contracts and well-defined operational behaviour.
+
+---
+
+# 🚀 16. Project P11 — Production-Style Application
+
+**Project ID:** `SUBJECT-03-P11`
+
+### 🎯 Objective
+
+Take an earlier project and engineer it into a production-style application.
+
+Recommended candidates:
+
+- Student Management System.
+- Banking Simulation.
+- Notification Framework.
+- Modular Chat Application.
+
+### Required engineering capabilities
+
+- Requirements documentation.
+- Architecture diagrams.
+- Database persistence.
+- API implementation.
+- Authentication.
+- Authorisation.
+- Unit testing.
+- Integration testing.
+- Static analysis.
+- Security review.
+- Structured logging.
+- Build automation.
+- CI/CD.
+- Deployment.
+- Recovery documentation.
+
+### Evaluation
+
+This project should demonstrate that you can integrate the techniques from Stages I–VIII.
+
+---
+
+# 🏆 17. Project P12 — Final Engineering Capstone
+
+**Project ID:** `SUBJECT-03-P12`
+
+This is the principal capstone of Subject 03.
+
+You will choose one substantial software product and develop it through a complete engineering lifecycle.
+
+## Approved capstone directions
+
+### Option A — University Management Platform
+
+A complete academic administration platform.
+
+### Option B — Modular AI Companion Platform
+
+A modular assistant application with memory, retrieval, tool execution and service integrations.
+
+### Option C — Secure Messaging Platform
+
+A communication system with identity, conversations, message persistence and secure messaging architecture.
+
+### Option D — Developer Productivity Platform
+
+A project/task management system with automation, reporting, notifications and extensible integrations.
+
+### Option E — Cross-Language Systems Framework
+
+A multi-language application demonstrating service contracts, interoperability and resource management.
+
+### Capstone selection principle
+
+Choose a project with enough complexity to demonstrate the curriculum, but keep the scope achievable.
+
+A smaller, complete and well-engineered application is stronger evidence than an enormous unfinished application.
+
+---
+
+# 🧠 18. Capstone Selection Framework
+
+Use the following criteria to evaluate possible projects.
+
+| Criterion | Suggested weight |
+|---|---:|
+| Problem clarity | 15% |
+| OOP and software design depth | 15% |
+| Architectural complexity | 15% |
+| Practical usefulness | 15% |
+| Testing and quality opportunities | 10% |
+| Security and reliability requirements | 10% |
+| Multi-language opportunities | 10% |
+| Completion feasibility | 10% |
+| **Total** | **100%** |
+
+For each criterion, assign a score from 1 to 5.
+
+Calculate:
+
+\[
+\text{Weighted Score}
+=
+\sum_{i=1}^{n}
+\left(
+\frac{\text{Score}_i}{5}
+\times
+\text{Weight}_i
+\right)
+\]
+
+The maximum result is 100.
+
+This is a decision aid, not an objective measure of project quality.
+
+---
+
+# 🏛️ 19. Capstone Architecture Requirements
+
+Regardless of the selected project, create an architecture that communicates its important responsibilities and dependencies.
+
+A typical production-style architecture might look like this:
+
+```text
+                   USERS
+                     |
+                     v
+               USER INTERFACE
+                     |
+                     v
+                 API LAYER
+                     |
+                     v
+             APPLICATION SERVICES
+                     |
+                     v
+                DOMAIN MODEL
+                     |
+          +----------+----------+
+          |          |          |
+          v          v          v
+      REPOSITORY  EVENTS    POLICIES
+          |
+          v
+     INFRASTRUCTURE
+          |
+     +----+-----+
+     |          |
+     v          v
+  DATABASE   EXTERNAL APIs
+```
+
+Your architecture should explain:
+
+- Component responsibilities.
+- Dependency direction.
+- Data ownership.
+- Communication methods.
+- Security boundaries.
+- Failure handling.
+- Deployment boundaries.
+
+Not every project requires every component.
+
+---
+
+# 📐 20. Mandatory Capstone Design Documents
+
+Every capstone must include engineering documentation.
+
+## 20.1 Requirements Specification
+
+Document:
+
+- Problem statement.
+- Stakeholders.
+- Functional requirements.
+- Non-functional requirements.
+- Constraints.
+- Scope.
+- Acceptance criteria.
+
+## 20.2 Domain Model
+
+Document:
+
+- Entities.
+- Value objects.
+- Relationships.
+- Business invariants.
+- Domain operations.
+
+## 20.3 Architecture Specification
+
+Document:
+
+- Architecture style.
+- Component boundaries.
+- Dependencies.
+- Communication.
+- Data ownership.
+- Deployment model.
+
+## 20.4 UML Documentation
+
+Create appropriate diagrams:
+
+- Class diagram.
+- Object diagram where useful.
+- Sequence diagrams.
+- Activity diagrams.
+- State diagrams.
+- Component diagram.
+- Deployment diagram.
+
+Do not create every diagram merely to satisfy a checklist.
+
+Choose diagrams that communicate real design decisions.
+
+## 20.5 Database Specification
+
+Document:
+
+- Tables.
+- Primary keys.
+- Foreign keys.
+- Constraints.
+- Indexes.
+- Migrations.
+- Transaction boundaries.
+
+## 20.6 API Specification
+
+Document:
+
+- Endpoints.
+- HTTP methods.
+- Request and response schemas.
+- Error responses.
+- Authentication requirements.
+- Versioning strategy.
+
+## 20.7 Security Specification
+
+Document:
+
+- Assets.
+- Trust boundaries.
+- Threat model.
+- Authentication.
+- Authorisation.
+- Data protection.
+- Secret management.
+- Audit requirements.
+
+## 20.8 Testing Specification
+
+Document:
+
+- Test strategy.
+- Unit tests.
+- Integration tests.
+- End-to-end tests.
+- Contract tests where appropriate.
+- Security testing.
+- Performance testing.
+
+## 20.9 Deployment Specification
+
+Document:
+
+- Build system.
+- Dependencies.
+- Environment configuration.
+- CI/CD.
+- Artefacts.
+- Deployment process.
+- Rollback and recovery.
+
+---
+
+# 🧪 21. Capstone Testing and Quality Strategy
+
+A complete application needs evidence that its important behaviour is correct.
+
+Use multiple testing levels.
+
+```text
+                 CAPSTONE
+                     |
+        +------------+------------+
+        |            |            |
+        v            v            v
+      UNIT       INTEGRATION     E2E
+        |            |            |
+        v            v            v
+     DOMAIN       COMPONENT     USER
+     RULES        BOUNDARIES    WORKFLOWS
+        |            |            |
+        +------------+------------+
+                     |
+                     v
+              QUALITY EVIDENCE
+```
+
+## Required quality activities
+
+| Activity | Purpose |
+|---|---|
+| Unit testing | Validate isolated behaviour |
+| Integration testing | Validate component interaction |
+| Regression testing | Protect existing behaviour |
+| Static analysis | Identify suspicious source patterns |
+| Security testing | Find security weaknesses |
+| Performance testing | Evaluate workload behaviour |
+| Code review | Improve correctness and maintainability |
+| Acceptance testing | Verify requirements |
+
+## Quality evidence
+
+Keep:
+
+- Test reports.
+- Coverage reports.
+- Static analysis results.
+- Security findings.
+- Performance measurements.
+- Bug reports.
+- Review comments.
+- Resolution records.
+
+Passing tests does not prove that software is defect-free.
+
+The goal is to build multiple independent forms of confidence.
+
+---
+
+# 🔐 22. Security and Responsible Engineering
+
+A capstone should demonstrate security awareness.
+
+Important requirements:
+
+- Validate all untrusted input.
+- Enforce authorisation on the server.
+- Store credentials securely.
+- Protect secrets.
+- Use established cryptographic libraries.
+- Avoid logging sensitive information.
+- Protect dependencies.
+- Review external integrations.
+- Document security assumptions.
+- Test failure and access-control paths.
+
+## Threat-modelling exercise
+
+For your chosen project, answer:
+
+1. What information must be protected?
+2. Who might attack the system?
+3. What are the entry points?
+4. What happens if authentication is bypassed?
+5. What happens if a dependency is compromised?
+6. How are secrets stored?
+7. How are incidents detected?
+8. How can the system recover?
+
+Security is an engineering responsibility throughout the lifecycle, not a final decorative feature.
+
+---
+
+# 🤝 23. Professional GitHub Workflow
+
+Your capstone should demonstrate professional collaboration practices.
+
+## Recommended workflow
+
+```text
+             PROJECT ISSUE
+                   |
+                   v
+              ASSIGN TASK
+                   |
+                   v
+             CREATE BRANCH
+                   |
+                   v
+            IMPLEMENT FEATURE
+                   |
+                   v
+               ADD TESTS
+                   |
+                   v
+              LOCAL REVIEW
+                   |
+                   v
+            OPEN PULL REQUEST
+                   |
+                   v
+             AUTOMATED CI
+                   |
+                   v
+               CODE REVIEW
+                   |
+             +-----+-----+
+             |           |
+             v           v
+           CHANGES     APPROVED
+             |           |
+             v           v
+           UPDATE      MERGE
+                         |
+                         v
+                      RELEASE
+```
+
+## Example branch names
+
+```text
+feature/student-registration
+feature/course-enrolment
+fix/payment-validation
+refactor/repository-layer
+docs/architecture
+test/enrolment-service
+```
+
+## Commit message examples
+
+```text
+feat: add student registration workflow
+
+test: add enrolment validation tests
+
+fix: prevent duplicate course enrolment
+
+refactor: separate payment provider adapter
+
+docs: document database architecture
+```
+
+## Pull request requirements
+
+Each pull request should explain:
+
+- What changed?
+- Why was it necessary?
+- How was it implemented?
+- Which tests were added?
+- Were there security implications?
+- Are there database migrations?
+- Are there breaking changes?
+
+The purpose of GitHub collaboration is to make engineering work traceable and reviewable.
+
+---
+
+# 🏗️ 24. Build and Delivery Requirements
+
+Every capstone should have a repeatable build process.
+
+It should be possible for another developer to understand how to:
+
+1. Obtain the source code.
+2. Install or restore dependencies.
+3. Configure the environment.
+4. Build the application.
+5. Execute automated tests.
+6. Run the application.
+7. Package the application.
+8. Deploy the application.
+
+## Minimum CI pipeline
+
+```text
+        SOURCE CHANGE
+              |
+              v
+        CHECKOUT SOURCE
+              |
+              v
+        RESTORE DEPENDENCIES
+              |
+              v
+             BUILD
+              |
+              v
+       STATIC ANALYSIS
+              |
+              v
+         UNIT TESTS
+              |
+              v
+      INTEGRATION TESTS
+              |
+              v
+       SECURITY CHECKS
+              |
+              v
+       PACKAGE ARTEFACT
+              |
+              v
+       DELIVERY VALIDATION
+```
+
+A production deployment should also include release controls and post-deployment verification appropriate to the system.
+
+---
+
+# 🌍 25. Multi-Language Capstone Requirements
+
+The programme is not limited to C++.
+
+You should demonstrate that you understand how OOP and software engineering differ across language ecosystems.
+
+## Core implementation expectations
+
+| Language | Required demonstration |
+|---|---|
+| C++20/23 | Object model, RAII, ownership and polymorphism |
+| Java | JVM, interfaces, generics and enterprise classes |
+| Python | Dynamic objects, protocols and application architecture |
+| C# | .NET object model, interfaces and managed resources |
+| JavaScript | Prototype model and runtime behaviour |
+| TypeScript | Structural typing and static type checking |
+| Kotlin | Null safety, interfaces and delegation |
+| Swift | Value/reference semantics and protocols |
+| Go | Composition and implicit interfaces |
+| Rust | Ownership, borrowing and traits |
+
+You do not have to implement the entire capstone in all ten languages.
+
+Instead, use a deliberate comparative strategy.
+
+### Recommended evidence
+
+- One primary implementation.
+- One secondary implementation in another language.
+- One comparative implementation of a selected component.
+- A language comparison report.
+
+For example, implement a notification service in Java and Go, then compare their interface and composition models.
+
+---
+
+# 🧪 26. Capstone Demonstration Requirements
+
+A capstone is not complete when the final commit is pushed.
+
+You must be able to demonstrate the system.
+
+## Technical demonstration
+
+Show:
+
+1. Application startup.
+2. Main user workflows.
+3. Important domain rules.
+4. Database persistence.
+5. API operations.
+6. Authentication and authorisation.
+7. Error handling.
+8. Automated tests.
+9. CI pipeline.
+10. Deployment or reproducible local execution.
+
+## Architecture demonstration
+
+Explain:
+
+- Why you selected the architecture.
+- Why you chose the programming language.
+- How modules communicate.
+- How dependencies are managed.
+- How business rules are protected.
+- How failures are handled.
+- How the system can evolve.
+
+## Engineering demonstration
+
+Show:
+
+- Git history.
+- Pull requests.
+- Test reports.
+- Build reports.
+- Static analysis.
+- Security review.
+- Release documentation.
+
+## Presentation structure
+
+A recommended presentation:
+
+| Section | Suggested duration |
+|---|---:|
+| Problem and requirements | 5 minutes |
+| Architecture | 8 minutes |
+| Important implementation decisions | 8 minutes |
+| Live demonstration | 10 minutes |
+| Testing and security | 5 minutes |
+| Build and deployment | 5 minutes |
+| Lessons and future improvements | 4 minutes |
+
+This is a suggested format, not a mandatory time limit.
+
+---
+
+# 📁 27. Final Capstone Repository Structure
+
+The following structure is a suggested template.
+
+```text
+subject-03-final-capstone/
+│
+├── README.md
+│
+├── docs/
+│   ├── PROJECT_REQUIREMENTS.md
+│   ├── DOMAIN_MODEL.md
+│   ├── SOFTWARE_ARCHITECTURE.md
+│   ├── UML_DESIGN.md
+│   ├── DATABASE_DESIGN.md
+│   ├── API_SPECIFICATION.md
+│   ├── SECURITY_ARCHITECTURE.md
+│   ├── TEST_STRATEGY.md
+│   ├── DEPLOYMENT_ARCHITECTURE.md
+│   ├── PERFORMANCE_REPORT.md
+│   ├── ARCHITECTURAL_DECISIONS.md
+│   └── FINAL_ENGINEERING_REPORT.md
+│
+├── src/
+│   ├── domain/
+│   ├── application/
+│   ├── infrastructure/
+│   └── presentation/
+│
+├── tests/
+│   ├── unit/
+│   ├── integration/
+│   └── e2e/
+│
+├── database/
+│   └── migrations/
+│
+├── deployment/
+│   ├── docker/
+│   └── environments/
+│
+├── scripts/
+│
+├── .github/
+│   └── workflows/
+│
+├── CONTRIBUTING.md
+├── SECURITY.md
+├── LICENSE
+└── .gitignore
+```
+
+The structure should be adapted to the selected language, framework and architecture.
+
+---
+
+# 📚 28. Required Capstone Documentation
+
+The following documents form the final engineering evidence package.
+
+| Document | Purpose |
+|---|---|
+| `README.md` | Explain the product and how to run it |
+| `PROJECT_REQUIREMENTS.md` | Define scope and requirements |
+| `DOMAIN_MODEL.md` | Explain the business domain |
+| `SOFTWARE_ARCHITECTURE.md` | Explain system structure |
+| `UML_DESIGN.md` | Visualise important design decisions |
+| `DATABASE_DESIGN.md` | Document persistence |
+| `API_SPECIFICATION.md` | Define interfaces |
+| `SECURITY_ARCHITECTURE.md` | Explain security controls |
+| `TEST_STRATEGY.md` | Define quality approach |
+| `PERFORMANCE_REPORT.md` | Present measurements |
+| `DEPLOYMENT_ARCHITECTURE.md` | Explain delivery |
+| `ARCHITECTURAL_DECISIONS.md` | Record important choices |
+| `FINAL_ENGINEERING_REPORT.md` | Present overall results |
+
+Documentation should describe the actual implementation.
+
+Do not claim that an architectural feature exists merely because it appears in a design document.
+
+---
+
+# 🧑‍💼 29. Internship Simulation — Professional Engineering Levels
+
+This programme includes four internal training levels.
+
+They represent increasing responsibility within the self-directed training environment.
+
+They are not official employment titles or accredited internship credentials.
+
+## L1 — Guided Developer Training
+
+Expected capability:
+
+- Understand defined tasks.
+- Follow implementation guidance.
+- Write basic tests.
+- Document work.
+
+## L2 — Independent Feature Development
+
+Expected capability:
+
+- Analyse feature requirements.
+- Implement features independently.
+- Debug issues.
+- Write tests.
+- Submit pull requests.
+
+## L3 — Team-Level Engineering Simulation
+
+Expected capability:
+
+- Work with modular architecture.
+- Review code.
+- Integrate components.
+- Handle engineering trade-offs.
+- Participate in release preparation.
+
+## L4 — Professional Project Ownership
+
+Expected capability:
+
+- Own a subsystem or project.
+- Define technical direction.
+- Manage quality and delivery.
+- Address operational concerns.
+- Maintain the application.
+- Communicate engineering decisions.
+
+### Responsibility progression
+
+```text
+L1 — FOLLOW AND LEARN
+          |
+          v
+L2 — BUILD INDEPENDENTLY
+          |
+          v
+L3 — COLLABORATE AND INTEGRATE
+          |
+          v
+L4 — OWN AND DELIVER
+```
+
+---
+
+# 📊 30. Final Subject 03 Assessment Framework
+
+The final assessment should evaluate technical knowledge and professional engineering capability.
+
+## Technical assessment
+
+| Dimension | Weight |
+|---|---:|
+| OOP fundamentals | 10% |
+| Memory and object lifecycle | 10% |
+| Multi-language engineering | 10% |
+| Software design and architecture | 15% |
+| SOLID and design patterns | 10% |
+| Implementation and problem-solving | 15% |
+| Testing and quality assurance | 10% |
+| Security and reliability | 10% |
+| Performance and optimisation | 5% |
+| **Total** | **95%** |
+
+## Professional assessment
+
+| Dimension | Weight |
+|---|---:|
+| Requirements and documentation | 2% |
+| Git and collaboration | 1% |
+| CI/CD and delivery | 1% |
+| Final presentation and engineering defence | 1% |
+| **Total** | **5%** |
+
+These are proposed programme weights.
+
+They can be adjusted to reflect the complexity of the selected capstone and the evidence available.
+
+## Final project evaluation
+
+| Dimension | Evaluation focus |
+|---|---|
+| Correctness | Does the software satisfy requirements? |
+| Architecture | Are boundaries and responsibilities clear? |
+| Maintainability | Can another developer understand and modify it? |
+| Security | Are important threats addressed? |
+| Reliability | Does the system handle failures appropriately? |
+| Testing | Is there credible quality evidence? |
+| Delivery | Can the application be built and run reproducibly? |
+| Documentation | Are technical decisions explained? |
+| Ownership | Can the developer defend and maintain the solution? |
+
+---
+
+# 🏅 31. Final Mastery Framework
+
+Subject 03 uses five mastery levels.
+
+| Level | Name | Demonstrated capability |
+|---|---|---|
+| L0 | Not Started | No demonstrated work |
+| L1 | Concepts Understood | Can explain fundamental concepts |
+| L2 | Implementation Completed | Can implement guided solutions |
+| L3 | Independent Engineering | Can independently design and develop features |
+| L4 | Professional Project Ownership | Can deliver and maintain substantial software |
+| L5 | Mastery Demonstrated | Can solve unfamiliar problems and defend engineering decisions |
+
+Track mastery separately for:
+
+- OOP theory.
+- Multi-language programming.
+- Memory and resource management.
+- Software design.
+- Architecture.
+- Testing.
+- Security.
+- Collaboration.
+- Delivery.
+- Project ownership.
+
+A single successful project does not automatically establish mastery of every programming language or every engineering discipline.
+
+---
+
+# 🧠 32. Final Engineering Interview Preparation
+
+The final capstone should prepare you to explain your engineering decisions.
+
+You should be comfortable answering questions such as:
+
+### OOP and Design
+
+1. What is the difference between composition and inheritance?
+2. When should an abstract class be used instead of an interface?
+3. What is the Liskov Substitution Principle?
+4. How does encapsulation protect invariants?
+5. What are the consequences of shared mutable state?
+
+### Architecture
+
+6. Why did you select your architecture?
+7. How did you identify module boundaries?
+8. How do you control dependencies?
+9. What is the difference between a modular monolith and microservices?
+10. How would you evolve your system?
+
+### Memory and Resources
+
+11. How are objects created and destroyed in your chosen language?
+12. What is ownership?
+13. How do you prevent resource leaks?
+14. How do you manage concurrent access?
+
+### Testing and Quality
+
+15. What is the difference between unit and integration testing?
+16. How do you test failure scenarios?
+17. What does code coverage actually measure?
+18. How do you prevent regression defects?
+
+### Security and Reliability
+
+19. How does authentication differ from authorisation?
+20. How do you protect secrets?
+21. How do you handle external service failures?
+22. How do you make retryable operations safe?
+
+### Production Engineering
+
+23. How is your application built?
+24. What happens inside your CI pipeline?
+25. How do you deploy a new version?
+26. How would you roll back a faulty release?
+27. How do you monitor application health?
+
+### Project Ownership
+
+28. What was your most difficult engineering decision?
+29. What would you redesign if you started again?
+30. What technical debt remains?
+31. What evidence proves that your application works?
+32. What would be your next development milestone?
+
+Do not memorise answers without understanding your own implementation.
+
+The strongest defence is being able to explain the actual code and decisions.
+
+---
+
+# 📦 33. Final Subject 03 Portfolio
+
+At the end of this subject, your portfolio should contain evidence of different engineering capabilities.
+
+| Portfolio category | Recommended evidence |
+|---|---|
+| OOP fundamentals | Student Management System |
+| Domain modelling | Banking Simulation |
+| Memory safety | Resource Management Library |
+| Polymorphism | Notification Framework |
+| Multi-language engineering | Multi-Language Task Manager |
+| Architecture | Modular Chat Application |
+| SOLID and patterns | Plugin-Based Application |
+| Reusable libraries | Logging Framework |
+| Configuration engineering | Configuration Management System |
+| Interoperability | Cross-Language Service Framework |
+| Production delivery | Production-Style Application |
+| Full engineering ownership | Final Capstone |
+
+## What makes a strong portfolio?
+
+A strong portfolio should demonstrate:
+
+- Clear problem statements.
+- Readable source code.
+- Meaningful commit history.
+- Automated tests.
+- Architecture documentation.
+- Reproducible build instructions.
+- Demonstrable functionality.
+- Honest limitations.
+- Evidence of continuous improvement.
+
+Avoid creating many unfinished repositories simply to increase repository count.
+
+A smaller number of well-engineered projects can communicate your ability more convincingly.
+
+---
+
+# 🌱 34. Open-Source Engineering and GSoC Readiness
+
+The skills developed through Subject 03 also provide a foundation for open-source participation.
+
+Open-source contributions require more than writing new code.
+
+You must be able to:
+
+1. Explore an unfamiliar repository.
+2. Understand its architecture.
+3. Read contribution guidelines.
+4. Reproduce issues.
+5. Understand existing tests.
+6. Make a focused change.
+7. Add regression tests.
+8. Submit a pull request.
+9. Respond to code review.
+10. Maintain your contribution.
+
+## Open-source contribution progression
+
+```text
+       EXPLORE REPOSITORY
+               |
+               v
+          UNDERSTAND CODE
+               |
+               v
+          FIND A PROBLEM
+               |
+               v
+         REPRODUCE ISSUE
+               |
+               v
+          IMPLEMENT FIX
+               |
+               v
+           ADD TESTS
+               |
+               v
+          OPEN PR
+               |
+               v
+        RECEIVE REVIEW
+               |
+               v
+          IMPROVE CODE
+               |
+               v
+           CONTRIBUTE
+```
+
+## GSoC preparation connection
+
+Subject 03 provides useful preparation for:
+
+- Reading unfamiliar codebases.
+- Understanding architecture.
+- Working with GitHub.
+- Debugging.
+- Writing tests.
+- Designing features.
+- Communicating technical decisions.
+- Responding to reviews.
+
+However, completing this subject does not guarantee selection for Google Summer of Code.
+
+Actual readiness also depends on organisation-specific knowledge, meaningful contributions, communication and proposal quality.
+
+---
+
+# 🧪 35. Final Capstone Execution Plan
+
+Do not attempt to build the complete capstone in one enormous development session.
+
+Use incremental milestones.
+
+| Milestone | Focus | Expected outcome |
+|---|---|---|
+| M01 | Problem discovery | Clear problem statement |
+| M02 | Requirements | Approved scope |
+| M03 | Domain modelling | Domain model |
+| M04 | Architecture | System design |
+| M05 | Foundation | Project structure and build |
+| M06 | Core domain | Main business objects |
+| M07 | Persistence | Database integration |
+| M08 | Application services | Business workflows |
+| M09 | APIs | External interfaces |
+| M10 | Security | Authentication and permissions |
+| M11 | Testing | Automated quality evidence |
+| M12 | Observability | Logs and monitoring |
+| M13 | Performance | Measurements and improvements |
+| M14 | CI/CD | Automated delivery |
+| M15 | Deployment | Running application |
+| M16 | Review | Architecture and quality review |
+| M17 | Presentation | Final demonstration |
+| M18 | Maintenance | Improvement roadmap |
+
+Each milestone should have:
+
+- An owner.
+- A clear objective.
+- Acceptance criteria.
+- Expected deliverables.
+- Verification evidence.
+
+This makes progress measurable.
+
+---
+
+# 📝 36. Final Capstone Completion Checklist
+
+## Problem and Requirements
+
+- [ ] Problem statement completed.
+- [ ] Stakeholders identified.
+- [ ] Functional requirements documented.
+- [ ] Non-functional requirements documented.
+- [ ] Scope and constraints defined.
+- [ ] Acceptance criteria established.
+
+## Design and Architecture
+
+- [ ] Domain model completed.
+- [ ] Responsibilities identified.
+- [ ] Architecture documented.
+- [ ] UML diagrams completed where appropriate.
+- [ ] Database architecture documented.
+- [ ] API contracts documented.
+- [ ] Architectural decisions recorded.
+
+## Implementation
+
+- [ ] Core business logic implemented.
+- [ ] Object invariants protected.
+- [ ] Dependencies controlled.
+- [ ] Error handling implemented.
+- [ ] Persistence integrated.
+- [ ] APIs implemented.
+- [ ] Security controls implemented.
+
+## Quality
+
+- [ ] Unit tests completed.
+- [ ] Integration tests completed.
+- [ ] Regression tests added.
+- [ ] Static analysis configured.
+- [ ] Security review completed.
+- [ ] Performance evaluated.
+
+## Collaboration and Delivery
+
+- [ ] Git repository organised.
+- [ ] Meaningful commit history available.
+- [ ] Pull request workflow demonstrated.
+- [ ] CI pipeline configured.
+- [ ] Build instructions documented.
+- [ ] Deployment process documented.
+- [ ] Recovery plan documented.
+
+## Final Demonstration
+
+- [ ] Application can be executed.
+- [ ] Important workflows demonstrated.
+- [ ] Test results presented.
+- [ ] Architecture explained.
+- [ ] Engineering decisions defended.
+- [ ] Limitations documented.
+- [ ] Future improvements identified.
+
+---
+
+# 🎓 37. Final Subject 03 Achievement
+
+Completing all eight stages and demonstrating the required mastery evidence means you have worked through the full Subject 03 curriculum.
+
+## Final achievement statement
+
+**Subject 03 — Object-Oriented Programming & Multi-Language Software Engineering**
+
+The learner has studied and practised:
+
+- Programming paradigms and OOP fundamentals.
+- Object construction and encapsulation.
+- Memory, ownership and resource management.
+- Inheritance and polymorphism.
+- Multi-language programming models.
+- Object-oriented analysis and design.
+- UML and software architecture.
+- SOLID principles and design patterns.
+- Dependency injection and modular engineering.
+- Refactoring and maintainable architecture.
+- Testing, debugging and static analysis.
+- Git, GitHub and collaborative development.
+- Build systems, CI/CD and software delivery.
+- Production-grade application development.
+- Engineering projects and capstone delivery.
+
+**Achievement status:** Earned only after the relevant practical work, project evidence and assessments have been completed and reviewed.
+
+This is a self-directed learning programme, not an accredited qualification or professional certification.
+
+---
+
+# 🧠 38. The Final Mental Model
+
+Let's visualise the entire journey one final time.
+
+```text
+                SOFTWARE ENGINEER
+                        |
+          +-------------+-------------+
+          |             |             |
+          v             v             v
+       THINKING       DESIGNING    BUILDING
+          |             |             |
+          v             v             v
+       ANALYSIS     ARCHITECTURE  IMPLEMENTATION
+          |             |             |
+          +-------------+-------------+
+                        |
+                        v
+                   QUALITY
+                        |
+             +----------+----------+
+             |          |          |
+             v          v          v
+           TESTING   SECURITY   DEBUGGING
+             |          |          |
+             +----------+----------+
+                        |
+                        v
+                    DELIVERY
+                        |
+             +----------+----------+
+             |          |          |
+             v          v          v
+            GIT        CI/CD     DEPLOYMENT
+             |          |          |
+             +----------+----------+
+                        |
+                        v
+                  MAINTENANCE
+                        |
+                        v
+                    EVOLUTION
+```
+
+## Ten final engineering principles
+
+1. Understand the problem before selecting a technology. 🧠
+2. Design before building, but validate designs through implementation. 🏗️
+3. Prefer clear responsibilities over unnecessarily complicated abstractions. 🧩
+4. Respect memory, ownership and resource lifecycles. 🔐
+5. Use language-specific strengths instead of forcing identical implementations. 🌐
+6. Protect business rules and data integrity. 🛡️
+7. Test behaviour and important failure scenarios. 🧪
+8. Make development and delivery repeatable. ⚙️
+9. Document decisions and communicate clearly. 📝
+10. Build software that other engineers can understand, operate and improve. 🚀
+
+---
+
+# 📊 39. Module 48 Completion Status
+
+| Component | Status |
+|---|---|
+| Capstone methodology | Documented |
+| Twelve-project portfolio | Defined |
+| Capstone selection framework | Defined |
+| Engineering lifecycle | Defined |
+| Architecture requirements | Defined |
+| Multi-language expectations | Defined |
+| Testing and security strategy | Defined |
+| GitHub workflow | Defined |
+| CI/CD requirements | Defined |
+| Internship simulation | Defined |
+| Final assessment | Defined |
+| Portfolio requirements | Defined |
+| Open-source preparation | Defined |
+| Practical implementation | Pending |
+| Capstone demonstration | Pending |
+| Mastery evidence | Pending |
+
+---
+
+# 🏁 40. Subject 03 — Final Conclusion
+
+You have reached the end of the 48-module architecture. 🏆
+
+But remember one important thing:
+
+**Completing the documentation is not the same as completing the training.**
+
+The real learning happens when you implement the projects, encounter unexpected bugs, investigate unfamiliar code, redesign weak architecture, write tests, receive code review and successfully deliver working software. 💻
+
+Your final objective is not to memorise 48 module titles.
+
+It is to become capable of taking an unfamiliar software problem and engineering a reliable solution using the right concepts, tools, languages and professional practices. 🧠
+
+### Your final engineering challenge
+
+Build one substantial application from requirements to deployment, maintain its documentation, demonstrate its functionality and defend your technical decisions.
+
+**Learn like a student. Think like an engineer. Build like a developer. Deliver like a professional.** 🚀
