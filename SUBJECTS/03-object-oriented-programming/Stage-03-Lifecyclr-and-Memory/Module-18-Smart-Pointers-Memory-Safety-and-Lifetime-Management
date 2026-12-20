@@ -1,0 +1,2609 @@
+# Module 18 — Smart Pointers, Memory Safety and Lifetime Management 🔐
+
+> **Subject 03:** Object-Oriented Programming & Multi-Language Software Engineering  
+> **Stage III:** Lifecycle and Memory  
+> **Module:** 18 of 48  
+> **Technical Track:** Smart Pointers, Ownership, Memory Safety and Lifetime Management  
+> **Professional Track:** Safe Resource Ownership, Debugging and Reliability Engineering  
+> **Difficulty:** Beginner → Intermediate → Advanced  
+> **Training Level:** L1 Guided Developer Training → L2 Independent Feature Development
+
+---
+
+# 1. Welcome to Smart Pointers! 🚀
+
+Imagine you are building a university management application.
+
+Your application contains:
+
+- Student objects.
+- Faculty objects.
+- Department objects.
+- Course objects.
+- Database-related objects.
+- File-management objects.
+- Network communication objects.
+
+Different parts of the application need to access these objects.
+
+Now imagine one object gets destroyed while another object is still trying to use it.
+
+BOOM! 💥 Your application may crash.
+
+Or imagine two objects accidentally delete the same memory allocation.
+
+BOOM AGAIN! 💥 You may get undefined behaviour.
+
+Or imagine objects keep each other alive even though nobody outside the cycle needs them.
+
+Congratulations! 🎉 You have created a memory-management problem.
+
+This is exactly why understanding pointers, ownership and lifetime management is essential.
+
+## 1.1 What Is a Smart Pointer?
+
+A **smart pointer** is an object that behaves like a pointer while providing additional ownership and lifetime-management behaviour.
+
+In C++, smart pointers help manage dynamically allocated objects automatically according to their ownership rules.
+
+The three most important standard smart pointers are:
+
+1. `std::unique_ptr`
+2. `std::shared_ptr`
+3. `std::weak_ptr`
+
+They are provided by the C++ standard library through:
+
+```cpp
+#include <memory>
+```
+
+Their main purpose is to make resource ownership safer and easier to express.
+
+### The Big Picture
+
+```text
+                  SMART POINTERS
+                        |
+             +----------+----------+
+             |          |          |
+             v          v          v
+         unique_ptr  shared_ptr  weak_ptr
+             |          |          |
+             v          v          v
+          Exclusive   Shared     Non-owning
+          Ownership   Ownership  Observation
+```
+
+Let's understand all three from the beginning. 😎
+
+---
+
+# 2. Learning Objectives 🎯
+
+By the end of this module, you should be able to:
+
+1. Explain pointers and memory addresses.
+2. Differentiate raw pointers and smart pointers.
+3. Understand stack and heap memory.
+4. Understand pointer ownership.
+5. Understand memory safety.
+6. Identify dangling pointers.
+7. Identify use-after-free errors.
+8. Identify double-free errors.
+9. Identify memory leaks.
+10. Understand `std::unique_ptr`.
+11. Understand `std::shared_ptr`.
+12. Understand `std::weak_ptr`.
+13. Understand reference counting.
+14. Understand ownership graphs.
+15. Understand circular references.
+16. Understand custom deleters.
+17. Understand smart pointers with classes and containers.
+18. Understand lifetime management in C++.
+19. Compare C++ smart pointers with Rust ownership.
+20. Compare C++ memory management with Java, Python and other languages.
+21. Design safe APIs and resource-owning classes.
+22. Debug and test memory-management problems.
+23. Apply memory-safety practices in production software.
+
+---
+
+# 3. Prerequisites and Knowledge Connections 📚
+
+This module completes Stage III by combining the concepts from previous modules.
+
+| Module | Knowledge Connection |
+|---|---|
+| Module 10 | Destructors and object lifetime |
+| Module 13 | Memory layout and storage duration |
+| Module 14 | Copying and assignment |
+| Module 15 | Shallow copy, deep copy and ownership |
+| Module 16 | RAII and resource management |
+| Module 17 | Move semantics and ownership transfer |
+
+Remember these concepts:
+
+- A pointer stores an address.
+- An object has a lifetime.
+- A resource needs an ownership policy.
+- A destructor can release owned resources.
+- Copying and moving have different semantics.
+- References provide access but do not automatically imply ownership.
+
+Now we can understand smart pointers properly. 🧠
+
+---
+
+# 4. First Understand Memory and Addresses 🧩
+
+Before smart pointers, let's understand ordinary pointers.
+
+Imagine your computer's memory is a massive apartment building.
+
+Each room has an address.
+
+A variable occupies some memory, and that memory has an address.
+
+Example:
+
+```cpp
+int age = 20;
+```
+
+Conceptually:
+
+```text
+        MEMORY
+    +-------------+
+    |             |
+    |  ADDRESS    |
+    |  0x1000     |
+    |             |
+    |  VALUE = 20 |
+    |             |
+    +-------------+
+```
+
+The exact address is determined at runtime and is not fixed by this example.
+
+## 4.1 What Is a Pointer?
+
+A pointer is a variable that stores the address of another object or function, depending on its type.
+
+Example:
+
+```cpp
+int age = 20;
+
+int* pointer = &age;
+```
+
+Let's understand the symbols.
+
+| Symbol | Meaning |
+|---|---|
+| `int` | Integer type |
+| `*` in declaration | Declares a pointer |
+| `pointer` | Pointer variable |
+| `&age` | Obtains the address of `age` |
+
+Visualisation:
+
+```text
+          age
+           |
+           v
+     +-----------+
+     |    20     |
+     +-----------+
+           ^
+           |
+           | address
+           |
+        pointer
+```
+
+The pointer stores the address of `age`.
+
+## 4.2 Dereferencing
+
+Dereferencing means accessing the object through a pointer.
+
+```cpp
+int age = 20;
+
+int* pointer = &age;
+
+std::cout << *pointer;
+```
+
+Output:
+
+```text
+20
+```
+
+Here:
+
+```cpp
+*pointer
+```
+
+accesses the object that the pointer refers to.
+
+## 4.3 Pointer Modification
+
+```cpp
+int age = 20;
+
+int* pointer = &age;
+
+*pointer = 25;
+```
+
+Now:
+
+```cpp
+age == 25
+```
+
+The pointer accesses and modifies the original object.
+
+---
+
+# 5. Stack and Heap Memory 🧠
+
+You have already studied memory layout in Module 13.
+
+Let's revise the distinction.
+
+## 5.1 Stack Storage
+
+Local automatic variables commonly have automatic storage duration.
+
+Example:
+
+```cpp
+void function() {
+    int number = 10;
+}
+```
+
+The lifetime of `number` ends when its block exits.
+
+The exact physical implementation of automatic storage is determined by the compiler and runtime.
+
+## 5.2 Dynamic Allocation
+
+Dynamic allocation allows an object to be created with a lifetime that is not automatically tied to the end of the block in which its pointer variable exists.
+
+Example:
+
+```cpp
+int* pointer = new int(100);
+```
+
+The dynamically allocated integer remains alive until its allocation is released.
+
+```cpp
+delete pointer;
+```
+
+### Visualisation
+
+```text
+             PROGRAM MEMORY
+          +-------------------+
+          |                   |
+          | AUTOMATIC OBJECTS |
+          |                   |
+          | number = 10       |
+          |                   |
+          +-------------------+
+
+          +-------------------+
+          |                   |
+          | DYNAMIC STORAGE   |
+          |                   |
+          | integer = 100     |
+          |                   |
+          +-------------------+
+                    ^
+                    |
+                 pointer
+```
+
+The pointer variable and dynamically allocated object have separate lifetimes.
+
+This distinction is important.
+
+---
+
+# 6. Why Raw Pointers Can Be Dangerous 🚨
+
+Raw pointers are powerful.
+
+They are also easy to misuse.
+
+Let's examine common problems.
+
+## 6.1 Memory Leak
+
+A memory leak occurs when dynamically allocated memory is no longer properly managed or released.
+
+Example:
+
+```cpp
+int* pointer = new int(100);
+
+pointer = nullptr;
+```
+
+What happened?
+
+The pointer originally stored the address of the allocation.
+
+Then we replaced that address with `nullptr`.
+
+We lost access to the allocation without deleting it.
+
+```text
+BEFORE:
+
+pointer --------> ALLOCATION
+
+
+AFTER:
+
+pointer --------> nullptr
+
+ALLOCATION ------> LOST ACCESS
+```
+
+The allocation remains occupied until reclaimed through another mechanism or process termination.
+
+This is a memory leak.
+
+## 6.2 Dangling Pointer
+
+A dangling pointer refers to an object or storage that is no longer valid.
+
+Example:
+
+```cpp
+int* pointer = new int(100);
+
+delete pointer;
+```
+
+The allocation is released.
+
+But the pointer variable still contains its previous address.
+
+```text
+pointer --------> RELEASED STORAGE
+```
+
+The pointer is now dangling.
+
+Dereferencing it is undefined behaviour.
+
+## 6.3 Double Free
+
+Double free happens when the same allocation is released more than once.
+
+```cpp
+int* pointer = new int(100);
+
+delete pointer;
+
+delete pointer;
+```
+
+This has undefined behaviour.
+
+## 6.4 Use-After-Free
+
+Use-after-free occurs when a program accesses an object after its lifetime has ended.
+
+```cpp
+int* pointer = new int(100);
+
+delete pointer;
+
+std::cout << *pointer;
+```
+
+The final line attempts to access released storage.
+
+This is undefined behaviour.
+
+## 6.5 Common Pointer Problems
+
+| Problem | Meaning |
+|---|---|
+| Memory leak | Allocation is not properly released |
+| Dangling pointer | Pointer refers to invalid storage |
+| Double free | Same allocation is released more than once |
+| Use-after-free | Program accesses an object after its lifetime ends |
+| Null dereference | Program attempts invalid access through a null pointer |
+| Buffer overflow | Program accesses beyond an object's valid bounds |
+
+These bugs can cause crashes, data corruption and security vulnerabilities.
+
+---
+
+# 7. The Ownership Problem 🔐
+
+Suppose you create a dynamically allocated object.
+
+```cpp
+int* pointer = new int(100);
+```
+
+Who is responsible for deleting it?
+
+The answer must be clear.
+
+That responsibility is called ownership.
+
+**Ownership defines which part of a program is responsible for managing an object's or resource's lifetime.**
+
+Consider this example:
+
+```text
+       OBJECT A
+           |
+           v
+       RESOURCE X
+```
+
+Object A owns Resource X.
+
+When Object A is destroyed, its ownership policy determines what happens to Resource X.
+
+But what if two objects both believe they own the same resource?
+
+```text
+       OBJECT A        OBJECT B
+           |              |
+           +------+-------+
+                  |
+                  v
+              RESOURCE X
+```
+
+If both independently delete Resource X, the program can experience a double-free error.
+
+Smart pointers help make these ownership relationships explicit.
+
+---
+
+# 8. Smart Pointer No. 1 — std::unique_ptr 🔒
+
+`std::unique_ptr` represents exclusive ownership of a dynamically managed object or resource.
+
+In simple words:
+
+**One unique pointer owns the resource at a time.**
+
+Example:
+
+```cpp
+#include <iostream>
+#include <memory>
+
+int main() {
+    std::unique_ptr<int> pointer =
+        std::make_unique<int>(100);
+
+    std::cout << *pointer << '\n';
+}
+```
+
+Output:
+
+```text
+100
+```
+
+Let's understand the important parts.
+
+```cpp
+std::unique_ptr<int>
+```
+
+A smart pointer that manages an integer.
+
+```cpp
+std::make_unique<int>(100)
+```
+
+Creates an integer dynamically and returns a `unique_ptr` that owns it.
+
+```cpp
+*pointer
+```
+
+Accesses the managed integer.
+
+When `pointer` is destroyed, its managed object is automatically destroyed.
+
+This is RAII in action.
+
+## 8.1 Visualisation
+
+```text
+           unique_ptr
+                |
+                v
+          +-----------+
+          |           |
+          |   100     |
+          |           |
+          +-----------+
+```
+
+There is one exclusive owner.
+
+## 8.2 Why Is It Called Unique?
+
+Because ownership is exclusive.
+
+You cannot copy a `unique_ptr`.
+
+Example:
+
+```cpp
+auto first = std::make_unique<int>(100);
+
+// auto second = first; // Compilation error
+```
+
+Why?
+
+If copying were allowed, both pointers could claim exclusive ownership.
+
+That would break the ownership guarantee.
+
+## 8.3 Transferring Ownership with std::move
+
+Although a `unique_ptr` cannot be copied, its ownership can be transferred.
+
+```cpp
+auto first = std::make_unique<int>(100);
+
+auto second = std::move(first);
+```
+
+Now:
+
+- `second` owns the integer.
+- `first` is empty.
+
+Visualisation:
+
+```text
+BEFORE:
+
+first --------> INTEGER 100
+
+
+AFTER:
+
+first --------> nullptr
+
+second -------> INTEGER 100
+```
+
+This is an example of move semantics from Module 17.
+
+## 8.4 Accessing the Managed Object
+
+```cpp
+auto pointer = std::make_unique<int>(50);
+
+std::cout << *pointer;
+```
+
+You can also obtain the stored raw pointer without transferring ownership:
+
+```cpp
+int* raw = pointer.get();
+```
+
+Important:
+
+`get()` does not release ownership.
+
+The `unique_ptr` remains the owner.
+
+Do not independently delete the pointer returned by `get()`.
+
+## 8.5 Releasing Ownership
+
+```cpp
+int* raw = pointer.release();
+```
+
+`release()` returns the raw pointer and makes the `unique_ptr` empty.
+
+It does not delete the object.
+
+You become responsible for the returned resource.
+
+Use `release()` only when transferring ownership into another explicitly managed mechanism.
+
+## 8.6 Resetting the Pointer
+
+```cpp
+pointer.reset();
+```
+
+This destroys the currently managed object and leaves the pointer empty.
+
+You can also reset it to manage another resource:
+
+```cpp
+pointer.reset(new int(200));
+```
+
+Prefer `std::make_unique` for ordinary construction.
+
+## 8.7 Unique Pointer with Arrays
+
+```cpp
+std::unique_ptr<int[]> numbers =
+    std::make_unique<int[]>(5);
+
+numbers[0] = 10;
+numbers[1] = 20;
+```
+
+The array specialization manages an array allocation.
+
+The appropriate array deletion mechanism is handled automatically.
+
+## 8.8 When Should You Use unique_ptr?
+
+Use it when:
+
+- One component owns an object.
+- Ownership should transfer between components.
+- A class owns a resource exclusively.
+- You want automatic cleanup without shared ownership.
+- You need to express clear ownership in an API.
+
+**Prefer `unique_ptr` when exclusive ownership is sufficient.**
+
+---
+
+# 9. Smart Pointer No. 2 — std::shared_ptr 🤝
+
+Sometimes multiple parts of a program genuinely need shared ownership.
+
+Imagine a university course object.
+
+Several student records may refer to the same course.
+
+The course should remain alive while at least one owning reference remains.
+
+This is where `std::shared_ptr` is useful.
+
+**`std::shared_ptr` provides shared ownership of a managed object.**
+
+Example:
+
+```cpp
+#include <iostream>
+#include <memory>
+
+int main() {
+    std::shared_ptr<int> first =
+        std::make_shared<int>(100);
+
+    std::shared_ptr<int> second = first;
+
+    std::cout << *first << '\n';
+    std::cout << *second << '\n';
+}
+```
+
+Both smart pointers share ownership of the same integer.
+
+## 9.1 Visualisation
+
+```text
+        shared_ptr A      shared_ptr B
+             |                 |
+             +--------+--------+
+                      |
+                      v
+                 +---------+
+                 |   100   |
+                 +---------+
+```
+
+There are two owning smart-pointer objects.
+
+But there is only one managed integer.
+
+## 9.2 Reference Counting
+
+`shared_ptr` uses a shared ownership control block.
+
+The control block tracks ownership information, including the strong reference count.
+
+Conceptually:
+
+```text
+         MANAGED OBJECT
+                |
+                v
+          CONTROL BLOCK
+                |
+                v
+          STRONG COUNT
+```
+
+When another `shared_ptr` shares ownership, the strong count increases.
+
+When an owning `shared_ptr` is destroyed or reset, the strong count decreases.
+
+When the last strong owner disappears, the managed object is destroyed.
+
+The control block can remain alive while weak references still exist.
+
+## 9.3 Observing the Reference Count
+
+```cpp
+auto first = std::make_shared<int>(100);
+
+std::cout << first.use_count() << '\n';
+```
+
+Output:
+
+```text
+1
+```
+
+Now:
+
+```cpp
+auto second = first;
+
+std::cout << first.use_count() << '\n';
+```
+
+Output:
+
+```text
+2
+```
+
+There are now two strong owners.
+
+Important:
+
+`use_count()` is useful for observation and diagnostics.
+
+Do not build complex correctness decisions around its value, especially in concurrent programs.
+
+## 9.4 When Should You Use shared_ptr?
+
+Use it when:
+
+- Multiple components genuinely share ownership.
+- The object must survive while any owning component remains.
+- Ownership cannot be represented cleanly by one unique owner.
+- Shared lifetime is part of the actual design.
+
+Do not use `shared_ptr` simply because multiple components need to access an object.
+
+Access does not necessarily require shared ownership.
+
+A reference, pointer or `weak_ptr` may be more appropriate.
+
+---
+
+# 10. Smart Pointer No. 3 — std::weak_ptr 👀
+
+Now we reach an important problem.
+
+Suppose you have a shared object.
+
+Another component needs to observe it.
+
+But you do not want that observer to extend the object's lifetime.
+
+What should you use?
+
+`std::weak_ptr`.
+
+**`std::weak_ptr` provides non-owning observation of an object managed through shared ownership.**
+
+It does not increase the strong ownership count.
+
+Example:
+
+```cpp
+#include <iostream>
+#include <memory>
+
+int main() {
+    auto owner = std::make_shared<int>(100);
+
+    std::weak_ptr<int> observer = owner;
+
+    std::cout << owner.use_count() << '\n';
+}
+```
+
+Output:
+
+```text
+1
+```
+
+The weak pointer does not add another strong owner.
+
+## 10.1 Visualisation
+
+```text
+       shared_ptr
+           |
+           v
+        OBJECT
+           ^
+           |
+       weak_ptr
+```
+
+The strong pointer owns the object.
+
+The weak pointer only observes its shared-ownership control block.
+
+## 10.2 Why Do We Need lock()?
+
+A weak pointer cannot directly guarantee that the managed object is still alive.
+
+The object may have been destroyed.
+
+Use:
+
+```cpp
+auto result = observer.lock();
+```
+
+If the object still exists, `lock()` returns a `shared_ptr` that temporarily establishes strong ownership.
+
+If the object has already been destroyed, it returns an empty `shared_ptr`.
+
+Example:
+
+```cpp
+auto owner = std::make_shared<int>(100);
+
+std::weak_ptr<int> observer = owner;
+
+if (auto result = observer.lock()) {
+    std::cout << *result << '\n';
+}
+```
+
+The object is accessed only after successfully acquiring a strong reference.
+
+## 10.3 expired()
+
+You can check whether the weak pointer has expired:
+
+```cpp
+if (observer.expired()) {
+    std::cout << "Object no longer exists\n";
+}
+```
+
+However, checking `expired()` and then separately trying to access the object is not a safe substitute for `lock()`.
+
+Use `lock()` to obtain a safe temporary owning handle.
+
+---
+
+# 11. Comparing the Three Smart Pointers ⚖️
+
+| Feature | unique_ptr | shared_ptr | weak_ptr |
+|---|---|---|---|
+| Ownership | Exclusive | Shared | Non-owning |
+| Copyable | No | Yes | Yes |
+| Movable | Yes | Yes | Yes |
+| Increases strong ownership count | Not applicable | Yes | No |
+| Automatic managed-object cleanup | Yes | Yes, when last strong owner disappears | No |
+| Can directly dereference when expired? | Not applicable | Not after owner destruction | No |
+| Main purpose | One owner | Multiple owners | Observe shared object |
+
+### The Golden Rule 🏆
+
+```text
+       NEED ONE OWNER?
+              |
+              v
+          unique_ptr
+
+       NEED SHARED OWNERSHIP?
+              |
+              v
+          shared_ptr
+
+       NEED NON-OWNING
+       OBSERVATION?
+              |
+              v
+          weak_ptr
+```
+
+This simple decision model will help you choose the correct pointer in many C++ designs.
+
+---
+
+# 12. Ownership Graphs — Understanding Who Owns Whom 🕸️
+
+An ownership graph represents objects and their ownership relationships.
+
+Let's consider a university application.
+
+```text
+          UNIVERSITY
+               |
+               v
+           DEPARTMENT
+               |
+               v
+             COURSE
+               |
+               v
+            STUDENT
+```
+
+This is only a simplified conceptual hierarchy.
+
+A real domain model may have many-to-many relationships and shared resources.
+
+Now consider the ownership model:
+
+```text
+          UNIVERSITY
+               |
+          unique_ptr
+               |
+               v
+           DEPARTMENT
+               |
+          unique_ptr
+               |
+               v
+             COURSE
+               |
+          unique_ptr
+               |
+               v
+            STUDENT
+```
+
+Here, the arrows represent exclusive ownership for illustration.
+
+The actual design must follow the domain's lifecycle requirements.
+
+## 12.1 Ownership vs Association
+
+Suppose two students enrol in the same course.
+
+Both need access to the course.
+
+But does that mean both students should own the course?
+
+Not necessarily.
+
+The university's course registry might own the course.
+
+Students may simply refer to it.
+
+```text
+          UNIVERSITY
+               |
+           owns course
+               |
+               v
+             COURSE
+              ^  ^
+              |  |
+           STUDENT STUDENT
+           observes  observes
+```
+
+This is a critical design distinction.
+
+**A relationship between objects does not automatically imply an ownership relationship.**
+
+---
+
+# 13. Circular References — The Shared Ownership Trap 🔄
+
+Consider two objects.
+
+Object A owns Object B through `shared_ptr`.
+
+Object B owns Object A through another `shared_ptr`.
+
+```text
+        OBJECT A
+            |
+        shared_ptr
+            |
+            v
+        OBJECT B
+            |
+        shared_ptr
+            |
+            v
+        OBJECT A
+```
+
+This creates a strong ownership cycle.
+
+Even if all external references disappear, A and B can keep each other alive.
+
+Why?
+
+Because each object's strong reference count remains above zero.
+
+This can cause a memory leak.
+
+## 13.1 Example
+
+```cpp
+#include <memory>
+
+struct B;
+
+struct A {
+    std::shared_ptr<B> pointer;
+};
+
+struct B {
+    std::shared_ptr<A> pointer;
+};
+```
+
+If an A and B object are connected through shared pointers, they can form a cycle.
+
+## 13.2 Solution — weak_ptr
+
+Change one side to a weak reference.
+
+```cpp
+#include <memory>
+
+struct B;
+
+struct A {
+    std::shared_ptr<B> pointer;
+};
+
+struct B {
+    std::weak_ptr<A> pointer;
+};
+```
+
+Now:
+
+- A strongly owns B.
+- B only observes A.
+- B does not keep A alive.
+
+### Visualisation
+
+```text
+        OBJECT A
+            |
+        shared_ptr
+            |
+            v
+        OBJECT B
+            |
+         weak_ptr
+            |
+            v
+        OBJECT A
+```
+
+The ownership cycle is broken.
+
+### Engineering Lesson
+
+Use strong ownership only when the relationship genuinely requires it.
+
+Use weak observation when an object must refer back to an owner without extending its lifetime.
+
+---
+
+# 14. Smart Pointers and Classes 🏗️
+
+Smart pointers are especially useful when designing classes.
+
+Consider:
+
+```cpp
+#include <memory>
+#include <string>
+
+class Student {
+private:
+    std::string name;
+
+public:
+    explicit Student(std::string studentName)
+        : name(std::move(studentName)) {}
+};
+```
+
+Here, the `Student` owns its `name` value directly.
+
+A smart pointer is not needed merely because a class contains data.
+
+Now consider a class that dynamically owns another object.
+
+```cpp
+#include <memory>
+#include <string>
+
+class Student {
+private:
+    std::unique_ptr<std::string> profile;
+
+public:
+    Student()
+        : profile(std::make_unique<std::string>("Student Profile")) {}
+};
+```
+
+The `Student` object exclusively owns the profile allocation.
+
+When the `Student` is destroyed, the `unique_ptr` destroys the managed string.
+
+However, this particular example could be simplified by storing the `std::string` directly.
+
+Use dynamic allocation only when the design requires it.
+
+## 14.1 Shared Ownership in Classes
+
+```cpp
+#include <memory>
+#include <string>
+
+class Course {
+public:
+    std::string name;
+
+    explicit Course(std::string value)
+        : name(std::move(value)) {}
+};
+
+class Student {
+private:
+    std::shared_ptr<Course> course;
+
+public:
+    explicit Student(std::shared_ptr<Course> value)
+        : course(std::move(value)) {}
+};
+```
+
+Multiple students can now share ownership of one course.
+
+Whether this is the right ownership model depends on the application's lifecycle design.
+
+---
+
+# 15. Smart Pointers and Containers 📦
+
+C++ containers can store smart pointers.
+
+Example:
+
+```cpp
+#include <memory>
+#include <vector>
+
+class Student {
+public:
+    int id;
+
+    explicit Student(int value)
+        : id(value) {}
+};
+
+int main() {
+    std::vector<std::unique_ptr<Student>> students;
+
+    students.push_back(
+        std::make_unique<Student>(101)
+    );
+
+    students.push_back(
+        std::make_unique<Student>(102)
+    );
+}
+```
+
+The vector owns the `unique_ptr` objects.
+
+Each `unique_ptr` exclusively owns its corresponding `Student`.
+
+When the vector is destroyed, its elements are destroyed, and their managed students are destroyed.
+
+### Visualisation
+
+```text
+            VECTOR
+               |
+       +-------+-------+
+       |               |
+       v               v
+   unique_ptr      unique_ptr
+       |               |
+       v               v
+    Student 101     Student 102
+```
+
+This is a common pattern for polymorphic collections and dynamically allocated objects.
+
+## 15.1 Why unique_ptr Works Well with Vector
+
+`unique_ptr` is movable.
+
+When a vector reallocates its internal storage, it can move its elements.
+
+The managed objects do not need to be copied.
+
+This is particularly useful when storing objects that cannot be copied.
+
+---
+
+# 16. Smart Pointers and Polymorphism 🎭
+
+Consider a base class:
+
+```cpp
+#include <iostream>
+#include <memory>
+#include <vector>
+
+class Animal {
+public:
+    virtual void speak() const = 0;
+
+    virtual ~Animal() = default;
+};
+
+class Dog : public Animal {
+public:
+    void speak() const override {
+        std::cout << "Woof!\n";
+    }
+};
+
+class Cat : public Animal {
+public:
+    void speak() const override {
+        std::cout << "Meow!\n";
+    }
+};
+```
+
+Now store different derived objects through smart pointers.
+
+```cpp
+int main() {
+    std::vector<std::unique_ptr<Animal>> animals;
+
+    animals.push_back(std::make_unique<Dog>());
+    animals.push_back(std::make_unique<Cat>());
+
+    for (const auto& animal : animals) {
+        animal->speak();
+    }
+}
+```
+
+Output:
+
+```text
+Woof!
+Meow!
+```
+
+This demonstrates:
+
+- Polymorphism.
+- Dynamic dispatch.
+- Exclusive ownership.
+- Automatic cleanup.
+- Smart-pointer-based collections.
+
+The virtual destructor is important because objects are destroyed through a base-class pointer.
+
+---
+
+# 17. Custom Deleters — Controlling Resource Release 🛠️
+
+Sometimes a resource does not use ordinary `delete`.
+
+For example, a C library might provide:
+
+```cpp
+FILE* file = fopen("students.txt", "r");
+```
+
+The correct cleanup operation is:
+
+```cpp
+fclose(file);
+```
+
+A `unique_ptr` can use a custom deleter.
+
+Example:
+
+```cpp
+#include <cstdio>
+#include <memory>
+
+int main() {
+    using FilePtr =
+        std::unique_ptr<FILE, decltype(&fclose)>;
+
+    FilePtr file(
+        fopen("students.txt", "r"),
+        &fclose
+    );
+}
+```
+
+When `file` is destroyed, the custom deleter calls `fclose`.
+
+The `unique_ptr` now manages a resource whose cleanup operation is different from ordinary `delete`.
+
+## 17.1 Why Custom Deleters Matter
+
+Different resources require different cleanup operations.
+
+| Resource | Cleanup Operation |
+|---|---|
+| Dynamically allocated object | `delete` |
+| Dynamically allocated array | `delete[]` |
+| C file handle | `fclose` |
+| POSIX file descriptor | `close` |
+| Custom library handle | Library-specific release function |
+| Network resource | Appropriate shutdown/close operation |
+
+The cleanup function must match the acquisition mechanism.
+
+---
+
+# 18. Smart Pointers Do Not Automatically Solve Every Problem ⚠️
+
+Smart pointers improve ownership management.
+
+But they are not magic.
+
+Consider:
+
+```cpp
+std::shared_ptr<int> pointer =
+    std::make_shared<int>(100);
+```
+
+This prevents many manual deletion mistakes.
+
+But it does not guarantee:
+
+- Correct business logic.
+- Thread-safe access to the managed object.
+- Absence of data races.
+- Absence of ownership cycles.
+- Absence of excessive memory retention.
+- Correct use of external resources.
+- Correct API design.
+
+Smart pointers solve particular ownership problems.
+
+They do not make every program memory-safe automatically.
+
+---
+
+# 19. Memory Safety — The Bigger Picture 🛡️
+
+Memory safety means preventing invalid or unsafe memory operations.
+
+Examples include:
+
+- Accessing objects outside their lifetime.
+- Reading or writing beyond valid memory bounds.
+- Using invalid pointers.
+- Releasing memory incorrectly.
+- Accessing uninitialised data.
+- Violating object lifetime requirements.
+
+## 19.1 Memory Safety Problems
+
+| Problem | Description |
+|---|---|
+| Buffer overflow | Access beyond valid bounds |
+| Use-after-free | Access after object lifetime ends |
+| Double free | Releasing the same allocation twice |
+| Dangling pointer | Pointer refers to invalid storage |
+| Uninitialised access | Reading an object before proper initialisation |
+| Data race | Unsynchronised conflicting access in concurrent execution |
+
+Not all of these problems are solved by smart pointers.
+
+For example, `unique_ptr` does not prevent indexing outside an array's bounds.
+
+---
+
+# 20. Lifetime Management — Understanding How Long Objects Live ⏱️
+
+An object's lifetime is the period during which it exists as a valid object under the language's lifetime rules.
+
+Consider:
+
+```cpp
+void function() {
+    int number = 10;
+}
+```
+
+The automatic object `number` has a lifetime ending when its block exits.
+
+Now consider:
+
+```cpp
+auto pointer = std::make_unique<int>(100);
+```
+
+The managed integer remains alive while its owning `unique_ptr` retains the allocation.
+
+When the `unique_ptr` is destroyed or reset, the managed integer is destroyed.
+
+## 20.1 Ownership and Lifetime Relationship
+
+```text
+        OWNER CREATED
+              |
+              v
+        RESOURCE CREATED
+              |
+              v
+        RESOURCE IN USE
+              |
+              v
+        OWNER DESTROYED
+              |
+              v
+        RESOURCE RELEASED
+```
+
+This is a simplified model of exclusive RAII ownership.
+
+## 20.2 Lifetime Must Be Long Enough
+
+Consider:
+
+```cpp
+int* getPointer() {
+    int number = 10;
+
+    return &number;
+}
+```
+
+This is incorrect.
+
+The local object stops existing when the function returns.
+
+The returned pointer becomes dangling.
+
+A safer approach could return a value:
+
+```cpp
+int getValue() {
+    return 10;
+}
+```
+
+Or return an owning smart pointer when dynamic ownership is actually required:
+
+```cpp
+std::unique_ptr<int> createValue() {
+    return std::make_unique<int>(10);
+}
+```
+
+Do not introduce dynamic allocation unnecessarily.
+
+Returning values is often the simplest and safest design.
+
+---
+
+# 21. The Borrowing Model — Access Without Ownership 🦀
+
+Smart pointers are not the only way to express access.
+
+Sometimes a function needs to use an object temporarily without owning it.
+
+C++ commonly uses references or non-owning pointers.
+
+Example:
+
+```cpp
+void printStudent(const Student& student) {
+    // Read student data.
+}
+```
+
+The function receives a reference.
+
+It does not automatically own the student.
+
+### Visualisation
+
+```text
+         STUDENT OWNER
+                |
+                v
+             STUDENT
+                ^
+                |
+          NON-OWNING
+           REFERENCE
+                |
+                v
+           FUNCTION
+```
+
+This is conceptually similar to borrowing in Rust.
+
+However, ordinary C++ references do not provide Rust's full compile-time borrowing and lifetime enforcement.
+
+The caller must ensure the referred object remains alive for the duration of access.
+
+---
+
+# 22. C++ vs Rust Memory Safety 🦀
+
+Rust uses ownership, borrowing and lifetime rules enforced by the compiler.
+
+C++ provides powerful ownership tools but does not enforce a single universal ownership model.
+
+| Feature | C++ | Rust |
+|---|---|---|
+| Exclusive ownership | `unique_ptr` and other types | Ordinary ownership |
+| Shared ownership | `shared_ptr` | `Rc` and `Arc` |
+| Non-owning observation | References, raw pointers and `weak_ptr` | References and `Weak` |
+| Lifetime enforcement | Programmer, type system and tools | Compiler borrow checker |
+| Memory reclamation | RAII and destructors | Ownership and `Drop` |
+| Runtime garbage collection | Not part of standard C++ object management | Not required for ordinary ownership |
+| Invalid lifetime access | Possible if code is incorrect | Many cases rejected at compile time |
+
+## 22.1 Rust Shared Ownership
+
+Rust provides:
+
+- `Rc<T>` for single-threaded shared ownership.
+- `Arc<T>` for atomically reference-counted shared ownership.
+- `Weak<T>` for non-owning observation of reference-counted allocations.
+
+These concepts are broadly comparable to C++ smart pointers, but their exact APIs and safety rules differ.
+
+## 22.2 Rust Borrowing
+
+Rust references follow ownership and borrowing rules.
+
+A reference cannot safely outlive the data it refers to.
+
+The compiler checks these relationships.
+
+C++ programmers must design and enforce similar lifetime constraints through their APIs and coding practices.
+
+---
+
+# 23. Multi-Language Memory Management Comparison 🌍
+
+Different languages provide different memory-management models.
+
+| Language | Main Memory Model | Resource/Lifetime Mechanism |
+|---|---|---|
+| C++ | Explicit ownership and RAII | Smart pointers and destructors |
+| C | Manual allocation | Explicit allocation and release |
+| Rust | Ownership and borrowing | `Drop`, `Rc`, `Arc`, `Weak` |
+| Java | Garbage collection | Try-with-resources for external resources |
+| Python | Automatic memory management | Context managers for external resources |
+| C# | Garbage collection | `IDisposable` and `using` |
+| JavaScript | Garbage collection | Explicit resource APIs where supported |
+| TypeScript | JavaScript runtime model | JavaScript resource-management mechanisms |
+| Go | Garbage collection | `defer` and explicit `Close()` |
+| Kotlin/JVM | Garbage collection | `use` for suitable closeable resources |
+| Swift | Automatic Reference Counting | Strong and weak references |
+
+### Important Lesson
+
+Smart pointers are a C++ ownership toolset.
+
+Do not assume Java, Python, Go or Rust implement exactly the same pointer semantics.
+
+Learn each language's native lifetime model.
+
+---
+
+# 24. Thread Safety and Shared Ownership 🔀
+
+An important advanced topic is concurrency.
+
+`std::shared_ptr` provides thread-safe management of its shared ownership control block under the applicable operations.
+
+But this does not automatically make the managed object thread-safe.
+
+Consider:
+
+```cpp
+auto pointer = std::make_shared<int>(100);
+```
+
+Two threads can share the `shared_ptr`.
+
+But if both threads modify the same integer without synchronisation, a data race can occur.
+
+### Important Distinction
+
+```text
+SHARED POINTER CONTROL BLOCK
+          |
+          v
+THREAD-SAFE OWNERSHIP MANAGEMENT
+```
+
+does not mean:
+
+```text
+MANAGED OBJECT
+          |
+          v
+AUTOMATICALLY THREAD-SAFE DATA ACCESS
+```
+
+These are different concerns.
+
+Use appropriate synchronisation mechanisms such as:
+
+- `std::mutex`.
+- `std::lock_guard`.
+- `std::scoped_lock`.
+- `std::atomic`, where suitable.
+
+The choice depends on the data and concurrency requirements.
+
+---
+
+# 25. Performance Considerations ⚡
+
+Smart pointers improve safety, but they have different costs.
+
+| Pointer | Typical Consideration |
+|---|---|
+| `unique_ptr` | Small ownership-management overhead; commonly as efficient as a raw pointer representation |
+| `shared_ptr` | Additional control-block management and reference-count operations |
+| `weak_ptr` | Control-block observation and locking overhead |
+
+These are general considerations, not universal performance measurements.
+
+Actual performance depends on:
+
+- Compiler.
+- Optimisation level.
+- Allocator.
+- CPU architecture.
+- Memory access patterns.
+- Number of ownership operations.
+- Concurrency.
+- Object size.
+
+## 25.1 make_shared vs shared_ptr(new T)
+
+Common approach:
+
+```cpp
+auto pointer = std::make_shared<Student>();
+```
+
+Alternative:
+
+```cpp
+std::shared_ptr<Student> pointer(
+    new Student()
+);
+```
+
+`make_shared` commonly allocates the object and its control block together.
+
+This can reduce allocation overhead.
+
+However, allocation behaviour and object lifetime considerations differ in some edge cases.
+
+Prefer `make_shared` for ordinary construction unless a specific design requirement calls for another approach.
+
+---
+
+# 26. Practical Coding Laboratories 🔬
+
+Create:
+
+```text
+module-18-labs/
+```
+
+Suggested structure:
+
+```text
+module-18-labs/
+├── 01-raw-pointer-risks.cpp
+├── 02-unique-ptr.cpp
+├── 03-unique-ptr-move.cpp
+├── 04-shared-ptr.cpp
+├── 05-reference-counting.cpp
+├── 06-weak-ptr.cpp
+├── 07-circular-reference.cpp
+├── 08-custom-deleter.cpp
+├── 09-smart-ptr-polymorphism.cpp
+├── 10-smart-ptr-vector.cpp
+├── 11-lifetime-management.cpp
+├── 12-memory-safety-tests.cpp
+├── 13-rust-ownership/
+├── 14-rust-arc-weak/
+└── README.md
+```
+
+## LAB 01 — Raw Pointer Investigation
+
+**Objective:** Understand pointer hazards.
+
+Create examples demonstrating:
+
+- Memory leak.
+- Dangling pointer.
+- Double free.
+- Use-after-free.
+
+Use sanitizers to investigate invalid behaviour.
+
+Do not rely on a crash to prove that undefined behaviour occurred.
+
+## LAB 02 — Unique Ownership
+
+Create a class using:
+
+```cpp
+std::unique_ptr<int>
+```
+
+Demonstrate:
+
+- Construction.
+- Dereferencing.
+- Move transfer.
+- Reset.
+- Destruction.
+
+## LAB 03 — Shared Ownership
+
+Create two `shared_ptr` objects that share one student record.
+
+Observe:
+
+```cpp
+use_count()
+```
+
+at different stages.
+
+## LAB 04 — Weak Ownership
+
+Create a weak observer.
+
+Demonstrate:
+
+- `lock()`.
+- `expired()`.
+- Object destruction.
+- Safe observation after owner destruction.
+
+## LAB 05 — Circular Reference
+
+Create two objects with mutual `shared_ptr` ownership.
+
+Observe the lifetime problem.
+
+Then replace one strong reference with `weak_ptr`.
+
+## LAB 06 — Custom Deleter
+
+Use a smart pointer to manage a C file handle.
+
+Verify that the appropriate release function is called.
+
+## LAB 07 — Polymorphic Ownership
+
+Create a vector of:
+
+```cpp
+std::unique_ptr<Base>
+```
+
+Store objects from different derived classes.
+
+Verify virtual dispatch and destruction.
+
+## LAB 08 — Rust Ownership Comparison
+
+Implement equivalent resource-sharing scenarios using:
+
+- `Box<T>`.
+- `Rc<T>`.
+- `Arc<T>`.
+- `Weak<T>`.
+
+Compare the ownership rules with C++.
+
+## LAB 09 — Lifetime Safety
+
+Create functions that return:
+
+- A local object's address.
+- A value.
+- A `unique_ptr`.
+
+Explain why their lifetime behaviour differs.
+
+---
+
+# 27. Engineering Project — University Memory-Safe Object System 🏗️
+
+## Project ID: STAGE-III-M18-P01
+
+**Title:** University Object Ownership and Memory Safety Framework.
+
+### Scenario
+
+Build a small university domain model that manages students, courses, departments and shared resources.
+
+The system must define ownership explicitly and prevent common memory-management errors.
+
+## Functional Requirements
+
+1. Create student objects.
+2. Create course objects.
+3. Manage department objects.
+4. Store dynamically allocated polymorphic objects.
+5. Define exclusive ownership.
+6. Define shared ownership only where necessary.
+7. Use non-owning references where appropriate.
+8. Prevent ownership cycles.
+9. Support safe destruction.
+10. Handle resource acquisition failures appropriately.
+
+## Non-Functional Requirements
+
+- Memory safety.
+- Clear ownership.
+- Maintainability.
+- Testability.
+- Correct object lifetimes.
+- Performance awareness.
+- Reliable cleanup.
+- Documented API contracts.
+
+## Suggested Ownership Model
+
+```text
+             UNIVERSITY
+                  |
+              unique_ptr
+                  |
+                  v
+              DEPARTMENT
+                  |
+          +-------+-------+
+          |               |
+          v               v
+       COURSE A        COURSE B
+          ^               ^
+          |               |
+       STUDENT          STUDENT
+       OBSERVES         OBSERVES
+```
+
+This is an illustrative ownership model.
+
+Actual course and student relationships should be determined by the domain requirements.
+
+## Expected Deliverables
+
+```text
+PROJECT_REQUIREMENTS.md
+DOMAIN_MODEL.md
+OWNERSHIP_GRAPH.md
+SMART_POINTER_SELECTION.md
+OBJECT_LIFETIME_DESIGN.md
+MEMORY_SAFETY_POLICY.md
+CIRCULAR_REFERENCE_ANALYSIS.md
+API_DESIGN.md
+TEST_PLAN.md
+MEMORY_SAFETY_REPORT.md
+PERFORMANCE_OBSERVATIONS.md
+DESIGN_DECISIONS.md
+PROJECT_REVIEW.md
+```
+
+---
+
+# 28. Professional Development Workflow 💼
+
+Professional engineers should define resource ownership before implementation.
+
+Use this workflow:
+
+```text
+        RECEIVE REQUIREMENT
+                |
+                v
+         IDENTIFY OBJECTS
+                |
+                v
+        IDENTIFY RESOURCES
+                |
+                v
+        DEFINE OWNERSHIP
+                |
+                v
+        DRAW OWNERSHIP GRAPH
+                |
+                v
+        SELECT POINTER TYPE
+                |
+                v
+        IMPLEMENT COMPONENT
+                |
+                v
+        VERIFY LIFETIMES
+                |
+                v
+        TEST FAILURE PATHS
+                |
+                v
+        RUN MEMORY ANALYSIS
+                |
+                v
+           CODE REVIEW
+                |
+                v
+        DOCUMENT DECISIONS
+```
+
+## Professional Review Questions
+
+- Who owns this object?
+- Does the object need dynamic allocation?
+- Can ordinary value semantics solve the problem?
+- Is exclusive ownership sufficient?
+- Is shared ownership actually necessary?
+- Does a non-owning reference work?
+- Could this design create a cycle?
+- What happens when the owner is destroyed?
+- Is the object's lifetime long enough for every reference?
+- Can a raw pointer escape the owner’s lifetime?
+- Is the managed resource released correctly?
+- Is concurrent access properly synchronised?
+
+---
+
+# 29. Git and GitHub Practice 🌐
+
+Create a development branch:
+
+```bash
+git switch -c stage-iii/module-18-smart-pointers
+```
+
+Suggested commits:
+
+```bash
+git add .
+git commit -m "feat(module-18): add unique pointer examples"
+```
+
+```bash
+git commit -m "feat(module-18): add shared and weak ownership"
+```
+
+```bash
+git commit -m "feat(module-18): demonstrate circular reference prevention"
+```
+
+```bash
+git commit -m "feat(module-18): implement memory-safe domain model"
+```
+
+```bash
+git commit -m "test(module-18): add ownership and lifetime tests"
+```
+
+Push:
+
+```bash
+git push -u origin stage-iii/module-18-smart-pointers
+```
+
+Your pull request should contain:
+
+- Ownership model.
+- Smart-pointer selection rationale.
+- Memory-safety tests.
+- Lifetime analysis.
+- Circular-reference analysis.
+- Performance observations.
+- Known limitations.
+
+---
+
+# 30. Testing and Quality Assurance 🧪
+
+| Test | Expected Behaviour |
+|---|---|
+| Unique ownership construction | One owner manages the resource |
+| Unique ownership transfer | Ownership moves successfully |
+| Unique pointer destruction | Managed object is destroyed |
+| Shared ownership | Multiple owners share one object |
+| Shared owner release | Object survives while a strong owner remains |
+| Final strong owner release | Managed object is destroyed |
+| Weak pointer lock | Produces an owning handle if object still exists |
+| Weak pointer expiration | Lock returns an empty pointer |
+| Circular ownership | Strong cycles are identified and prevented where appropriate |
+| Custom deleter | Correct cleanup function executes |
+| Polymorphic destruction | Derived object is destroyed correctly |
+| Lifetime testing | No invalid access occurs |
+| Concurrent ownership | Shared control-block operations are used correctly |
+| Concurrent object access | Data is protected against races |
+
+## Recommended Tools
+
+Depending on the platform and compiler:
+
+- AddressSanitizer.
+- UndefinedBehaviorSanitizer.
+- LeakSanitizer.
+- Valgrind.
+- GDB.
+- LLDB.
+- Clang Static Analyzer.
+- clang-tidy.
+- Compiler warnings.
+
+Example build command:
+
+```bash
+g++ -std=c++20 -Wall -Wextra -Wpedantic -g \
+-fsanitize=address,undefined \
+main.cpp -o app
+```
+
+Run the program and inspect any diagnostics.
+
+Sanitisers are valuable, but they cannot prove that a program is free from every memory-safety problem.
+
+---
+
+# 31. Debugging and Code Review 🔍
+
+Common smart-pointer mistakes include:
+
+### Mistake 1 — Using shared_ptr Everywhere
+
+Shared ownership introduces additional complexity.
+
+Prefer exclusive ownership when one owner is sufficient.
+
+### Mistake 2 — Using get() as an Ownership Transfer
+
+```cpp
+int* raw = pointer.get();
+```
+
+This only obtains the stored raw pointer.
+
+It does not transfer ownership.
+
+### Mistake 3 — Using release() Without a New Owner
+
+`release()` relinquishes ownership without deleting the resource.
+
+If the returned pointer is lost, a leak occurs.
+
+### Mistake 4 — Creating Shared Ownership Cycles
+
+Mutual `shared_ptr` relationships can prevent destruction.
+
+Use an appropriate `weak_ptr` relationship to break the cycle.
+
+### Mistake 5 — Assuming shared_ptr Makes Data Thread-Safe
+
+It manages shared ownership.
+
+It does not automatically synchronise access to the managed object.
+
+### Mistake 6 — Returning a Dangling Reference
+
+A reference must not outlive the object it refers to.
+
+### Mistake 7 — Unnecessary Dynamic Allocation
+
+Not every object needs a smart pointer.
+
+Prefer values and ordinary members when they satisfy the requirements.
+
+### Mistake 8 — Forgetting a Virtual Destructor
+
+If a polymorphic base class is intended to be destroyed through a base pointer, it generally needs a virtual destructor.
+
+---
+
+# 32. Industry Applications 🌍
+
+| Engineering Domain | Application |
+|---|---|
+| Operating Systems | Managing dynamically allocated resources |
+| Android Native Development | C++ resource ownership and JNI-related components |
+| Game Engines | Entity and resource lifetime management |
+| AI Systems | Buffer and tensor ownership |
+| Networking | Shared connection and message lifetimes |
+| Database Systems | Connection and query object ownership |
+| Compilers | AST and intermediate representation management |
+| Embedded Systems | Controlled allocation and resource lifetime |
+| High-Performance Computing | Memory-efficient object management |
+| Graphics Programming | GPU-related resource wrappers |
+
+### Why This Matters for Systems Engineering
+
+Systems software frequently interacts with resources that have strict lifetime requirements.
+
+A memory bug may cause:
+
+- Application crashes.
+- Data corruption.
+- Security vulnerabilities.
+- Resource exhaustion.
+- Unpredictable behaviour.
+
+Understanding ownership and lifetime is therefore a core systems-programming skill.
+
+---
+
+# 33. Advanced Engineering Concepts 🚀
+
+## 33.1 Control Blocks
+
+A `shared_ptr` and its associated `weak_ptr` instances use a control block.
+
+It contains ownership-management information, including strong and weak reference-count information.
+
+The managed object and control block do not necessarily have identical lifetimes.
+
+When the strong count reaches zero, the managed object is destroyed.
+
+The control block can remain until the weak ownership references are also gone.
+
+## 33.2 Aliasing Constructor
+
+`shared_ptr` supports an aliasing constructor.
+
+It can share ownership of one managed object while storing a pointer to another object or subobject whose lifetime is protected by that ownership relationship.
+
+This is useful in carefully designed object models.
+
+It also requires attention because the stored pointer and the managed object pointer may differ.
+
+## 33.3 enable_shared_from_this
+
+C++ provides:
+
+```cpp
+std::enable_shared_from_this<T>
+```
+
+It allows an object already managed by a suitable `shared_ptr` ownership group to obtain another `shared_ptr` referring to itself.
+
+Example:
+
+```cpp
+#include <memory>
+
+class Student
+    : public std::enable_shared_from_this<Student> {
+
+public:
+    std::shared_ptr<Student> getShared() {
+        return shared_from_this();
+    }
+};
+```
+
+Create the object under shared ownership:
+
+```cpp
+auto student = std::make_shared<Student>();
+
+auto another = student->getShared();
+```
+
+Important:
+
+Do not call `shared_from_this()` before the object has been properly connected to a compatible `shared_ptr` control block.
+
+Also avoid constructing a second independent `shared_ptr` directly from `this`.
+
+That can create separate control blocks and lead to double deletion.
+
+## 33.4 Custom Deleters and Stateful Deleters
+
+A custom deleter can store additional information needed to release a resource.
+
+For example, it might hold a library context or a custom release policy.
+
+The deleter is part of the smart pointer's type and storage behaviour in ways that can affect object size and API design.
+
+## 33.5 Intrusive vs Non-Intrusive Reference Counting
+
+`shared_ptr` uses a separate control block.
+
+This is a non-intrusive reference-counting design.
+
+Intrusive reference counting stores reference-count information inside the managed object itself.
+
+Both approaches have different memory-layout, API and performance trade-offs.
+
+## 33.6 Memory Safety and Security
+
+Memory-safety errors can become security vulnerabilities.
+
+Examples include:
+
+- Use-after-free exploitation.
+- Heap corruption.
+- Out-of-bounds memory access.
+- Double-free vulnerabilities.
+- Invalid pointer dereferencing.
+
+Smart pointers reduce certain ownership-related risks but do not eliminate all memory vulnerabilities.
+
+Security engineering requires additional practices such as bounds checking, input validation, safe API design and testing.
+
+---
+
+# 34. Technical and Professional Assessment 📝
+
+## Technical Assessment
+
+### T1 — Fundamentals
+
+1. Define a pointer.
+2. What is dereferencing?
+3. Differentiate stack and dynamic storage.
+4. Define pointer ownership.
+5. What is a memory leak?
+
+### T2 — Memory Safety
+
+6. What is a dangling pointer?
+7. What is use-after-free?
+8. What is double free?
+9. What is a null pointer?
+10. What is a buffer overflow?
+
+### T3 — Smart Pointers
+
+11. Define `unique_ptr`.
+12. Why can `unique_ptr` not be copied?
+13. Explain ownership transfer through `std::move`.
+14. Define `shared_ptr`.
+15. Explain reference counting.
+16. Define `weak_ptr`.
+17. Explain `weak_ptr::lock()`.
+18. Differentiate `get()`, `release()` and `reset()`.
+
+### T4 — Ownership Architecture
+
+19. What is an ownership graph?
+20. What is a circular reference?
+21. How can `weak_ptr` break an ownership cycle?
+22. Differentiate ownership and association.
+23. Why is `shared_ptr` not automatically thread-safe for object access?
+
+### T5 — Advanced Engineering
+
+24. What is a custom deleter?
+25. Explain `enable_shared_from_this`.
+26. Explain the purpose of a shared-pointer control block.
+27. Why should unnecessary dynamic allocation be avoided?
+28. Compare C++ smart pointers with Rust ownership.
+29. Explain lifetime safety.
+30. How can memory-safety bugs become security vulnerabilities?
+
+## Professional Assessment
+
+1. Review a resource-owning C++ class.
+2. Identify unclear ownership.
+3. Draw an ownership graph.
+4. Select suitable smart pointers.
+5. Identify possible ownership cycles.
+6. Implement safe destruction.
+7. Write memory-safety tests.
+8. Run sanitiser tools.
+9. Document the ownership model.
+10. Submit a pull request with evidence.
+
+---
+
+# 35. Mastery and Progress Tracker 📈
+
+| Competency | Status |
+|---|---|
+| Understand raw pointers | ⬜ |
+| Understand memory addresses | ⬜ |
+| Understand stack and dynamic storage | ⬜ |
+| Identify memory leaks | ⬜ |
+| Identify dangling pointers | ⬜ |
+| Understand use-after-free | ⬜ |
+| Understand double-free | ⬜ |
+| Implement unique_ptr | ⬜ |
+| Understand ownership transfer | ⬜ |
+| Implement shared_ptr | ⬜ |
+| Understand reference counting | ⬜ |
+| Implement weak_ptr | ⬜ |
+| Understand ownership graphs | ⬜ |
+| Identify circular references | ⬜ |
+| Implement custom deleters | ⬜ |
+| Use smart pointers with containers | ⬜ |
+| Understand polymorphic ownership | ⬜ |
+| Understand lifetime management | ⬜ |
+| Compare C++ and Rust ownership | ⬜ |
+| Complete practical laboratories | ⬜ |
+| Complete engineering project | ⬜ |
+| Complete assessments | ⬜ |
+
+### Mastery Levels
+
+- L0 — Not Started.
+- L1 — Concepts Understood.
+- L2 — Implementation Completed.
+- L3 — Standard Problems Solved.
+- L4 — Unfamiliar Problems Solved.
+- L5 — Advanced Mastery Demonstrated.
+
+---
+
+# 36. Module Completion Criteria 🏆
+
+Module 18 is complete when you can independently:
+
+- Explain pointers and addresses.
+- Differentiate raw and smart pointers.
+- Explain ownership.
+- Identify common memory-safety errors.
+- Use `unique_ptr`.
+- Use `shared_ptr`.
+- Use `weak_ptr`.
+- Transfer exclusive ownership.
+- Explain reference counting.
+- Identify circular references.
+- Use custom deleters.
+- Manage polymorphic objects safely.
+- Design ownership graphs.
+- Understand lifetime relationships.
+- Compare C++ and Rust memory models.
+- Test memory safety.
+- Review ownership architecture professionally.
+
+---
+
+# 37. Final Mental Model — The Complete Ownership System 🧠
+
+Let's bring the entire module together.
+
+```text
+                 OBJECT CREATED
+                       |
+                       v
+                RESOURCE ACQUIRED
+                       |
+                       v
+                 DEFINE OWNER
+                       |
+            +----------+----------+
+            |          |          |
+            v          v          v
+        UNIQUE       SHARED      NON-OWNING
+        OWNERSHIP    OWNERSHIP   OBSERVATION
+            |          |          |
+            v          v          v
+        unique_ptr  shared_ptr  weak_ptr
+            |          |          |
+            v          v          v
+        ONE OWNER   MANY OWNERS  NO OWNERSHIP
+            |          |          |
+            +----------+----------+
+                       |
+                       v
+                MANAGE LIFETIME
+                       |
+                       v
+                RELEASE RESOURCE
+                       |
+                       v
+                SAFE DESTRUCTION
+```
+
+Remember these six principles:
+
+1. A pointer represents access to an object through an address. 🔗
+2. Ownership defines responsibility for an object's lifetime. 🔐
+3. `unique_ptr` represents exclusive ownership. 🔒
+4. `shared_ptr` represents shared ownership. 🤝
+5. `weak_ptr` observes without extending strong ownership. 👀
+6. Smart pointers help manage lifetime, but correct architecture and safe access are still essential. 🛡️
+
+The most important engineering principle:
+
+**Always design ownership before designing pointer relationships.** 🎯
+
+---
+
+# 38. Stage III — Lifecycle and Memory: Final Review 🎓
+
+Congratulations! You have reached the end of Stage III. 🎉
+
+Let's review the six modules.
+
+| Module | Topic | Main Competency |
+|---|---|---|
+| 13 | Object Memory Layout and Storage Duration | Understand where objects live |
+| 14 | Copying, Assignment and Object Cloning | Understand object duplication |
+| 15 | Shallow Copy, Deep Copy and Ownership | Understand shared and independent resources |
+| 16 | Resource Management, RAII and Garbage Collection | Manage resource lifecycles |
+| 17 | Move Semantics, References and Object Ownership Models | Transfer resources efficiently |
+| 18 | Smart Pointers, Memory Safety and Lifetime Management | Design safe ownership systems |
+
+## Stage III Engineering Project
+
+**Project ID:** `STAGE-III-P01`
+
+**Title:** Resource Management Library.
+
+Your final project should demonstrate:
+
+- Object memory understanding.
+- Copy and move semantics.
+- Shallow and deep copying.
+- Resource ownership.
+- RAII.
+- Garbage-collection comparisons.
+- Smart pointers.
+- Memory safety.
+- Lifetime management.
+- Professional testing and documentation.
+
+## Stage III Expected Deliverables
+
+```text
+PROJECT_REQUIREMENTS.md
+MEMORY_MODEL.md
+OBJECT_LIFECYCLE_DESIGN.md
+COPY_SEMANTICS.md
+OWNERSHIP_MODEL.md
+RESOURCE_LIFECYCLE.md
+RAII_DESIGN.md
+MOVE_SEMANTICS.md
+SMART_POINTER_SELECTION.md
+MEMORY_SAFETY_POLICY.md
+TEST_PLAN.md
+PERFORMANCE_OBSERVATIONS.md
+DESIGN_DECISIONS.md
+PROJECT_REVIEW.md
+```
+
+These are expected project artefacts, not automatically created files.
+
+## Stage III Completion Assessment
+
+Documentation completion and technical mastery are different achievements.
+
+Before declaring Stage III mastered, you should have:
+
+- Completed all six modules' coding laboratories.
+- Implemented the stage engineering project.
+- Passed technical assessments.
+- Passed professional assessments.
+- Demonstrated memory-safety testing.
+- Explained ownership decisions.
+- Submitted documented GitHub work.
+
+---
+
+# 39. Next Stage Preview 🚀
+
+## Stage IV — Inheritance and Polymorphism
+
+We are now moving from the question:
+
+**"How do objects manage memory and ownership?"**
+
+to:
+
+**"How do objects relate to one another, share behaviour and support extensible software architectures?"**
+
+Stage IV contains:
+
+| Module | Topic |
+|---|---|
+| 19 | Inheritance and Class Hierarchies |
+| 20 | Multiple Inheritance, Interfaces and Mixins |
+| 21 | Composition, Aggregation and Association |
+| 22 | Compile-Time and Runtime Polymorphism |
+| 23 | Virtual Functions, Dynamic Dispatch and Method Resolution |
+| 24 | Abstraction, Abstract Classes and Interface-Based Design |
+
+We'll explore how professional software systems build reusable and extensible components.
+
+And yes, we'll compare how C++, Java, Python, C#, TypeScript, Kotlin, Swift, Go and Rust approach these concepts. 🌍
+
+---
+
+# 40. Module 18 Status 🎓
+
+| Property | Status |
+|---|---|
+| Module Architecture | Defined |
+| Raw Pointers | Covered |
+| Pointer Ownership | Covered |
+| Memory-Safety Problems | Covered |
+| unique_ptr | Covered |
+| shared_ptr | Covered |
+| weak_ptr | Covered |
+| Reference Counting | Covered |
+| Circular References | Covered |
+| Ownership Graphs | Covered |
+| Custom Deleters | Covered |
+| Polymorphic Ownership | Covered |
+| Lifetime Management | Covered |
+| Rust Ownership Comparison | Covered |
+| Multi-Language Comparison | Covered |
+| Practical Laboratories | Defined |
+| Engineering Project | Defined |
+| Professional Workflow | Defined |
+| Assessments | Defined |
+| Practical Mastery | Pending |
+
+**Module 18 — Smart Pointers, Memory Safety and Lifetime Management: Documentation Complete.** 📘
+
+**Stage III — Lifecycle and Memory: Six Modules Completed at the Documentation Level.** 🏆
+
+**Next:** Stage IV — Inheritance and Polymorphism, beginning with Module 19. 🚀
