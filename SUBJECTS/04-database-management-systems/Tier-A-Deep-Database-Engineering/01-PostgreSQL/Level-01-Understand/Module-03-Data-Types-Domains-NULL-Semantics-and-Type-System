@@ -1,0 +1,2581 @@
+# 🐘 PostgreSQL L1 — Module 03: Data Types, Domains, NULL Semantics and Type System
+
+> 🧬 Understand how PostgreSQL represents, interprets, validates, and manipulates different kinds of information.
+
+**Subject:** 04 — Database Management Systems & Database Engineering  
+**Tier:** A — Deep Engineering  
+**Technology:** PostgreSQL  
+**Mastery Level:** L1 — Understand  
+**Module:** 03 — PostgreSQL Data Types, Domains, NULL Semantics and Type System  
+**Difficulty:** Beginner → Intermediate → Engineering Foundations
+
+---
+
+# 🌱 0. The Mission — Teach PostgreSQL to Understand Your Data
+
+Imagine you're building a student management application. 🏫
+
+You need to store:
+
+```text
+Student Name: Aman
+Age: 20
+Height: 175.5 cm
+Fees Paid: TRUE
+Date of Admission: 2026-07-15
+Phone Number: 09876543210
+```
+
+Now imagine you create a PostgreSQL table and declare every column as `TEXT`.
+
+```sql
+CREATE TABLE students (
+    name TEXT,
+    age TEXT,
+    height TEXT,
+    fees_paid TEXT,
+    admission_date TEXT,
+    phone TEXT
+);
+```
+
+Technically, PostgreSQL can store these values as text.
+
+But something is wrong. 😭
+
+- You cannot naturally perform numeric calculations on age without conversion.
+- You cannot use a proper Boolean type for payment status.
+- Date comparisons become less reliable if dates are stored in inconsistent text formats.
+- Numeric sorting and text sorting behave differently.
+- You lose useful type-specific validation and operations.
+
+We need PostgreSQL to understand the meaning of the values we store.
+
+That's why data types exist.
+
+## 🧠 Our Learning Destination
+
+By the end of this module, you should understand:
+
+1. What a data type is.
+2. Why PostgreSQL uses data types.
+3. Integer and numeric types.
+4. Floating-point representation.
+5. Text and character types.
+6. Boolean values.
+7. Date and time types.
+8. UUID and binary types.
+9. Arrays, JSON, and JSONB.
+10. NULL and three-valued logic.
+11. Type conversion and casting.
+12. Domains and user-defined types.
+13. Constraints and data validation.
+14. How to choose appropriate types in real applications.
+
+---
+
+# 🧩 PART 1 — WHAT IS A DATA TYPE?
+
+## 1.1 Understand Through Everyday Objects
+
+Imagine you have three containers.
+
+```text
+       🫙 CONTAINER A
+       Holds whole numbers
+
+       🫙 CONTAINER B
+       Holds decimal numbers
+
+       🫙 CONTAINER C
+       Holds text
+```
+
+You wouldn't normally put a mathematical calculation inside a container designed for storing names.
+
+Similarly, a database column has a declared type that determines which values it can represent and which operations are appropriate.
+
+A **data type** defines the category of values that a database object can hold, along with the associated operations, representation, and rules.
+
+For example:
+
+| Value | Meaning | Possible PostgreSQL type |
+|---|---|---|
+| 25 | Whole number | INTEGER |
+| 98.75 | Decimal quantity | NUMERIC |
+| Aman | Text | TEXT |
+| TRUE | Logical value | BOOLEAN |
+| 2026-12-20 | Calendar date | DATE |
+| 10:30:00 | Time of day | TIME |
+
+## 1.2 Why Does PostgreSQL Need Data Types?
+
+Data types help PostgreSQL determine:
+
+- Which values are permitted.
+- How values are interpreted.
+- Which operations are supported.
+- How values are converted.
+- How comparisons work.
+- How values are represented internally.
+- How much storage may be required.
+
+For example:
+
+```sql
+SELECT 10 + 20;
+```
+
+PostgreSQL understands both operands as numbers.
+
+But consider:
+
+```sql
+SELECT 'Aman' + 'Rahul';
+```
+
+PostgreSQL does not treat the `+` operator as a general-purpose text concatenation operator.
+
+For text concatenation, use:
+
+```sql
+SELECT 'Aman' || 'Rahul';
+```
+
+Result:
+
+```text
+AmanRahul
+```
+
+💡 **Remember:** A data type is not just a label attached to a value; it influences the behaviour of that value inside the database.
+
+---
+
+# 🧬 PART 2 — POSTGRESQL DATA TYPE FAMILY TREE
+
+PostgreSQL supports many built-in types and also allows developers to define additional types.
+
+Let's create a mental map.
+
+```text
+                  POSTGRESQL TYPES
+                         │
+       ┌─────────────────┼──────────────────┐
+       │                 │                  │
+       ▼                 ▼                  ▼
+   NUMERIC             TEXTUAL           DATE/TIME
+       │                 │                  │
+       ▼                 ▼                  ▼
+   INTEGER             TEXT                DATE
+   BIGINT              VARCHAR             TIME
+   SMALLINT            CHAR                TIMESTAMP
+   NUMERIC                                INTERVAL
+   REAL
+   DOUBLE PRECISION
+
+       ┌─────────────────┼──────────────────┐
+       │                 │                  │
+       ▼                 ▼                  ▼
+    BOOLEAN           BINARY             SPECIAL
+       │                 │                  │
+       ▼                 ▼                  ▼
+    TRUE/FALSE         BYTEA               UUID
+                                           JSON
+                                           JSONB
+                                           ARRAY
+                                           ENUM
+                                           RANGE
+                                           DOMAIN
+                                           COMPOSITE
+```
+
+This is a conceptual grouping, not PostgreSQL's complete official type catalogue.
+
+We'll study the most important families first.
+
+---
+
+# 🔢 PART 3 — INTEGER DATA TYPES
+
+Let's begin with whole numbers.
+
+## 3.1 What Is an Integer?
+
+An integer is a whole number without a fractional part.
+
+Examples:
+
+```text
+-100
+-5
+0
+1
+20
+500
+100000
+```
+
+Integers do not contain fractional parts such as `10.5`.
+
+PostgreSQL provides three commonly used integer types.
+
+| Type | Storage | Range |
+|---|---:|---|
+| SMALLINT | 2 bytes | -32,768 to 32,767 |
+| INTEGER | 4 bytes | -2,147,483,648 to 2,147,483,647 |
+| BIGINT | 8 bytes | -9,223,372,036,854,775,808 to 9,223,372,036,854,775,807 |
+
+## 3.2 Visualise Integer Capacity
+
+Imagine three storage boxes.
+
+```text
+┌─────────────────────┐
+│ SMALLINT             │
+│ 2 bytes              │
+│ Smaller number range │
+└─────────────────────┘
+
+┌─────────────────────┐
+│ INTEGER              │
+│ 4 bytes              │
+│ Larger number range  │
+└─────────────────────┘
+
+┌─────────────────────┐
+│ BIGINT               │
+│ 8 bytes              │
+│ Very large range     │
+└─────────────────────┘
+```
+
+More storage generally allows a larger representable range.
+
+## 3.3 Why Do We Need Different Integer Types?
+
+Imagine a student table.
+
+```sql
+CREATE TABLE students (
+    roll_no INTEGER,
+    age SMALLINT
+);
+```
+
+A student's age does not normally require the enormous range provided by BIGINT.
+
+But a system containing a very large number of events might require BIGINT identifiers or counters.
+
+The type should match the expected value range and application requirements.
+
+## 3.4 Example: Integer Overflow
+
+Suppose you attempt:
+
+```sql
+SELECT 2147483647::INTEGER + 1;
+```
+
+The result cannot fit inside the INTEGER range.
+
+PostgreSQL reports an integer-out-of-range error.
+
+This is called **overflow**.
+
+### 🧠 Engineering Lesson
+
+Do not choose a data type only because its name looks familiar.
+
+Consider:
+
+- Maximum expected value.
+- Minimum expected value.
+- Growth over time.
+- Storage requirements.
+- Compatibility with application code.
+
+## 3.5 Practical Integer Experiment
+
+```sql
+SELECT
+    100::SMALLINT AS small_number,
+    50000::INTEGER AS normal_number,
+    5000000000::BIGINT AS large_number;
+```
+
+The `::` operator is PostgreSQL's shorthand casting syntax.
+
+We'll study casting later.
+
+---
+
+# 💰 PART 4 — DECIMAL AND FLOATING-POINT TYPES
+
+This topic is extremely important for finance, payments, measurements, and scientific applications.
+
+Imagine you're building a banking application.
+
+A customer has:
+
+```text
+Balance = ₹1250.75
+```
+
+Would INTEGER be suitable?
+
+No, because it cannot directly represent the fractional part.
+
+We need numeric types.
+
+PostgreSQL provides:
+
+- NUMERIC.
+- DECIMAL.
+- REAL.
+- DOUBLE PRECISION.
+
+## 4.1 NUMERIC and DECIMAL
+
+NUMERIC is an exact numeric type with configurable precision and scale.
+
+DECIMAL is equivalent to NUMERIC in PostgreSQL.
+
+### What Is Precision?
+
+Precision is the total number of significant decimal digits allowed.
+
+### What Is Scale?
+
+Scale is the number of digits after the decimal point.
+
+Consider:
+
+```sql
+NUMERIC(8, 2)
+```
+
+This means:
+
+- Total precision: 8 digits.
+- Scale: 2 digits after the decimal point.
+
+Example:
+
+```text
+123456.78
+```
+
+That value contains eight digits in total, with two after the decimal point.
+
+### 🧠 Visualise Precision and Scale
+
+```text
+       NUMERIC(8,2)
+
+       123456.78
+       └────┘└┘
+       6 digits 2 digits
+
+       Total = 8 digits
+       Scale = 2
+```
+
+## 4.2 Example
+
+```sql
+CREATE TABLE products (
+    product_id INTEGER PRIMARY KEY,
+    product_name TEXT NOT NULL,
+    price NUMERIC(10,2) NOT NULL
+);
+```
+
+Insert:
+
+```sql
+INSERT INTO products
+VALUES (1, 'Keyboard', 1499.50);
+```
+
+Retrieve:
+
+```sql
+SELECT * FROM products;
+```
+
+PostgreSQL stores NUMERIC values using an exact decimal representation rather than binary floating-point approximation.
+
+However, precision limits and rounding behaviour still matter.
+
+## 4.3 What Is Floating-Point?
+
+Floating-point types represent approximate real-number values using a binary representation.
+
+PostgreSQL supports:
+
+| Type | Storage | Approximate decimal precision |
+|---|---:|---:|
+| REAL | 4 bytes | About 6 decimal digits |
+| DOUBLE PRECISION | 8 bytes | About 15 decimal digits |
+
+These types are useful for many scientific, statistical, and engineering computations.
+
+But they are not generally appropriate for exact monetary arithmetic.
+
+## 4.4 Why Can Floating-Point Calculations Look Strange?
+
+Try:
+
+```sql
+SELECT 0.1::DOUBLE PRECISION + 0.2::DOUBLE PRECISION;
+```
+
+You may see a result close to:
+
+```text
+0.30000000000000004
+```
+
+Why?
+
+Many decimal fractions cannot be represented exactly using finite binary floating-point representations.
+
+This is not a PostgreSQL bug.
+
+It is a property of binary floating-point arithmetic.
+
+### 🧠 Decimal vs Binary Representation
+
+```text
+DECIMAL NUMBER
+     0.1
+      │
+      ▼
+Exact decimal representation
+within the chosen precision
+
+
+BINARY FLOATING POINT
+     0.1
+      │
+      ▼
+Approximate binary representation
+      │
+      ▼
+Small representation error possible
+```
+
+## 4.5 Which Type Should You Choose?
+
+| Requirement | Recommended starting point |
+|---|---|
+| Student age | SMALLINT or INTEGER |
+| Product quantity | INTEGER or BIGINT |
+| Money | NUMERIC |
+| Tax percentage requiring exact decimal arithmetic | NUMERIC |
+| Scientific measurements | REAL or DOUBLE PRECISION, depending on precision needs |
+| Very large counter | BIGINT |
+
+### 🚨 Industry Rule
+
+Avoid floating-point types for financial calculations when exact decimal arithmetic is required.
+
+For a payment system, this distinction can prevent serious accounting errors.
+
+---
+
+# 🔤 PART 5 — CHARACTER AND TEXT TYPES
+
+Now let's store names, addresses, descriptions, and other textual information.
+
+PostgreSQL provides:
+
+- TEXT.
+- VARCHAR.
+- VARCHAR(n).
+- CHAR(n).
+
+## 5.1 TEXT
+
+TEXT stores variable-length character strings without a declared maximum length.
+
+Example:
+
+```sql
+CREATE TABLE students (
+    name TEXT
+);
+```
+
+Insert:
+
+```sql
+INSERT INTO students
+VALUES ('Aman Singh');
+```
+
+## 5.2 VARCHAR
+
+VARCHAR is a variable-length character type.
+
+Without a length limit:
+
+```sql
+name VARCHAR
+```
+
+It behaves similarly to TEXT in PostgreSQL.
+
+With a declared length:
+
+```sql
+name VARCHAR(100)
+```
+
+The value cannot exceed the declared character limit.
+
+## 5.3 CHAR
+
+CHAR(n) is a fixed-length, blank-padded character type.
+
+Example:
+
+```sql
+CREATE TABLE country_codes (
+    code CHAR(2)
+);
+```
+
+A value shorter than the declared length is padded with spaces.
+
+CHAR is useful for some fixed-width representations, but it is not automatically a better choice for short strings.
+
+## 5.4 Compare the Types
+
+| Type | Behaviour |
+|---|---|
+| TEXT | Variable-length text |
+| VARCHAR | Variable-length text |
+| VARCHAR(n) | Variable-length text with maximum character limit |
+| CHAR(n) | Fixed-length, blank-padded text |
+
+### 🧠 Visualise the Difference
+
+Suppose the value is:
+
+```text
+DB
+```
+
+For VARCHAR(5):
+
+```text
+┌─────────────┐
+│ D B         │
+└─────────────┘
+```
+
+Only the supplied characters are stored as the value.
+
+For CHAR(5):
+
+```text
+┌─────────────┐
+│ D B _ _ _   │
+└─────────────┘
+```
+
+The underscores represent padding spaces conceptually.
+
+## 5.5 Does VARCHAR Perform Better Than TEXT?
+
+In PostgreSQL, TEXT and VARCHAR without a length limit have essentially the same storage and performance characteristics.
+
+VARCHAR(n) adds a length constraint.
+
+CHAR(n) has blank-padding semantics and is often less convenient for general-purpose text.
+
+Do not choose VARCHAR merely because another DBMS or programming language uses it by default.
+
+## 5.6 What About Unicode and Emojis?
+
+PostgreSQL supports Unicode text when the database uses an appropriate encoding, commonly UTF-8.
+
+For example:
+
+```sql
+CREATE TABLE messages (
+    message_id INTEGER PRIMARY KEY,
+    content TEXT
+);
+```
+
+Insert:
+
+```sql
+INSERT INTO messages
+VALUES (1, 'Hello Aman 👋🐘');
+```
+
+This allows text containing many international characters and emojis.
+
+Remember that characters, bytes, and displayed symbols are not always the same thing.
+
+A visible emoji can consist of multiple Unicode code points.
+
+---
+
+# 🔤 PART 6 — BOOLEAN DATA TYPE
+
+A Boolean represents a logical value.
+
+In PostgreSQL, BOOLEAN supports:
+
+```text
+TRUE
+FALSE
+NULL
+```
+
+Example:
+
+```sql
+CREATE TABLE students (
+    student_id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    is_active BOOLEAN DEFAULT TRUE
+);
+```
+
+Insert:
+
+```sql
+INSERT INTO students
+VALUES (101, 'Aman', TRUE);
+```
+
+Query:
+
+```sql
+SELECT *
+FROM students
+WHERE is_active = TRUE;
+```
+
+PostgreSQL also accepts several Boolean input representations, including:
+
+- `true`
+- `false`
+- `yes`
+- `no`
+- `1`
+- `0`
+
+The accepted input representations are converted into Boolean values.
+
+### 🧠 Boolean Truth Machine
+
+```text
+        BOOLEAN
+           │
+     ┌─────┼─────┐
+     │     │     │
+     ▼     ▼     ▼
+   TRUE  FALSE  NULL
+```
+
+The third state is important.
+
+NULL does not mean FALSE.
+
+It means the value is unknown or missing.
+
+We'll investigate that distinction shortly.
+
+---
+
+# 📅 PART 7 — DATE AND TIME TYPES
+
+Applications constantly deal with time.
+
+Examples:
+
+- Student admission date.
+- Payment timestamp.
+- Order creation time.
+- Meeting schedule.
+- Employee attendance.
+- Server event logs.
+
+PostgreSQL provides specialised date/time types.
+
+## 7.1 DATE
+
+DATE stores a calendar date.
+
+Example:
+
+```sql
+CREATE TABLE admissions (
+    student_id INTEGER,
+    admission_date DATE
+);
+```
+
+Insert:
+
+```sql
+INSERT INTO admissions
+VALUES (101, '2026-07-15');
+```
+
+A DATE represents a calendar date, not a time of day.
+
+## 7.2 TIME
+
+TIME stores a time of day.
+
+Example:
+
+```sql
+SELECT TIME '10:30:00';
+```
+
+It can also represent a time with time-zone information using the appropriate type.
+
+## 7.3 TIMESTAMP
+
+TIMESTAMP stores a date and time without time-zone information.
+
+Example:
+
+```sql
+SELECT TIMESTAMP '2026-12-20 10:30:00';
+```
+
+It represents a date-time value without automatically identifying a global instant.
+
+## 7.4 TIMESTAMPTZ
+
+TIMESTAMPTZ is PostgreSQL's timestamp-with-time-zone type.
+
+It represents an instant in time.
+
+PostgreSQL stores the instant internally and displays it according to the session's configured time zone.
+
+Important: It does not preserve the original time-zone name or offset as a separate property.
+
+Example:
+
+```sql
+CREATE TABLE payments (
+    payment_id BIGINT PRIMARY KEY,
+    paid_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+);
+```
+
+This is often a good starting point for recording events that happen at a real instant.
+
+## 7.5 INTERVAL
+
+INTERVAL represents a duration or period of time.
+
+Example:
+
+```sql
+SELECT INTERVAL '2 days 5 hours';
+```
+
+It can be used in date/time arithmetic.
+
+```sql
+SELECT
+    TIMESTAMP '2026-12-20 10:00:00'
+    + INTERVAL '2 hours';
+```
+
+## 7.6 Date/Time Type Comparison
+
+| Type | Stores |
+|---|---|
+| DATE | Calendar date |
+| TIME | Time of day |
+| TIMESTAMP | Date and time without time-zone conversion |
+| TIMESTAMPTZ | An instant in time |
+| INTERVAL | Duration or calendar-based period |
+
+### 🌍 The Time-Zone Problem
+
+Imagine a user in India creates an order.
+
+Another user in London views it.
+
+If you store an actual event instant using TIMESTAMPTZ, PostgreSQL can display that instant in each session's configured time zone.
+
+```text
+          SAME INSTANT
+               │
+       ┌───────┴────────┐
+       │                │
+       ▼                ▼
+   INDIA SESSION    LONDON SESSION
+       │                │
+       ▼                ▼
+   Local display     Local display
+```
+
+The displayed clock times may differ, but they represent the same instant.
+
+### 🚨 Common Mistake
+
+A developer stores a timestamp in TEXT:
+
+```text
+"20/12/2026 10:30 AM"
+```
+
+Different users and systems may interpret the format differently.
+
+Use PostgreSQL's date/time types for actual dates and times.
+
+---
+
+# 🆔 PART 8 — UUID DATA TYPE
+
+Now imagine a distributed application.
+
+Multiple servers create records independently.
+
+How do you generate identifiers that are extremely unlikely to collide?
+
+One option is UUID.
+
+UUID stands for **Universally Unique Identifier**.
+
+A UUID is a 128-bit identifier.
+
+Example:
+
+```text
+550e8400-e29b-41d4-a716-446655440000
+```
+
+PostgreSQL provides a native UUID type.
+
+```sql
+CREATE TABLE users (
+    user_id UUID PRIMARY KEY,
+    name TEXT NOT NULL
+);
+```
+
+Generate a UUID using:
+
+```sql
+SELECT gen_random_uuid();
+```
+
+PostgreSQL provides this function in current supported releases.
+
+## 8.1 UUID vs Integer ID
+
+| Property | Integer identifier | UUID |
+|---|---|---|
+| Size | Depends on integer type | 16 bytes |
+| Readability | Usually simpler | Longer |
+| Distributed generation | Requires coordination or suitable strategy | Can be generated independently |
+| Guessability | Sequential values may be predictable | Random UUIDs are harder to guess |
+| Index size | Usually smaller | Usually larger |
+
+UUIDs are useful in distributed systems and public-facing identifiers.
+
+However, they are not automatically superior.
+
+They can increase index size and introduce different locality and performance considerations.
+
+PostgreSQL supports UUID versions including random UUIDs and newer time-oriented variants depending on the version and available functionality.
+
+---
+
+# 📦 PART 9 — BINARY DATA TYPE: BYTEA
+
+Sometimes applications need to store raw binary data.
+
+Examples:
+
+- File bytes.
+- Binary payloads.
+- Cryptographic data.
+- Small images.
+- Encoded documents.
+
+PostgreSQL provides BYTEA.
+
+Example:
+
+```sql
+CREATE TABLE file_metadata (
+    file_id INTEGER PRIMARY KEY,
+    file_name TEXT,
+    file_content BYTEA
+);
+```
+
+BYTEA stores binary strings.
+
+However, storing large files directly inside a relational database is not always the best architectural choice.
+
+An application may instead store files in object storage and keep metadata and references in PostgreSQL.
+
+### 🧠 Architecture Choice
+
+```text
+          USER UPLOADS FILE
+                  │
+                  ▼
+             APPLICATION
+                  │
+          ┌───────┴────────┐
+          │                │
+          ▼                ▼
+      OBJECT STORAGE   POSTGRESQL
+          │                │
+          ▼                ▼
+      File bytes       File metadata
+                       Storage reference
+```
+
+This is a common architectural approach, not a mandatory PostgreSQL rule.
+
+---
+
+# 🧬 PART 10 — ARRAY DATA TYPE
+
+PostgreSQL supports arrays.
+
+An array stores multiple values of a compatible element type in one column.
+
+Example:
+
+```sql
+CREATE TABLE students (
+    student_id INTEGER PRIMARY KEY,
+    name TEXT,
+    skills TEXT[]
+);
+```
+
+Insert:
+
+```sql
+INSERT INTO students
+VALUES (
+    101,
+    'Aman',
+    ARRAY['C', 'Python', 'SQL']
+);
+```
+
+Retrieve:
+
+```sql
+SELECT skills
+FROM students;
+```
+
+Result:
+
+```text
+{C,Python,SQL}
+```
+
+## 10.1 Access Array Elements
+
+PostgreSQL arrays use one-based indexing by default.
+
+```sql
+SELECT skills[1]
+FROM students;
+```
+
+Result:
+
+```text
+C
+```
+
+## 10.2 Search Within Arrays
+
+```sql
+SELECT *
+FROM students
+WHERE 'Python' = ANY(skills);
+```
+
+This finds students whose skills array contains Python.
+
+## 10.3 Should We Store Everything as Arrays?
+
+No.
+
+Suppose you are designing course registrations.
+
+A student can register for many courses.
+
+You might be tempted to store:
+
+```text
+Student_ID | Courses
+101        | {DBMS, OS, CN}
+```
+
+But this can complicate:
+
+- Course-level constraints.
+- Registration dates.
+- Individual marks.
+- Registration status.
+- Course relationships.
+- Referential integrity.
+
+A separate registration table is often more appropriate.
+
+### 💡 Engineering Rule
+
+Use arrays when multiple values genuinely belong to one logical attribute and the application's access patterns suit that representation.
+
+Do not use arrays as a replacement for every one-to-many relationship.
+
+---
+
+# 📄 PART 11 — JSON AND JSONB
+
+Modern applications frequently exchange information in JSON format.
+
+For example:
+
+```json
+{
+  "name": "Aman",
+  "department": "CSE",
+  "skills": ["C", "Python", "SQL"],
+  "active": true
+}
+```
+
+PostgreSQL supports JSON and JSONB.
+
+They are related, but not identical.
+
+## 11.1 JSON
+
+JSON stores JSON text and preserves its textual representation, including whitespace, key order, and duplicate object keys.
+
+## 11.2 JSONB
+
+JSONB stores JSON data in a decomposed binary representation.
+
+It does not preserve whitespace or object-key order, and duplicate object keys are not retained as separate values.
+
+JSONB is generally preferred for frequently queried and manipulated JSON data.
+
+## 11.3 Example
+
+```sql
+CREATE TABLE user_profiles (
+    user_id INTEGER PRIMARY KEY,
+    profile JSONB
+);
+```
+
+Insert:
+
+```sql
+INSERT INTO user_profiles
+VALUES (
+    101,
+    '{
+        "name": "Aman",
+        "department": "CSE",
+        "active": true
+    }'
+);
+```
+
+Retrieve the name:
+
+```sql
+SELECT profile ->> 'name'
+FROM user_profiles;
+```
+
+The `->>` operator extracts a JSON value as text.
+
+The `->` operator extracts a JSON value as JSON/JSONB.
+
+## 11.4 JSON vs JSONB
+
+| Feature | JSON | JSONB |
+|---|---|---|
+| Storage representation | Textual | Decomposed binary |
+| Preserves whitespace | Yes | No |
+| Preserves key order | Yes | No |
+| Preserves duplicate object keys | Yes | No |
+| Indexing support | More limited | Richer indexing options |
+| Common use | Preserve input representation | Query and manipulate structured JSON |
+
+### 🧠 When Should We Use JSONB?
+
+Imagine an application stores flexible user preferences.
+
+```json
+{
+  "theme": "dark",
+  "language": "en",
+  "notifications": true
+}
+```
+
+JSONB may be useful when the structure varies or changes frequently.
+
+But don't put all relational data into one JSONB column just because it looks modern. 😭
+
+Relational columns and constraints remain valuable for important structured data.
+
+---
+
+# 🧱 PART 12 — ENUMERATED TYPES
+
+Sometimes a column should accept only a small predefined set of values.
+
+For example:
+
+```text
+PENDING
+PROCESSING
+COMPLETED
+FAILED
+```
+
+PostgreSQL supports ENUM types.
+
+Create one:
+
+```sql
+CREATE TYPE order_status AS ENUM (
+    'PENDING',
+    'PROCESSING',
+    'COMPLETED',
+    'FAILED'
+);
+```
+
+Use it:
+
+```sql
+CREATE TABLE orders (
+    order_id INTEGER PRIMARY KEY,
+    status order_status NOT NULL
+);
+```
+
+Insert:
+
+```sql
+INSERT INTO orders
+VALUES (1, 'PENDING');
+```
+
+Attempting to insert an unsupported value will fail.
+
+## 12.1 ENUM vs CHECK Constraint
+
+Another option is:
+
+```sql
+CREATE TABLE orders (
+    order_id INTEGER PRIMARY KEY,
+    status TEXT CHECK (
+        status IN (
+            'PENDING',
+            'PROCESSING',
+            'COMPLETED',
+            'FAILED'
+        )
+    )
+);
+```
+
+### Comparison
+
+| ENUM | CHECK constraint |
+|---|---|
+| Creates a reusable database type | Defines a condition on a column or table |
+| Values are predefined | Values are restricted through an expression |
+| Can be used across multiple tables | Can be defined independently |
+| Changing enum values has specific migration considerations | Changing allowed values usually involves modifying the constraint |
+
+Use ENUM when the values represent a stable, reusable category.
+
+Use a CHECK constraint when the rule is more naturally expressed as a column-level condition.
+
+---
+
+# 🧬 PART 13 — DOMAIN TYPES
+
+Now let's learn a particularly useful PostgreSQL feature.
+
+A domain is a user-defined type based on an existing data type, optionally with constraints.
+
+Imagine multiple tables store email addresses.
+
+You want a reusable rule for these columns.
+
+Instead of repeating the same type and constraint everywhere, you can create a domain.
+
+Example:
+
+```sql
+CREATE DOMAIN positive_age AS INTEGER
+CHECK (VALUE BETWEEN 1 AND 120);
+```
+
+Now use it:
+
+```sql
+CREATE TABLE students (
+    student_id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    age positive_age
+);
+```
+
+Insert:
+
+```sql
+INSERT INTO students
+VALUES (101, 'Aman', 20);
+```
+
+This is valid.
+
+But:
+
+```sql
+INSERT INTO students
+VALUES (102, 'Rahul', -5);
+```
+
+will fail the domain constraint.
+
+## 13.1 Visualise Domains
+
+```text
+             INTEGER
+                 │
+                 ▼
+          POSITIVE_AGE
+                 │
+       ┌─────────┴─────────┐
+       │                   │
+       ▼                   ▼
+    INTEGER            AGE CHECK
+    REPRESENTATION     VALIDATION
+```
+
+A domain reuses an existing base type while adding reusable restrictions.
+
+### 💡 Domain vs CHECK
+
+| Domain | CHECK constraint |
+|---|---|
+| Reusable named type | Constraint attached to a table or column |
+| Can be used across tables | Usually defined with a specific table |
+| Can encapsulate reusable validation | Suitable for local business rules |
+
+A domain is not a replacement for every CHECK constraint.
+
+Choose it when a rule genuinely belongs to a reusable data concept.
+
+---
+
+# 🧩 PART 14 — COMPOSITE TYPES
+
+PostgreSQL also supports composite types.
+
+A composite type groups multiple fields into one structured value.
+
+Example:
+
+```sql
+CREATE TYPE address_type AS (
+    house_no TEXT,
+    city TEXT,
+    state TEXT,
+    postal_code TEXT
+);
+```
+
+Use it:
+
+```sql
+CREATE TABLE customers (
+    customer_id INTEGER PRIMARY KEY,
+    name TEXT,
+    address address_type
+);
+```
+
+A composite value can contain several fields.
+
+However, using a composite type does not automatically provide the same relational integrity as storing those fields in a separate related table.
+
+Use composite types when grouping related values is appropriate for the application's data model.
+
+---
+
+# 🧠 PART 15 — NULL: THE MISSING-VALUE MYSTERY
+
+This deserves its own deep explanation.
+
+We encountered NULL in earlier modules.
+
+Now let's understand how PostgreSQL treats it.
+
+## 15.1 What Is NULL?
+
+NULL represents the absence of a known value.
+
+Depending on the application, it may indicate:
+
+- Unknown information.
+- Missing information.
+- An unavailable value.
+- A value that has not yet been supplied.
+
+Consider:
+
+| Student | Phone |
+|---|---|
+| Aman | 9876543210 |
+| Rahul | NULL |
+| Priya | 8765432100 |
+
+We do not know Rahul's phone number.
+
+We should not automatically assume that he has no phone.
+
+The value is unknown or missing.
+
+## 15.2 NULL Is Not Zero
+
+```text
+NULL ≠ 0
+```
+
+Zero is a known numeric value.
+
+NULL represents the absence of a known value.
+
+## 15.3 NULL Is Not an Empty String
+
+```text
+NULL ≠ ''
+```
+
+An empty string is a known text value containing zero characters.
+
+NULL is not a text string.
+
+## 15.4 NULL Is Not FALSE
+
+```text
+NULL ≠ FALSE
+```
+
+FALSE is a known Boolean value.
+
+NULL represents an unknown or missing Boolean value.
+
+### 🧠 The Three-State Model
+
+```text
+                BOOLEAN-LIKE STATE
+                         │
+             ┌───────────┼───────────┐
+             │           │           │
+             ▼           ▼           ▼
+           TRUE        FALSE        NULL
+             │           │           │
+             ▼           ▼           ▼
+           Known       Known       Unknown/
+           true        false       missing
+```
+
+---
+
+# ⚖️ PART 16 — SQL THREE-VALUED LOGIC
+
+This is one of the most important theoretical concepts in SQL.
+
+Ordinary Boolean logic uses:
+
+```text
+TRUE
+FALSE
+```
+
+SQL additionally uses:
+
+```text
+UNKNOWN
+```
+
+Comparisons involving NULL often produce UNKNOWN.
+
+Let's investigate.
+
+## 16.1 Example
+
+```sql
+SELECT NULL = NULL;
+```
+
+The result is:
+
+```text
+NULL
+```
+
+More precisely, the comparison evaluates to UNKNOWN.
+
+Why?
+
+Because SQL does not assume that two unknown values are equal.
+
+One unknown phone number might be different from another unknown phone number.
+
+## 16.2 Truth Table: AND
+
+| A | B | A AND B |
+|---|---|---|
+| TRUE | TRUE | TRUE |
+| TRUE | FALSE | FALSE |
+| TRUE | UNKNOWN | UNKNOWN |
+| FALSE | TRUE | FALSE |
+| FALSE | FALSE | FALSE |
+| FALSE | UNKNOWN | FALSE |
+| UNKNOWN | TRUE | UNKNOWN |
+| UNKNOWN | FALSE | FALSE |
+| UNKNOWN | UNKNOWN | UNKNOWN |
+
+## 16.3 Truth Table: OR
+
+| A | B | A OR B |
+|---|---|---|
+| TRUE | TRUE | TRUE |
+| TRUE | FALSE | TRUE |
+| TRUE | UNKNOWN | TRUE |
+| FALSE | TRUE | TRUE |
+| FALSE | FALSE | FALSE |
+| FALSE | UNKNOWN | UNKNOWN |
+| UNKNOWN | TRUE | TRUE |
+| UNKNOWN | FALSE | UNKNOWN |
+| UNKNOWN | UNKNOWN | UNKNOWN |
+
+## 16.4 Truth Table: NOT
+
+| A | NOT A |
+|---|---|
+| TRUE | FALSE |
+| FALSE | TRUE |
+| UNKNOWN | UNKNOWN |
+
+### 🧠 The Three-Valued Logic Machine
+
+```text
+           COMPARISON
+               │
+               ▼
+       ┌───────┼────────┐
+       │       │        │
+       ▼       ▼        ▼
+      TRUE   FALSE   UNKNOWN
+       │       │        │
+       └───────┼────────┘
+               │
+               ▼
+         SQL CONDITION
+```
+
+## 16.5 Why Does WHERE Behave Differently?
+
+Consider:
+
+```sql
+SELECT *
+FROM students
+WHERE phone = NULL;
+```
+
+The comparison evaluates to UNKNOWN for rows with NULL phone values.
+
+A WHERE clause keeps only rows for which the condition is TRUE.
+
+It does not keep FALSE or UNKNOWN.
+
+Therefore, this query does not find NULL phone values.
+
+Use:
+
+```sql
+SELECT *
+FROM students
+WHERE phone IS NULL;
+```
+
+To find non-NULL values:
+
+```sql
+SELECT *
+FROM students
+WHERE phone IS NOT NULL;
+```
+
+## 16.6 NULL and NOT
+
+Consider:
+
+```sql
+SELECT *
+FROM students
+WHERE NOT (phone = '9876543210');
+```
+
+Students whose phone is NULL are not included.
+
+Why?
+
+Because:
+
+```text
+NULL = '9876543210' → UNKNOWN
+
+NOT UNKNOWN → UNKNOWN
+```
+
+And WHERE keeps only TRUE.
+
+This behaviour frequently surprises beginners.
+
+---
+
+# 🧪 PART 17 — NULL-SAFE COMPARISONS IN POSTGRESQL
+
+PostgreSQL provides useful operators for handling NULL explicitly.
+
+## 17.1 IS DISTINCT FROM
+
+Ordinary equality comparisons involving NULL can produce UNKNOWN.
+
+`IS DISTINCT FROM` provides a comparison that treats NULL as a comparable state.
+
+Example:
+
+```sql
+SELECT NULL IS DISTINCT FROM NULL;
+```
+
+Result:
+
+```text
+FALSE
+```
+
+And:
+
+```sql
+SELECT NULL IS DISTINCT FROM 10;
+```
+
+Result:
+
+```text
+TRUE
+```
+
+## 17.2 IS NOT DISTINCT FROM
+
+This is the opposite comparison.
+
+```sql
+SELECT NULL IS NOT DISTINCT FROM NULL;
+```
+
+Result:
+
+```text
+TRUE
+```
+
+### 🧠 Comparison Table
+
+| Expression | Result |
+|---|---|
+| NULL = NULL | UNKNOWN |
+| NULL <> NULL | UNKNOWN |
+| NULL IS NULL | TRUE |
+| NULL IS NOT NULL | FALSE |
+| NULL IS DISTINCT FROM NULL | FALSE |
+| NULL IS NOT DISTINCT FROM NULL | TRUE |
+
+These operators are useful when implementing null-safe comparisons.
+
+---
+
+# 🧰 PART 18 — COALESCE, NULLIF AND NULL HANDLING
+
+PostgreSQL provides functions that help manage missing values.
+
+## 18.1 COALESCE
+
+COALESCE returns the first non-NULL argument.
+
+Example:
+
+```sql
+SELECT COALESCE(NULL, NULL, 'Aman');
+```
+
+Result:
+
+```text
+Aman
+```
+
+Practical example:
+
+```sql
+SELECT
+    name,
+    COALESCE(phone, 'Not Provided') AS phone_display
+FROM students;
+```
+
+If phone is NULL, the query displays `Not Provided`.
+
+Important: COALESCE does not update the underlying database value.
+
+It changes the value returned by the expression.
+
+## 18.2 NULLIF
+
+NULLIF returns NULL if its two arguments are equal.
+
+Otherwise, it returns the first argument.
+
+Example:
+
+```sql
+SELECT NULLIF(10, 10);
+```
+
+Result:
+
+```text
+NULL
+```
+
+Another example:
+
+```sql
+SELECT NULLIF(10, 5);
+```
+
+Result:
+
+```text
+10
+```
+
+## 18.3 Avoid Division by Zero
+
+Consider:
+
+```sql
+SELECT total_marks / NULLIF(subject_count, 0);
+```
+
+If subject_count is zero, NULLIF returns NULL instead of zero.
+
+The division then produces NULL rather than a division-by-zero error.
+
+You may still need additional handling depending on the application's requirements.
+
+---
+
+# 🔄 PART 19 — TYPE CONVERSION AND CASTING
+
+Sometimes data must be converted from one type to another.
+
+For example:
+
+```text
+'100' → 100
+```
+
+This is called type conversion or casting.
+
+PostgreSQL supports explicit and implicit type conversions in appropriate contexts.
+
+## 19.1 Explicit Casting
+
+Explicit casting means the programmer directly requests a conversion.
+
+PostgreSQL supports:
+
+```sql
+CAST(expression AS type)
+```
+
+and:
+
+```sql
+expression::type
+```
+
+Example:
+
+```sql
+SELECT CAST('100' AS INTEGER);
+```
+
+Equivalent PostgreSQL syntax:
+
+```sql
+SELECT '100'::INTEGER;
+```
+
+Result:
+
+```text
+100
+```
+
+## 19.2 Numeric Conversion
+
+```sql
+SELECT '99.75'::NUMERIC(5,2);
+```
+
+## 19.3 Date Conversion
+
+```sql
+SELECT '2026-12-20'::DATE;
+```
+
+## 19.4 Text Conversion
+
+```sql
+SELECT 100::TEXT;
+```
+
+Result:
+
+```text
+100
+```
+
+The result is now a text value.
+
+## 19.5 Implicit Casting
+
+In certain contexts, PostgreSQL can automatically convert compatible types.
+
+For example, some arithmetic expressions allow automatic promotion to an appropriate result type.
+
+However, implicit conversion depends on PostgreSQL's type-resolution rules.
+
+Do not assume every pair of types can be converted automatically.
+
+## 19.6 What Happens When Conversion Fails?
+
+Try:
+
+```sql
+SELECT 'Aman'::INTEGER;
+```
+
+PostgreSQL rejects the conversion.
+
+Why?
+
+Because `Aman` cannot be represented as an integer.
+
+### 🧠 Type Conversion Pipeline
+
+```text
+       ORIGINAL VALUE
+              │
+              ▼
+        '100' AS TEXT
+              │
+              ▼
+        CAST TO INTEGER
+              │
+        ┌─────┴─────┐
+        │           │
+        ▼           ▼
+      VALID       INVALID
+        │           │
+        ▼           ▼
+     CONVERT      ERROR
+```
+
+---
+
+# 🧬 PART 20 — TYPE MODIFIERS AND PRECISION
+
+Some PostgreSQL types accept additional configuration.
+
+Examples:
+
+```sql
+VARCHAR(100)
+NUMERIC(10,2)
+CHAR(5)
+```
+
+These additional parameters are often called type modifiers.
+
+## 20.1 VARCHAR(100)
+
+Limits the maximum character length to 100.
+
+## 20.2 NUMERIC(10,2)
+
+Specifies a precision of 10 and a scale of 2.
+
+## 20.3 TIMESTAMP(3)
+
+Specifies fractional-second precision.
+
+For example:
+
+```sql
+TIMESTAMP(3)
+```
+
+stores timestamp precision to milliseconds.
+
+### Important Distinction
+
+A type modifier is not the same as a separate data type.
+
+For example:
+
+```text
+NUMERIC(10,2)
+```
+
+is NUMERIC with a precision/scale configuration.
+
+---
+
+# 🛡️ PART 21 — DATA TYPES AND CONSTRAINTS WORK TOGETHER
+
+A data type controls the category of values a column can represent.
+
+A constraint enforces additional rules.
+
+Consider:
+
+```sql
+CREATE TABLE students (
+    student_id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    age INTEGER CHECK (age BETWEEN 1 AND 120),
+    email TEXT UNIQUE,
+    is_active BOOLEAN DEFAULT TRUE
+);
+```
+
+Let's understand the protections.
+
+| Definition | Responsibility |
+|---|---|
+| INTEGER | Restricts student_id and age to integer values |
+| PRIMARY KEY | Enforces uniqueness and non-nullability |
+| TEXT | Allows textual names |
+| NOT NULL | Prevents missing names |
+| CHECK | Enforces an age range |
+| UNIQUE | Enforces uniqueness of non-NULL email values under PostgreSQL's default unique semantics |
+| BOOLEAN | Restricts active status to Boolean values |
+| DEFAULT | Supplies a value when none is specified |
+
+Notice something important:
+
+**A data type alone cannot enforce every business rule.**
+
+For example, INTEGER allows negative values.
+
+If age must be positive, we need an additional constraint.
+
+### 🧠 Validation Layers
+
+```text
+           INPUT VALUE
+                │
+                ▼
+           DATA TYPE
+                │
+                ▼
+          TYPE VALIDATION
+                │
+                ▼
+            CONSTRAINTS
+                │
+                ▼
+         BUSINESS RULE CHECKS
+                │
+          ┌─────┴─────┐
+          │           │
+          ▼           ▼
+        ACCEPT      REJECT
+```
+
+Application-level validation can provide early feedback, while database constraints protect the stored data against invalid operations from different clients.
+
+---
+
+# 🏗️ PART 22 — BUILD A REAL POSTGRESQL TABLE
+
+Now let's apply our knowledge.
+
+We're building a small user-registration system.
+
+## Step 1 — Understand the Requirements
+
+Each user has:
+
+- A unique ID.
+- A name.
+- An email.
+- A date of birth.
+- A registration timestamp.
+- An account status.
+- A flexible preferences document.
+
+## Step 2 — Choose Appropriate Types
+
+| Attribute | Type | Reason |
+|---|---|---|
+| user_id | UUID | Globally unique identifier |
+| name | TEXT | Variable-length text |
+| email | TEXT | Text identifier |
+| date_of_birth | DATE | Calendar date |
+| created_at | TIMESTAMPTZ | Real registration instant |
+| is_active | BOOLEAN | Logical state |
+| preferences | JSONB | Flexible structured preferences |
+
+## Step 3 — Create the Table
+
+```sql
+CREATE TABLE users (
+    user_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+
+    name TEXT NOT NULL,
+
+    email TEXT NOT NULL UNIQUE,
+
+    date_of_birth DATE,
+
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
+
+    preferences JSONB NOT NULL DEFAULT '{}'::JSONB
+);
+```
+
+## Step 4 — Insert a User
+
+```sql
+INSERT INTO users (
+    name,
+    email,
+    date_of_birth,
+    preferences
+)
+VALUES (
+    'Aman',
+    'aman@example.com',
+    '2006-05-15',
+    '{
+        "theme": "dark",
+        "language": "en",
+        "notifications": true
+    }'
+);
+```
+
+## Step 5 — Retrieve Information
+
+```sql
+SELECT
+    user_id,
+    name,
+    email,
+    date_of_birth,
+    created_at,
+    is_active,
+    preferences
+FROM users;
+```
+
+## Step 6 — Query JSONB
+
+```sql
+SELECT
+    name,
+    preferences ->> 'theme' AS theme
+FROM users;
+```
+
+## Step 7 — Update Account Status
+
+```sql
+UPDATE users
+SET is_active = FALSE
+WHERE email = 'aman@example.com';
+```
+
+### 🏆 What Have We Achieved?
+
+We have built a PostgreSQL table using:
+
+- UUID.
+- TEXT.
+- DATE.
+- TIMESTAMPTZ.
+- BOOLEAN.
+- JSONB.
+- PRIMARY KEY.
+- UNIQUE.
+- NOT NULL.
+- DEFAULT.
+
+This is a small but realistic example of choosing data types based on application requirements.
+
+---
+
+# ⚖️ PART 23 — COMMON DATA-TYPE DESIGN MISTAKES
+
+Let's investigate mistakes developers make.
+
+## Mistake 1 — Storing Everything as TEXT
+
+Problem:
+
+```sql
+CREATE TABLE payments (
+    amount TEXT
+);
+```
+
+This makes numeric operations and validation less natural.
+
+Better:
+
+```sql
+CREATE TABLE payments (
+    amount NUMERIC(12,2) NOT NULL
+);
+```
+
+## Mistake 2 — Using FLOAT for Money
+
+Problem:
+
+```sql
+amount DOUBLE PRECISION
+```
+
+Better starting point:
+
+```sql
+amount NUMERIC(12,2)
+```
+
+For monetary values, choose precision and scale according to the currency and business requirements.
+
+## Mistake 3 — Storing Phone Numbers as INTEGER
+
+Problem:
+
+```sql
+phone_number BIGINT
+```
+
+A phone number is an identifier, not a quantity.
+
+Leading zeros and international prefixes can be significant.
+
+Better:
+
+```sql
+phone_number TEXT
+```
+
+## Mistake 4 — Storing Dates as TEXT
+
+Problem:
+
+```sql
+admission_date TEXT
+```
+
+Better:
+
+```sql
+admission_date DATE
+```
+
+## Mistake 5 — Using INTEGER for Every Identifier
+
+Not every identifier is a number.
+
+A globally generated UUID may be more appropriate in a distributed application.
+
+## Mistake 6 — Using JSONB for Everything
+
+JSONB is powerful, but using it as a replacement for all relational structure can weaken schema clarity and make constraints more difficult.
+
+## Mistake 7 — Confusing NULL with Default Values
+
+A missing value and a default value are different concepts.
+
+For example:
+
+```sql
+is_active BOOLEAN DEFAULT TRUE
+```
+
+If the application omits the column, PostgreSQL can insert TRUE.
+
+But an explicitly supplied NULL is still NULL unless the column is declared NOT NULL or other applicable rules prevent it.
+
+---
+
+# 🧪 PART 24 — PRACTICAL LAB 03: DESIGN A STUDENT PROFILE DATABASE
+
+## 🎯 Mission
+
+Build a student profile table that supports:
+
+- Student identity.
+- Full name.
+- Email.
+- Phone number.
+- Date of birth.
+- Height.
+- Account activation.
+- Registration timestamp.
+- Multiple skills.
+- Flexible preferences.
+
+## Challenge 1 — Choose Data Types
+
+Choose an appropriate type for each attribute.
+
+Don't immediately copy the solution.
+
+Think about:
+
+- Is the value numeric or textual?
+- Can it contain decimals?
+- Does it represent a date or an instant?
+- Can it be missing?
+- Does it need a structured representation?
+
+## Challenge 2 — Write CREATE TABLE
+
+Create the table with appropriate constraints.
+
+## Challenge 3 — Insert Valid Records
+
+Insert at least five students.
+
+## Challenge 4 — Test Invalid Data
+
+Attempt to insert:
+
+1. A duplicate student identifier.
+2. An invalid age.
+3. A missing name.
+4. A duplicate email.
+5. An invalid Boolean value.
+6. An incorrectly formatted UUID.
+
+Observe PostgreSQL's behaviour.
+
+## Challenge 5 — Test NULL
+
+Insert a student without a phone number.
+
+Find that student using:
+
+```sql
+IS NULL
+```
+
+Then use:
+
+```sql
+COALESCE()
+```
+
+to display a friendly fallback value.
+
+## Challenge 6 — Test JSONB
+
+Store preferences such as:
+
+```json
+{
+  "theme": "dark",
+  "notifications": true,
+  "language": "en"
+}
+```
+
+Retrieve individual properties.
+
+## Challenge 7 — Write a Design Explanation
+
+Explain why you selected each data type.
+
+This is important because professional engineers must justify their design decisions.
+
+---
+
+# 🧠 PART 25 — VISUAL KNOWLEDGE MAP
+
+Let's compress the entire module into one mental model.
+
+```text
+              POSTGRESQL TYPE SYSTEM
+                       │
+       ┌───────────────┼────────────────┐
+       │               │                │
+       ▼               ▼                ▼
+    NUMERIC          TEXTUAL          TEMPORAL
+       │               │                │
+       ▼               ▼                ▼
+   INTEGER           TEXT              DATE
+   BIGINT            VARCHAR           TIME
+   NUMERIC           CHAR              TIMESTAMP
+   REAL                                TIMESTAMPTZ
+
+       ┌───────────────┼────────────────┐
+       │               │                │
+       ▼               ▼                ▼
+    LOGICAL          STRUCTURED       SPECIAL
+       │               │                │
+       ▼               ▼                ▼
+   BOOLEAN            JSONB            UUID
+                      ARRAY            BYTEA
+                      ENUM             DOMAIN
+                      COMPOSITE
+
+                       │
+                       ▼
+                TYPE CONVERSION
+                       │
+                       ▼
+                  CONSTRAINTS
+                       │
+                       ▼
+                 NULL SEMANTICS
+                       │
+                       ▼
+              VALID DATABASE DATA
+```
+
+---
+
+# 🎓 PART 26 — AKTU AND GATE PREPARATION
+
+## 📘 AKTU-Oriented Concepts
+
+| Topic | Expected understanding |
+|---|---|
+| Data types | Define and classify |
+| Integer types | Explain ranges and storage |
+| Numeric types | Explain precision and scale |
+| Character types | Compare CHAR, VARCHAR, TEXT |
+| Date/time types | Differentiate date and timestamp |
+| NULL | Explain missing-value behaviour |
+| Type conversion | Understand casting |
+| Constraints | Explain data validation |
+| User-defined types | Understand domains and ENUMs |
+
+## 📗 GATE-Oriented Concepts
+
+Focus on logical reasoning and SQL semantics:
+
+- NULL and three-valued logic.
+- Type compatibility.
+- Numeric precision.
+- Functional implications of constraints.
+- Domain restrictions.
+- SQL comparisons.
+- NULL behaviour in WHERE.
+- Casting and expression evaluation.
+- Constraint interactions.
+
+### 🧠 GATE-Style Example
+
+What is the result of the following SQL expression?
+
+```sql
+SELECT NOT (NULL = 10);
+```
+
+Reasoning:
+
+```text
+NULL = 10 → UNKNOWN
+
+NOT UNKNOWN → UNKNOWN
+```
+
+Therefore, the result is NULL/UNKNOWN.
+
+Do not confuse the displayed NULL result with a normal Boolean FALSE.
+
+---
+
+# 🏭 PART 27 — INDUSTRY ENGINEERING SCENARIOS
+
+## Scenario A — Banking Application
+
+A developer stores the account balance using DOUBLE PRECISION.
+
+What could go wrong?
+
+Think about exact decimal representation and financial calculations.
+
+**Engineering direction:** Use an appropriate exact numeric representation and define explicit rules for rounding, currency precision, and arithmetic.
+
+## Scenario B — International Application
+
+A developer stores payment timestamps using TIMESTAMP without considering time zones.
+
+Users from different countries report confusing timestamps.
+
+**Engineering direction:** Represent actual event instants using TIMESTAMPTZ and establish clear application-level time-zone policies.
+
+## Scenario C — User Identity
+
+A developer stores phone numbers as BIGINT.
+
+Numbers beginning with zero are mishandled.
+
+**Engineering direction:** Store phone numbers as text and validate their format separately.
+
+## Scenario D — Flexible User Preferences
+
+Every user has slightly different preferences.
+
+The developer creates dozens of columns for optional settings.
+
+**Engineering direction:** Consider JSONB for suitable flexible attributes while retaining relational columns for essential structured information.
+
+## Scenario E — Missing Information
+
+A student has not provided a date of birth.
+
+The application inserts `0` instead of NULL.
+
+**Engineering direction:** Represent unknown information correctly and distinguish it from actual values.
+
+---
+
+# 🧠 PART 28 — ACTIVE RECALL CHALLENGE
+
+Try answering without looking at the notes.
+
+## Level 1 — Basic Understanding
+
+1. What is a data type?
+2. Why does PostgreSQL need data types?
+3. What is the difference between an integer and a decimal?
+4. What is the difference between NUMERIC and DOUBLE PRECISION?
+5. Why is a phone number usually stored as TEXT?
+
+## Level 2 — Type Selection
+
+6. Which type would you choose for a student's age?
+7. Which type would you choose for a bank balance?
+8. Which type would you choose for a registration date?
+9. Which type would you choose for an event timestamp?
+10. Which type would you choose for a unique distributed identifier?
+11. When might JSONB be useful?
+12. What is BYTEA used for?
+
+## Level 3 — PostgreSQL Type System
+
+13. What is the difference between TEXT and VARCHAR?
+14. What is the difference between VARCHAR and CHAR?
+15. What are precision and scale?
+16. What is a UUID?
+17. What is an ENUM?
+18. What is a domain?
+19. What is a composite type?
+20. What is the difference between JSON and JSONB?
+
+## Level 4 — NULL Semantics
+
+21. Why is NULL different from zero?
+22. Why is NULL different from an empty string?
+23. What is three-valued logic?
+24. Why does `NULL = NULL` produce UNKNOWN?
+25. Why does `WHERE column = NULL` fail to find NULL values?
+26. What does IS DISTINCT FROM do?
+27. What is the purpose of COALESCE?
+28. What is the purpose of NULLIF?
+
+## Level 5 — Engineering
+
+29. Why should money generally not be stored using floating-point types?
+30. Why should actual event timestamps be modelled carefully?
+31. When should arrays be used?
+32. Why is JSONB not a replacement for all relational tables?
+33. What is the difference between a data type and a constraint?
+34. How would you design a database for international users?
+
+---
+
+# 🏆 PART 29 — MODULE MASTERY REQUIREMENTS
+
+You complete this module when you can demonstrate the following.
+
+| Competency | Required evidence |
+|---|---|
+| Type fundamentals | Explain why data types exist |
+| Integer types | Select appropriate integer types |
+| Numeric types | Explain precision, scale, and floating-point limitations |
+| Text types | Compare TEXT, VARCHAR, and CHAR |
+| Boolean | Explain TRUE, FALSE, and NULL |
+| Date/time | Distinguish DATE, TIMESTAMP, TIMESTAMPTZ, and INTERVAL |
+| UUID | Explain identifier selection |
+| Binary | Explain BYTEA and external object storage |
+| Arrays | Create and query arrays |
+| JSONB | Store and retrieve structured JSON |
+| ENUM | Create and use enumerated types |
+| Domains | Define reusable validation rules |
+| NULL | Explain three-valued logic |
+| Casting | Perform explicit type conversion |
+| Constraints | Combine types and integrity rules |
+| Engineering | Justify type selection for an application |
+
+### 🚫 What Does Not Count as Mastery?
+
+- Memorising the names of data types.
+- Using INTEGER for everything.
+- Storing all information as TEXT.
+- Confusing NULL with zero.
+- Assuming JSONB replaces relational design.
+- Using floating-point types for exact financial values without understanding the consequences.
+
+### 🏅 What Counts as Mastery?
+
+Given a real application requirement, you can select appropriate PostgreSQL data types, explain the trade-offs, implement the schema, and demonstrate how invalid values are rejected.
+
+---
+
+# 🔗 PART 30 — KNOWLEDGE BRIDGE TO THE NEXT MODULE
+
+Look at our learning progression.
+
+```text
+MODULE 01
+DATABASE FOUNDATIONS
+       │
+       ▼
+RELATIONAL MODEL
+       │
+       ▼
+KEYS AND RELATIONSHIPS
+       │
+       ▼
+MODULE 02
+FUNCTIONAL DEPENDENCIES
+       │
+       ▼
+NORMALISATION
+       │
+       ▼
+SCHEMA DESIGN
+       │
+       ▼
+MODULE 03
+POSTGRESQL TYPE SYSTEM
+       │
+       ▼
+DATA REPRESENTATION
+       │
+       ▼
+NULL SEMANTICS
+       │
+       ▼
+CONSTRAINTS AND VALIDATION
+```
+
+We now understand how PostgreSQL represents different kinds of information.
+
+But we have not yet properly investigated the PostgreSQL environment itself.
+
+How do we install PostgreSQL?
+
+What is a PostgreSQL server process?
+
+What is a database cluster?
+
+How do we connect using `psql`?
+
+What is the difference between a server, database, schema, role, and session?
+
+How do we inspect the system and execute our first real database operations?
+
+Those questions lead us to the next module.
+
+# ➡️ NEXT MODULE
+
+**PostgreSQL L1 — Module 04: PostgreSQL Installation, Environment Setup, Server Architecture and First Database Connection** 🖥️🐘
+
+We'll move from theoretical understanding to operating a real PostgreSQL installation on your computer.
+
+---
+
+# 💙 FINAL MESSAGE FROM YOUR DATABASE BUDDY
+
+Here's a little engineering secret. 🤫
+
+A database can contain millions of records and still be poorly designed because its columns represent information incorrectly.
+
+Imagine storing a date as text, money as floating point, phone numbers as integers, and unknown values as zero.
+
+The application might work during a small demonstration, but those decisions can become expensive problems later.
+
+**Professional database engineering starts with representing information correctly.** 🧠
+
+And remember:
+
+Your database is not just storing values.
+
+It is preserving the meaning of those values. 🐘💙
+
+Now go give your brain a little rest; even PostgreSQL needs maintenance. 😭🔧
