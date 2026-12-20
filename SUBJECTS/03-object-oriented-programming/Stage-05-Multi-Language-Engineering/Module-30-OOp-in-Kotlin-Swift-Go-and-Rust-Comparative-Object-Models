@@ -1,0 +1,4049 @@
+# Module 30 — OOP in Kotlin, Swift, Go and Rust: Comparative Object Models
+
+> **Stage V — Multi-Language Engineering** 🌍  
+> **Subject 03 — Object-Oriented Programming & Multi-Language Software Engineering** 💻  
+> **Module:** 30 of 48  
+> **Technical Track:** Comparative Object Models, Type Systems and Memory Models  
+> **Professional Track:** Multi-Language Software Engineering and Technology Selection  
+> **Training Level:** L2 — Independent Feature Development  
+> **Primary Languages:** Kotlin, Swift, Go and Rust  
+> **Learning Philosophy:** Understand each language on its own terms rather than forcing every language into traditional class-based OOP.
+
+---
+
+# 1. Module Introduction — Four Languages, Four Engineering Philosophies 🧠
+
+Imagine you are building a modern operating system for a personal AI companion. 🤖
+
+Your application needs:
+
+- A user interface.
+- Memory management.
+- AI model integration.
+- Background processing.
+- Network communication.
+- Secure data storage.
+- Hardware interaction.
+- Cross-platform support.
+
+Would you use the same programming language for every component?
+
+Not necessarily. 🤔
+
+Different languages are designed around different priorities.
+
+Consider these four languages:
+
+| Language | Central Philosophy | Major Strength |
+|---|---|---|
+| Kotlin | Modern object-oriented and functional programming | JVM development and Android |
+| Swift | Safe, expressive and protocol-oriented programming | Apple platforms and systems development |
+| Go | Simplicity, composition and concurrency | Backend services and cloud infrastructure |
+| Rust | Ownership, safety and zero-cost abstractions | Systems programming and memory safety |
+
+They all support ways of organising software into reusable components.
+
+However, they do not all implement OOP in the same way.
+
+This module will teach you why.
+
+## 1.1 The big picture
+
+Imagine four engineers designing the same software component.
+
+```text
+                  SAME PROBLEM
+                       |
+                       v
+             Build a reusable service
+                       |
+       +---------------+---------------+
+       |               |               |
+       v               v               v
+    Kotlin           Swift            Go
+       |               |               |
+       v               v               v
+   Classes and     Protocols and    Structs and
+   interfaces      value types      interfaces
+
+                       +
+                       |
+                       v
+                     Rust
+                       |
+                       v
+              Structs and traits
+              Ownership and borrowing
+```
+
+Rust adds another dimension: memory safety is enforced through ownership and borrowing rules.
+
+Our objective is to understand all four approaches rather than simply memorising their syntax.
+
+---
+
+# 2. Learning Objectives 🎯
+
+After completing this module, you should be able to:
+
+1. Explain the philosophy behind Kotlin, Swift, Go and Rust.
+2. Understand their object and type systems.
+3. Differentiate reference types and value types.
+4. Implement encapsulation and abstraction.
+5. Understand inheritance, composition, delegation and embedding.
+6. Explain Kotlin interfaces and delegation.
+7. Understand Swift protocols and protocol-oriented programming.
+8. Understand Go interfaces and implicit satisfaction.
+9. Understand Rust traits and trait objects.
+10. Explain ownership, borrowing and lifetimes in Rust.
+11. Understand memory management across all four languages.
+12. Compare static dispatch and dynamic dispatch.
+13. Build reusable software components in each language.
+14. Select an appropriate language for a technical requirement.
+15. Apply professional software engineering practices.
+
+---
+
+# 3. Prerequisites and Connections 🔗
+
+Revise these concepts before beginning:
+
+| Earlier Module | Required Knowledge |
+|---|---|
+| Module 03 | Objects, identity, state and behaviour |
+| Module 04 | Four pillars of OOP |
+| Module 07 | Classes and objects |
+| Module 19 | Inheritance |
+| Module 20 | Interfaces and mixins |
+| Module 21 | Composition and relationships |
+| Module 22 | Compile-time and runtime polymorphism |
+| Module 24 | Abstraction and interface-based design |
+| Module 25 | C++ object model |
+| Module 26 | Java and JVM |
+| Module 27 | Python dynamic object model |
+| Module 28 | C# and .NET |
+| Module 29 | JavaScript prototypes and TypeScript structural typing |
+
+You should also understand basic functions, variables, conditions, loops, arrays and data structures.
+
+Don't worry if you are not an expert in these four languages yet. 🌱
+
+We will build the concepts progressively.
+
+---
+
+# PART I — UNDERSTANDING THE FOUR LANGUAGES
+
+# 4. What Makes These Languages Different? 🌍
+
+Before learning syntax, understand the problem each language tries to solve.
+
+## 4.1 Kotlin — Modern OOP with Functional Capabilities
+
+Kotlin is a statically typed programming language developed by JetBrains.
+
+It is particularly popular for:
+
+- Android development.
+- JVM applications.
+- Backend services.
+- Multiplatform applications.
+- Enterprise software.
+
+Kotlin combines:
+
+- Classes and objects.
+- Interfaces.
+- Inheritance.
+- Extension functions.
+- Higher-order functions.
+- Null safety.
+- Coroutines.
+- Functional programming features.
+
+Kotlin is designed to work with the Java ecosystem while providing a more concise language experience.
+
+### Kotlin philosophy
+
+```text
+          KOTLIN
+             |
+     +-------+-------+
+     |       |       |
+     v       v       v
+    OOP   Functional Safety
+     |       |       |
+     +-------+-------+
+             |
+             v
+      Modern Application
+        Development
+```
+
+## 4.2 Swift — Protocol-Oriented and Safe Programming
+
+Swift is a programming language developed by Apple.
+
+It is commonly used for:
+
+- iOS applications.
+- macOS applications.
+- watchOS applications.
+- tvOS applications.
+- Server-side applications.
+- Systems-oriented programming.
+
+Swift supports both value-oriented and object-oriented designs.
+
+Important features include:
+
+- Classes.
+- Structures.
+- Enumerations.
+- Protocols.
+- Extensions.
+- Generics.
+- Automatic Reference Counting.
+- Optionals.
+- Concurrency.
+
+Swift is particularly interesting because structures and protocols are central parts of its programming model.
+
+### Swift philosophy
+
+```text
+                SWIFT
+                  |
+       +----------+----------+
+       |          |          |
+       v          v          v
+    Classes    Structures  Protocols
+       |          |          |
+       +----------+----------+
+                  |
+                  v
+          Safe Software Design
+```
+
+## 4.3 Go — Simplicity, Composition and Concurrency
+
+Go, also called Golang, was developed at Google.
+
+It is widely used for:
+
+- Backend services.
+- Cloud infrastructure.
+- Distributed systems.
+- Networking.
+- Command-line tools.
+- Container-related software.
+
+Go has a deliberately simple type system.
+
+It supports:
+
+- Structures.
+- Methods.
+- Interfaces.
+- Composition through embedding.
+- Goroutines.
+- Channels.
+- Garbage collection.
+
+Go does not use conventional class inheritance.
+
+Instead, it emphasises composition and interfaces.
+
+### Go philosophy
+
+```text
+                  GO
+                   |
+         +---------+---------+
+         |         |         |
+         v         v         v
+       Structs  Interfaces Concurrency
+         |         |         |
+         +---------+---------+
+                   |
+                   v
+          Simple Composable Systems
+```
+
+## 4.4 Rust — Ownership, Safety and Performance
+
+Rust is a systems programming language focused on performance and memory safety.
+
+It is used for:
+
+- Systems programming.
+- Operating-system components.
+- Networking.
+- Embedded systems.
+- Security-sensitive applications.
+- High-performance services.
+- WebAssembly.
+
+Rust supports:
+
+- Structures.
+- Enumerations.
+- Traits.
+- Generics.
+- Ownership.
+- Borrowing.
+- Lifetimes.
+- Pattern matching.
+- Zero-cost abstractions.
+
+Rust does not use traditional class inheritance.
+
+Instead, it uses composition, traits and ownership.
+
+### Rust philosophy
+
+```text
+                   RUST
+                     |
+         +-----------+-----------+
+         |           |           |
+         v           v           v
+      Ownership    Traits     Performance
+         |           |           |
+         +-----------+-----------+
+                     |
+                     v
+             Memory-Safe Systems
+```
+
+---
+
+# PART II — KOTLIN OBJECT MODEL
+
+# 5. Kotlin Fundamentals 🟣
+
+Let's begin with Kotlin.
+
+## 5.1 What is a class?
+
+A class is a blueprint describing the state and behaviour of objects.
+
+```kotlin
+class Student {
+    var name: String = "Unknown"
+    var age: Int = 0
+
+    fun introduce() {
+        println("I am $name")
+    }
+}
+```
+
+Create an object:
+
+```kotlin
+fun main() {
+    val student = Student()
+
+    student.name = "Aman"
+    student.age = 20
+
+    student.introduce()
+}
+```
+
+Output:
+
+```text
+I am Aman
+```
+
+The `Student` class defines the structure, while `student` refers to an instance.
+
+## 5.2 Primary constructors
+
+Kotlin provides concise constructor syntax.
+
+```kotlin
+class Student(
+    val name: String,
+    var age: Int
+)
+```
+
+Usage:
+
+```kotlin
+val student = Student("Aman", 20)
+
+println(student.name)
+println(student.age)
+```
+
+Here:
+
+- `val` declares a read-only property.
+- `var` declares a mutable property.
+
+Notice that Kotlin's constructor syntax is different from Java and C++.
+
+## 5.3 `val` versus `var`
+
+| Keyword | Meaning |
+|---|---|
+| `val` | Cannot be reassigned after initialisation |
+| `var` | Can be reassigned |
+
+Example:
+
+```kotlin
+val university = "AKTU"
+
+var age = 20
+
+age = 21
+```
+
+This is invalid:
+
+```kotlin
+university = "Another University"
+```
+
+Important: `val` does not automatically make an object deeply immutable.
+
+It prevents reassignment of that variable or property.
+
+If the referenced object is mutable, its internal state may still change.
+
+## 5.4 Properties and backing fields
+
+Kotlin properties provide a convenient abstraction over getters and setters.
+
+```kotlin
+class Student {
+    var age: Int = 18
+        set(value) {
+            require(value >= 0)
+            field = value
+        }
+}
+```
+
+The special identifier `field` refers to the property's backing field inside an accessor.
+
+This is not the same as declaring a Java-style field manually.
+
+## 5.5 Secondary constructors
+
+Kotlin supports secondary constructors.
+
+```kotlin
+class Student(
+    val name: String
+) {
+    var age: Int = 0
+
+    constructor(name: String, age: Int) : this(name) {
+        this.age = age
+    }
+}
+```
+
+A secondary constructor delegates to the primary constructor using `this(...)`.
+
+---
+
+# 6. Encapsulation and Visibility in Kotlin 🔐
+
+Encapsulation protects internal state and exposes controlled operations.
+
+Kotlin supports four main visibility modifiers.
+
+| Modifier | Meaning |
+|---|---|
+| `public` | Accessible everywhere |
+| `private` | Restricted to the declaring scope |
+| `protected` | Accessible in the declaring class and subclasses |
+| `internal` | Accessible within the same module |
+
+Unlike Java, Kotlin does not have Java-style package-private visibility.
+
+Example:
+
+```kotlin
+class BankAccount {
+    private var balance: Double = 0.0
+
+    fun deposit(amount: Double) {
+        require(amount > 0)
+
+        balance += amount
+    }
+
+    fun getBalance(): Double {
+        return balance
+    }
+}
+```
+
+The balance is private.
+
+External code cannot modify it directly.
+
+For production monetary systems, use an appropriate fixed-point or integer-minor-unit representation instead of relying on binary floating-point values.
+
+---
+
+# 7. Inheritance in Kotlin 🧬
+
+Kotlin classes are final by default.
+
+That means they cannot be inherited unless explicitly marked `open` or `abstract`.
+
+Example:
+
+```kotlin
+open class Animal {
+    open fun speak() {
+        println("Animal sound")
+    }
+}
+
+class Dog : Animal() {
+    override fun speak() {
+        println("Woof!")
+    }
+}
+```
+
+Usage:
+
+```kotlin
+val dog = Dog()
+
+dog.speak()
+```
+
+Output:
+
+```text
+Woof!
+```
+
+## 7.1 Why are classes final by default?
+
+Because inheritance creates dependencies between parent and child classes.
+
+If every class could automatically be extended, developers might unintentionally expose implementation details as extension points.
+
+Kotlin requires explicit permission to support inheritance.
+
+This encourages deliberate design.
+
+## 7.2 Abstract classes
+
+```kotlin
+abstract class Shape {
+    abstract fun area(): Double
+
+    fun describe() {
+        println("I am a shape.")
+    }
+}
+
+class Circle(
+    private val radius: Double
+) : Shape() {
+
+    override fun area(): Double {
+        return Math.PI * radius * radius
+    }
+}
+```
+
+Abstract classes can contain:
+
+- State.
+- Constructors.
+- Concrete methods.
+- Abstract methods.
+
+## 7.3 Interfaces
+
+```kotlin
+interface Printable {
+    fun print()
+}
+
+class Report : Printable {
+    override fun print() {
+        println("Printing report...")
+    }
+}
+```
+
+Kotlin supports multiple interface implementation.
+
+```kotlin
+interface Printable {
+    fun print()
+}
+
+interface Savable {
+    fun save()
+}
+
+class Document : Printable, Savable {
+    override fun print() {
+        println("Printing...")
+    }
+
+    override fun save() {
+        println("Saving...")
+    }
+}
+```
+
+Interfaces can also contain default method implementations.
+
+---
+
+# 8. Delegation in Kotlin 🤝
+
+Delegation is one of Kotlin's particularly useful features.
+
+Instead of implementing every behaviour yourself, you can delegate it to another object.
+
+Imagine a university application that supports logging.
+
+You could implement logging separately inside every service.
+
+But this creates duplication.
+
+Instead, create a logging component and delegate the behaviour.
+
+## 8.1 Basic delegation
+
+```kotlin
+interface Logger {
+    fun log(message: String)
+}
+
+class ConsoleLogger : Logger {
+    override fun log(message: String) {
+        println(message)
+    }
+}
+
+class ApplicationLogger(
+    private val logger: Logger
+) : Logger by logger
+```
+
+The `by` keyword delegates the interface implementation to the supplied object.
+
+Usage:
+
+```kotlin
+val logger = ApplicationLogger(ConsoleLogger())
+
+logger.log("Application started.")
+```
+
+Output:
+
+```text
+Application started.
+```
+
+## 8.2 Delegation versus inheritance
+
+| Inheritance | Delegation |
+|---|---|
+| Establishes an IS-A relationship | Usually establishes a HAS-A relationship |
+| Reuses behaviour through a superclass | Reuses behaviour through another object |
+| Couples child to parent hierarchy | Can support replaceable components |
+| Uses `:` with class inheritance | Uses object composition and `by` |
+
+Delegation is especially useful when behaviour should be reused without creating an artificial class hierarchy.
+
+---
+
+# 9. Kotlin Data Classes and Sealed Classes 📦
+
+## 9.1 Data classes
+
+A data class is designed primarily to hold data.
+
+```kotlin
+data class Student(
+    val id: Int,
+    val name: String,
+    val age: Int
+)
+```
+
+Kotlin automatically provides useful functions, including:
+
+- `equals()`.
+- `hashCode()`.
+- `toString()`.
+- `componentN()`.
+- `copy()`.
+
+Example:
+
+```kotlin
+val student1 = Student(101, "Aman", 20)
+
+val student2 = student1.copy(age = 21)
+
+println(student2)
+```
+
+Output:
+
+```text
+Student(id=101, name=Aman, age=21)
+```
+
+The generated `copy()` is shallow.
+
+Nested mutable objects may remain shared.
+
+## 9.2 Sealed classes
+
+A sealed class restricts the permitted direct subclasses.
+
+Example:
+
+```kotlin
+sealed class PaymentResult
+
+data class PaymentSuccess(
+    val transactionId: String
+) : PaymentResult()
+
+data class PaymentFailure(
+    val reason: String
+) : PaymentResult()
+
+data object PaymentPending : PaymentResult()
+```
+
+Now we can handle all known cases:
+
+```kotlin
+fun processPayment(result: PaymentResult) {
+    when (result) {
+        is PaymentSuccess ->
+            println(result.transactionId)
+
+        is PaymentFailure ->
+            println(result.reason)
+
+        PaymentPending ->
+            println("Payment pending")
+    }
+}
+```
+
+The compiler can check exhaustiveness for a suitable sealed hierarchy.
+
+This is useful for representing controlled sets of states.
+
+---
+
+# 10. Kotlin Null Safety 🛡️
+
+One of Kotlin's major features is its type-level handling of nullable values.
+
+In many programming languages, a variable may unexpectedly contain `null`.
+
+This can cause runtime errors.
+
+Kotlin distinguishes nullable and non-nullable types.
+
+```kotlin
+var name: String = "Aman"
+
+var nickname: String? = null
+```
+
+The first variable cannot normally contain `null`.
+
+The second explicitly permits it.
+
+## 10.1 Safe-call operator
+
+```kotlin
+val length = nickname?.length
+```
+
+If `nickname` is null, the expression returns null.
+
+## 10.2 Elvis operator
+
+```kotlin
+val displayName = nickname ?: "Unknown"
+```
+
+If the left side is null, the fallback is used.
+
+## 10.3 Non-null assertion
+
+```kotlin
+val length = nickname!!.length
+```
+
+This tells Kotlin to treat the value as non-null.
+
+If it is null, a runtime exception occurs.
+
+Use this sparingly.
+
+## 10.4 Safe casting
+
+```kotlin
+val value: Any = "Hello"
+
+val text = value as? String
+```
+
+The result is the requested type when the cast succeeds, otherwise null.
+
+Null safety reduces many common programming errors, but it does not guarantee that all application data is valid.
+
+---
+
+# 11. Kotlin Object Model and Memory 🧠
+
+Kotlin's memory behaviour depends on the platform.
+
+### Kotlin/JVM
+
+On the JVM:
+
+- Objects are generally managed by the JVM.
+- Garbage collection reclaims unreachable objects.
+- References can be shared.
+- Java interoperability is available.
+
+### Kotlin/Native
+
+Kotlin/Native uses a different runtime and memory-management implementation.
+
+Do not assume every Kotlin target uses the same runtime architecture.
+
+### Kotlin Multiplatform
+
+Kotlin Multiplatform allows shared Kotlin code to target different platforms.
+
+The common language features may be shared, but platform-specific libraries and runtime behaviour can differ.
+
+---
+
+# PART III — SWIFT OBJECT MODEL
+
+# 12. Understanding Swift 🍎
+
+Swift is especially interesting because it places considerable importance on value types.
+
+It supports three major user-defined type categories:
+
+1. Classes.
+2. Structures.
+3. Enumerations.
+
+Let's understand why that matters.
+
+## 12.1 Classes
+
+```swift
+class Student {
+    var name: String
+
+    init(name: String) {
+        self.name = name
+    }
+
+    func introduce() {
+        print("I am \(name)")
+    }
+}
+
+let student = Student(name: "Aman")
+
+student.introduce()
+```
+
+Output:
+
+```text
+I am Aman
+```
+
+Swift classes are reference types.
+
+When you assign a class instance to another variable, both variables can refer to the same instance.
+
+## 12.2 Structures
+
+```swift
+struct Student {
+    var name: String
+    var age: Int
+}
+
+var student1 = Student(name: "Aman", age: 20)
+
+var student2 = student1
+
+student2.age = 21
+
+print(student1.age)
+print(student2.age)
+```
+
+Output:
+
+```text
+20
+21
+```
+
+Structures are value types.
+
+Assignment produces an independent value semantically.
+
+The compiler may optimise copying internally, but the observable behaviour follows value semantics.
+
+## 12.3 Classes versus structures
+
+| Feature | Class | Structure |
+|---|---|---|
+| Type category | Reference type | Value type |
+| Inheritance | Supported | Not supported |
+| Identity | Reference identity | Value equality is commonly used |
+| Initialisation | Defined initialisers | Memberwise initialiser often available |
+| Deinitialisation | `deinit` | No class-style `deinit` |
+| Mutability | Reference instance semantics | Value semantics |
+| ARC | Class references participate | Structures do not themselves use ARC as reference instances |
+
+### The copy analogy
+
+Imagine two students sharing one notebook.
+
+If one student writes in it, both see the change.
+
+That is similar to two references pointing to the same class instance.
+
+Now imagine two students receive separate copies of the same notebook.
+
+Changes to one copy do not change the other.
+
+That is the basic idea of value semantics.
+
+---
+
+# 13. Swift Initialisation and Object Lifecycle 🏗️
+
+Swift uses initialisers to establish valid initial state.
+
+Example:
+
+```swift
+class Student {
+    let id: Int
+    var name: String
+
+    init(id: Int, name: String) {
+        self.id = id
+        self.name = name
+    }
+}
+```
+
+Swift requires stored properties to be initialised before an instance is fully constructed.
+
+## 13.1 Designated initialisers
+
+A designated initialiser is responsible for fully initialising the instance.
+
+## 13.2 Convenience initialisers
+
+A convenience initialiser provides an alternative initialisation route.
+
+```swift
+class Student {
+    var name: String
+    var age: Int
+
+    init(name: String, age: Int) {
+        self.name = name
+        self.age = age
+    }
+
+    convenience init(name: String) {
+        self.init(name: name, age: 18)
+    }
+}
+```
+
+## 13.3 Deinitialisation
+
+Classes can define a `deinit` method.
+
+```swift
+class FileHandler {
+    deinit {
+        print("FileHandler released")
+    }
+}
+```
+
+Unlike C++ destructors, Swift deinitialisation timing is tied to ARC reference-counting behaviour and is not a general deterministic resource-management mechanism for every value.
+
+For important external resources, explicit lifecycle management is still required.
+
+---
+
+# 14. Swift Access Control 🔐
+
+Swift provides several access levels.
+
+| Modifier | Meaning |
+|---|---|
+| `open` | Accessible and subclassable outside its defining module, subject to rules |
+| `public` | Accessible outside the module, but not generally subclassable or overridable there |
+| `package` | Accessible within the same package |
+| `internal` | Accessible within the defining module |
+| `fileprivate` | Accessible within the same source file |
+| `private` | Restricted to the enclosing declaration and relevant extensions in the same file |
+
+`internal` is the default access level for many declarations.
+
+Example:
+
+```swift
+class BankAccount {
+    private var balance: Double = 0
+
+    func deposit(_ amount: Double) {
+        guard amount > 0 else {
+            return
+        }
+
+        balance += amount
+    }
+
+    func getBalance() -> Double {
+        return balance
+    }
+}
+```
+
+For production financial systems, use a suitable decimal or integer representation.
+
+---
+
+# 15. Swift Protocols — A Major Concept 🧬
+
+A protocol describes requirements that a type must satisfy.
+
+It is similar in purpose to an interface in Java.
+
+Example:
+
+```swift
+protocol Printable {
+    func printDocument()
+}
+```
+
+A structure can conform to the protocol:
+
+```swift
+struct Report: Printable {
+    func printDocument() {
+        print("Printing report...")
+    }
+}
+```
+
+A class can conform too:
+
+```swift
+class Invoice: Printable {
+    func printDocument() {
+        print("Printing invoice...")
+    }
+}
+```
+
+An enumeration can also conform.
+
+This is an important difference from traditional class-only interface implementation models.
+
+## 15.1 Protocols define capabilities
+
+Imagine a device that can:
+
+- Print.
+- Scan.
+- Save.
+- Send.
+
+Different objects may support different capabilities.
+
+```text
+                CAPABILITIES
+                     |
+          +----------+----------+
+          |          |          |
+          v          v          v
+        Print      Scan        Save
+          ^          ^          ^
+          |          |          |
+          +----------+----------+
+                     |
+              Different Types
+```
+
+A type can conform to multiple protocols.
+
+## 15.2 Protocol inheritance
+
+```swift
+protocol Identifiable {
+    var id: Int { get }
+}
+
+protocol Printable: Identifiable {
+    func printDocument()
+}
+```
+
+`Printable` now includes the requirements inherited from `Identifiable`.
+
+## 15.3 Protocol extensions
+
+Swift allows protocol extensions to provide default implementations.
+
+```swift
+protocol Greetable {
+    func greet()
+}
+
+extension Greetable {
+    func greet() {
+        print("Hello!")
+    }
+}
+
+struct Student: Greetable {
+}
+```
+
+Usage:
+
+```swift
+Student().greet()
+```
+
+Output:
+
+```text
+Hello!
+```
+
+This allows shared behaviour without requiring a common superclass.
+
+---
+
+# 16. Protocol-Oriented Programming 🧠
+
+Swift is strongly associated with protocol-oriented programming.
+
+Instead of designing every component around a deep inheritance tree, developers can design around capabilities.
+
+Consider:
+
+```swift
+protocol Flyable {
+    func fly()
+}
+
+protocol Swimmable {
+    func swim()
+}
+
+struct Duck: Flyable, Swimmable {
+    func fly() {
+        print("Duck flying")
+    }
+
+    func swim() {
+        print("Duck swimming")
+    }
+}
+```
+
+A duck can implement both capabilities.
+
+Now imagine a penguin.
+
+```swift
+struct Penguin: Swimmable {
+    func swim() {
+        print("Penguin swimming")
+    }
+}
+```
+
+The penguin does not need to inherit an inappropriate `fly()` behaviour.
+
+This demonstrates why capability-based design can be more accurate than forcing every type into a single inheritance hierarchy.
+
+## 16.1 Protocol-oriented versus inheritance-oriented design
+
+| Inheritance-oriented | Protocol-oriented |
+|---|---|
+| Organises types around parent-child relationships | Organises types around capabilities |
+| Uses class hierarchies | Uses protocol conformance |
+| Shared behaviour often comes from superclasses | Shared behaviour can come from protocol extensions |
+| Can create deep hierarchies | Encourages smaller reusable contracts |
+
+Protocol-oriented programming does not mean Swift classes are unnecessary.
+
+It means protocols and value types are important design tools.
+
+---
+
+# 17. Swift Extensions 🔧
+
+Extensions allow existing types to gain additional functionality without modifying their original source declaration.
+
+Example:
+
+```swift
+extension String {
+    func isLong() -> Bool {
+        return self.count > 10
+    }
+}
+```
+
+Usage:
+
+```swift
+let text = "Object Oriented Programming"
+
+print(text.isLong())
+```
+
+Extensions can add:
+
+- Computed properties.
+- Methods.
+- Initialisers in supported cases.
+- Protocol conformances.
+- Nested types.
+
+Extensions cannot add stored instance properties.
+
+This is useful for organising functionality and extending types from external libraries.
+
+---
+
+# 18. Swift Optionals and Type Safety 🛡️
+
+Swift uses optionals to represent values that may be absent.
+
+```swift
+var nickname: String? = nil
+```
+
+A normal `String` cannot contain `nil`.
+
+A `String?` can.
+
+## 18.1 Optional binding
+
+```swift
+if let nickname = nickname {
+    print(nickname)
+} else {
+    print("No nickname")
+}
+```
+
+## 18.2 Guard statements
+
+```swift
+func greet(name: String?) {
+    guard let name = name else {
+        print("Name unavailable")
+        return
+    }
+
+    print("Hello, \(name)")
+}
+```
+
+## 18.3 Nil coalescing
+
+```swift
+let displayName = nickname ?? "Unknown"
+```
+
+## 18.4 Forced unwrapping
+
+```swift
+let name = nickname!
+```
+
+This can crash if the value is nil.
+
+Avoid forced unwrapping unless the non-null condition is guaranteed by a carefully controlled invariant.
+
+---
+
+# 19. Swift Enumerations and Associated Values 🎨
+
+Swift enumerations are more powerful than simple integer-like enumerations.
+
+They can contain associated values.
+
+```swift
+enum NetworkResult {
+    case success(String)
+    case failure(String)
+    case loading
+}
+```
+
+Handle the cases:
+
+```swift
+func process(_ result: NetworkResult) {
+    switch result {
+    case .success(let data):
+        print(data)
+
+    case .failure(let message):
+        print(message)
+
+    case .loading:
+        print("Loading...")
+    }
+}
+```
+
+This is useful for modelling application states.
+
+## 19.1 Why is this powerful?
+
+Instead of maintaining multiple loosely related variables:
+
+```text
+isLoading
+hasError
+hasData
+errorMessage
+responseData
+```
+
+We can represent a controlled state model.
+
+```text
+         NetworkResult
+               |
+       +-------+-------+
+       |       |       |
+       v       v       v
+    Success  Failure Loading
+       |       |
+       v       v
+     Data   Message
+```
+
+This reduces invalid combinations of state.
+
+---
+
+# 20. Swift Memory Management: ARC 🧠
+
+Swift uses Automatic Reference Counting for class instances.
+
+ARC tracks strong references to objects.
+
+When an object no longer has strong references keeping it alive, it can be deallocated.
+
+## 20.1 Strong references
+
+```swift
+class Student {
+    let name: String
+
+    init(name: String) {
+        self.name = name
+    }
+}
+
+var student1: Student? = Student(name: "Aman")
+
+var student2 = student1
+```
+
+Both variables hold references to the same object.
+
+Removing one reference does not necessarily deallocate the object if another strong reference remains.
+
+## 20.2 Weak references
+
+A weak reference does not keep the referenced object alive.
+
+```swift
+class Teacher {
+    let name: String
+
+    init(name: String) {
+        self.name = name
+    }
+}
+
+class Student {
+    weak var mentor: Teacher?
+}
+```
+
+A weak reference must be optional because its referenced object can disappear.
+
+## 20.3 Unowned references
+
+An unowned reference does not keep the object alive and is used when the programmer expects the referenced object to outlive the reference's use.
+
+Incorrect lifetime assumptions can cause runtime failures.
+
+## 20.4 Retain cycles
+
+Imagine two objects strongly referencing each other.
+
+```text
+        Object A
+           |
+           | strong
+           v
+        Object B
+           |
+           | strong
+           +-----------> Object A
+```
+
+Both objects keep each other alive.
+
+Even if no external object can reach them, their reference counts may remain non-zero.
+
+This is a retain cycle.
+
+Use `weak` or `unowned` relationships when their lifecycle semantics are appropriate.
+
+## 20.5 Value types and ARC
+
+Structures and enumerations are value types.
+
+They do not themselves behave as class instances managed through ARC.
+
+However, a structure can contain references to class instances, and those references still participate in ARC.
+
+---
+
+# PART IV — GO OBJECT MODEL
+
+# 21. Understanding Go 🟦
+
+Go takes a different approach.
+
+It does not have traditional classes or class inheritance.
+
+Instead, it uses:
+
+- Structs.
+- Methods.
+- Interfaces.
+- Embedding.
+- Composition.
+- Goroutines.
+- Channels.
+
+Go focuses on relatively simple language mechanisms that can be combined to build large systems.
+
+## 21.1 Structs
+
+A struct groups related data.
+
+```go
+package main
+
+import "fmt"
+
+type Student struct {
+    Name string
+    Age  int
+}
+
+func main() {
+    student := Student{
+        Name: "Aman",
+        Age:  20,
+    }
+
+    fmt.Println(student.Name)
+}
+```
+
+A struct is a user-defined composite type.
+
+## 21.2 Struct methods
+
+Go allows methods to be associated with receiver types.
+
+```go
+package main
+
+import "fmt"
+
+type Student struct {
+    Name string
+}
+
+func (s Student) Introduce() {
+    fmt.Println("I am", s.Name)
+}
+
+func main() {
+    student := Student{Name: "Aman"}
+
+    student.Introduce()
+}
+```
+
+The expression:
+
+```go
+func (s Student) Introduce()
+```
+
+declares a method with a value receiver.
+
+## 21.3 Value receivers and pointer receivers
+
+Go methods can use value or pointer receivers.
+
+Value receiver:
+
+```go
+func (s Student) Introduce() {
+    fmt.Println(s.Name)
+}
+```
+
+Pointer receiver:
+
+```go
+func (s *Student) ChangeName(name string) {
+    s.Name = name
+}
+```
+
+A pointer receiver can modify the original struct.
+
+The method set rules determine which methods belong to a type or pointer type.
+
+Go also provides some convenient automatic address-taking in method-call expressions when permitted.
+
+---
+
+# 22. Composition and Embedding in Go 🤝
+
+Go does not use class inheritance.
+
+It supports embedding.
+
+Example:
+
+```go
+package main
+
+import "fmt"
+
+type Engine struct {
+    Power int
+}
+
+func (e Engine) Start() {
+    fmt.Println("Engine started")
+}
+
+type Car struct {
+    Engine
+    Brand string
+}
+
+func main() {
+    car := Car{
+        Engine: Engine{Power: 120},
+        Brand:  "Toyota",
+    }
+
+    car.Start()
+}
+```
+
+Output:
+
+```text
+Engine started
+```
+
+The `Car` struct embeds `Engine`.
+
+Its promoted methods can be called through the `Car` value.
+
+However, embedding does not make `Car` a subtype of `Engine`.
+
+## 22.1 Embedding versus inheritance
+
+| Inheritance | Go Embedding |
+|---|---|
+| Establishes class hierarchy | Composes fields and promotes members |
+| Often expresses IS-A | Usually supports HAS-A or implementation reuse |
+| May use virtual dispatch | Does not automatically provide subtype polymorphism |
+| Parent-child relationship | Struct composition |
+
+Go encourages composition instead of conventional inheritance.
+
+---
+
+# 23. Interfaces in Go 🧬
+
+Interfaces are central to Go's type system.
+
+An interface describes a set of methods.
+
+Example:
+
+```go
+type Printer interface {
+    Print()
+}
+```
+
+A type satisfies the interface if its method set satisfies the required interface.
+
+No explicit `implements` keyword is necessary.
+
+## 23.1 Implicit interface satisfaction
+
+```go
+package main
+
+import "fmt"
+
+type Printer interface {
+    Print()
+}
+
+type Report struct{}
+
+func (r Report) Print() {
+    fmt.Println("Printing report")
+}
+
+func process(p Printer) {
+    p.Print()
+}
+
+func main() {
+    report := Report{}
+
+    process(report)
+}
+```
+
+The `Report` type satisfies `Printer` automatically.
+
+This is implicit interface satisfaction.
+
+## 23.2 Visualising Go interfaces
+
+```text
+             INTERFACE
+             +--------+
+             | Print()|
+             +--------+
+                 ^
+                 |
+        Satisfies the contract
+                 |
+        +--------+--------+
+        |                 |
+        v                 v
+      Report            Invoice
+        |                 |
+        v                 v
+      Print()            Print()
+```
+
+Neither concrete type needs to explicitly declare that it implements `Printer`.
+
+## 23.3 Small interfaces
+
+Go often favours small interfaces.
+
+Example:
+
+```go
+type Reader interface {
+    Read([]byte) (int, error)
+}
+
+type Writer interface {
+    Write([]byte) (int, error)
+}
+```
+
+Small interfaces reduce unnecessary dependencies.
+
+A component should depend only on the behaviour it actually needs.
+
+---
+
+# 24. Go Polymorphism 🎭
+
+Go supports interface-based polymorphism.
+
+```go
+package main
+
+import "fmt"
+
+type Animal interface {
+    Speak()
+}
+
+type Dog struct{}
+
+func (d Dog) Speak() {
+    fmt.Println("Woof!")
+}
+
+type Cat struct{}
+
+func (c Cat) Speak() {
+    fmt.Println("Meow!")
+}
+
+func makeSound(a Animal) {
+    a.Speak()
+}
+
+func main() {
+    makeSound(Dog{})
+    makeSound(Cat{})
+}
+```
+
+Output:
+
+```text
+Woof!
+Meow!
+```
+
+The function accepts the interface rather than requiring a particular concrete struct.
+
+This makes it easier to introduce new implementations.
+
+## 24.1 Empty interface and `any`
+
+Go's `any` is an alias for the empty interface.
+
+```go
+func display(value any) {
+    fmt.Println(value)
+}
+```
+
+It can hold values of different types.
+
+However, using `any` removes some compile-time guarantees.
+
+Use specific interfaces when the required behaviour is known.
+
+---
+
+# 25. Go Type Assertions and Type Switches 🔍
+
+Sometimes we need to discover the concrete type held by an interface value.
+
+A type assertion can do this.
+
+```go
+var value any = "Hello"
+
+text, ok := value.(string)
+
+if ok {
+    fmt.Println(text)
+}
+```
+
+The `ok` result indicates whether the assertion succeeded.
+
+A type switch handles multiple possibilities.
+
+```go
+func describe(value any) {
+    switch v := value.(type) {
+    case string:
+        fmt.Println("String:", v)
+
+    case int:
+        fmt.Println("Integer:", v)
+
+    default:
+        fmt.Println("Unknown type")
+    }
+}
+```
+
+This is useful when working with heterogeneous data.
+
+---
+
+# 26. Go Memory Management 🧠
+
+Go uses garbage collection for managed memory.
+
+Programmers do not normally manually free ordinary allocated objects.
+
+Important concepts:
+
+- Stack and heap allocation.
+- Escape analysis.
+- Garbage collection.
+- Pointer references.
+- Object reachability.
+
+## 26.1 Escape analysis
+
+The Go compiler can analyse whether a value can remain local or must outlive its current function scope.
+
+Consider:
+
+```go
+func createStudent() *Student {
+    student := Student{
+        Name: "Aman",
+    }
+
+    return &student
+}
+```
+
+The returned pointer remains valid after the function returns.
+
+The compiler and runtime ensure the required lifetime is respected.
+
+Do not assume every local variable always lives on the stack.
+
+The compiler determines allocation placement according to implementation and escape analysis.
+
+## 26.2 Garbage collection
+
+Go's garbage collector reclaims unreachable managed objects.
+
+However, garbage collection does not automatically release every external resource.
+
+For example:
+
+- Files should be closed.
+- Network connections should be closed.
+- Locks should be released.
+- Timers should be stopped when appropriate.
+
+Resource cleanup remains an engineering responsibility.
+
+---
+
+# 27. Concurrency in Go ⚡
+
+Go is famous for its concurrency model.
+
+Concurrency means structuring a program so multiple tasks can make progress during overlapping periods.
+
+Go provides goroutines and channels.
+
+## 27.1 Goroutines
+
+A goroutine is a lightweight concurrent execution unit managed by the Go runtime.
+
+```go
+package main
+
+import (
+    "fmt"
+    "time"
+)
+
+func task() {
+    fmt.Println("Background task")
+}
+
+func main() {
+    go task()
+
+    time.Sleep(time.Millisecond * 100)
+}
+```
+
+This demonstrates launching a goroutine.
+
+The sleep is only used for a small demonstration; production programs should coordinate goroutines using proper synchronization rather than relying on arbitrary sleeps.
+
+## 27.2 Channels
+
+Channels allow goroutines to communicate.
+
+```go
+package main
+
+import "fmt"
+
+func calculate(ch chan int) {
+    ch <- 100
+}
+
+func main() {
+    ch := make(chan int)
+
+    go calculate(ch)
+
+    result := <-ch
+
+    fmt.Println(result)
+}
+```
+
+Output:
+
+```text
+100
+```
+
+Visualisation:
+
+```text
+       GOROUTINE A
+            |
+            | sends value
+            v
+        +--------+
+        | CHANNEL|
+        +--------+
+            |
+            | receives value
+            v
+       GOROUTINE B
+```
+
+## 27.3 Concurrency versus parallelism
+
+| Concurrency | Parallelism |
+|---|---|
+| Managing multiple tasks that make progress | Executing multiple tasks simultaneously |
+| Focuses on task coordination | Focuses on simultaneous execution |
+| Can occur on one processor core | Requires actual simultaneous execution resources |
+
+Go makes concurrent programming convenient, but developers must still understand race conditions, synchronization and shared-state safety.
+
+---
+
+# PART V — RUST OBJECT MODEL
+
+# 28. Understanding Rust 🦀
+
+Rust is probably the most conceptually different language in this module.
+
+It does not provide traditional classes.
+
+Instead, it uses:
+
+- Structs.
+- Enums.
+- Traits.
+- Ownership.
+- Borrowing.
+- Lifetimes.
+- Pattern matching.
+- Generics.
+
+Its defining feature is a compile-time ownership system designed to prevent many memory-safety errors.
+
+## 28.1 Structs
+
+A struct groups related fields.
+
+```rust
+struct Student {
+    name: String,
+    age: u32,
+}
+
+fn main() {
+    let student = Student {
+        name: String::from("Aman"),
+        age: 20,
+    };
+
+    println!("{}", student.name);
+}
+```
+
+## 28.2 Methods with `impl`
+
+Rust uses `impl` blocks to define associated functions and methods.
+
+```rust
+struct Student {
+    name: String,
+}
+
+impl Student {
+    fn introduce(&self) {
+        println!("I am {}", self.name);
+    }
+}
+
+fn main() {
+    let student = Student {
+        name: String::from("Aman"),
+    };
+
+    student.introduce();
+}
+```
+
+The method receives a shared reference to the instance through `&self`.
+
+---
+
+# 29. Rust Ownership — The Most Important Concept 🔐
+
+Imagine you own a bicycle.
+
+You can lend it to someone.
+
+But if you permanently transfer ownership, you no longer own that bicycle.
+
+Rust uses a similar concept for values.
+
+Every value has an ownership relationship.
+
+Rust's ownership system enforces rules that help prevent:
+
+- Use-after-free.
+- Double-free.
+- Many data races.
+- Invalid memory access.
+- Certain dangling-reference situations.
+
+## 29.1 The three ownership rules
+
+A simplified presentation of Rust's ownership rules:
+
+1. Every value has an owner.
+2. A value has one owner at a time.
+3. When the owner goes out of scope, the value is dropped unless ownership has been transferred or another ownership mechanism applies.
+
+These rules are central to Rust's memory model.
+
+## 29.2 Ownership transfer
+
+```rust
+fn main() {
+    let first = String::from("Hello");
+
+    let second = first;
+
+    println!("{}", second);
+}
+```
+
+The ownership of the `String` is moved from `first` to `second`.
+
+This is why:
+
+```rust
+println!("{}", first);
+```
+
+would produce a compiler error after the move.
+
+Visualisation:
+
+```text
+       BEFORE MOVE
+
+       first
+         |
+         v
+      String
+         |
+         v
+      "Hello"
+
+
+       AFTER MOVE
+
+       first  ----> No longer owns value
+
+       second
+         |
+         v
+      String
+         |
+         v
+      "Hello"
+```
+
+The exact implementation of a move depends on the type, but the ownership model remains the key idea.
+
+## 29.3 Copy versus move
+
+Some simple types implement the `Copy` trait.
+
+```rust
+fn main() {
+    let a = 10;
+
+    let b = a;
+
+    println!("{}", a);
+    println!("{}", b);
+}
+```
+
+Both values remain usable.
+
+For types such as `String`, assignment normally moves ownership rather than performing a deep copy.
+
+---
+
+# 30. Borrowing and References in Rust 🔗
+
+Sometimes we want to use a value without taking ownership.
+
+Rust provides borrowing.
+
+## 30.1 Immutable borrowing
+
+```rust
+fn print_name(name: &String) {
+    println!("{}", name);
+}
+
+fn main() {
+    let student = String::from("Aman");
+
+    print_name(&student);
+
+    println!("{}", student);
+}
+```
+
+The function borrows the string rather than taking ownership.
+
+The original variable remains usable.
+
+## 30.2 Mutable borrowing
+
+```rust
+fn change_name(name: &mut String) {
+    name.push_str(" Singh");
+}
+
+fn main() {
+    let mut student = String::from("Aman");
+
+    change_name(&mut student);
+
+    println!("{}", student);
+}
+```
+
+Output:
+
+```text
+Aman Singh
+```
+
+A mutable reference permits modification.
+
+## 30.3 Borrowing rules
+
+A simplified version of Rust's borrowing rules:
+
+- You can have multiple immutable references at the same time.
+- You can have one mutable reference at a time.
+- You cannot freely combine mutable and immutable references to the same data when that would violate Rust's aliasing rules.
+
+Visualisation:
+
+```text
+       BORROWING MODEL
+
+       Immutable Access
+
+       +-------+-------+
+       |       |       |
+       v       v       v
+      &T      &T      &T
+
+
+       Mutable Access
+
+             |
+             v
+            &mut T
+```
+
+The rules are enforced by the compiler.
+
+They help prevent data races and unsafe aliasing patterns.
+
+---
+
+# 31. Rust Lifetimes ⏳
+
+A reference must not outlive the data it points to.
+
+This is the problem that lifetimes help solve.
+
+Consider:
+
+```rust
+fn main() {
+    let reference;
+
+    {
+        let value = String::from("Hello");
+
+        reference = &value;
+    }
+
+    println!("{}", reference);
+}
+```
+
+This is invalid.
+
+Why?
+
+The `value` variable is destroyed at the end of the inner scope.
+
+The reference would point to data that no longer exists.
+
+Rust rejects this.
+
+## 31.1 Lifetime annotations
+
+Sometimes Rust needs explicit information about relationships between references.
+
+```rust
+fn longest<'a>(
+    first: &'a str,
+    second: &'a str
+) -> &'a str {
+    if first.len() > second.len() {
+        first
+    } else {
+        second
+    }
+}
+```
+
+The lifetime `'a` expresses a relationship between the input references and the returned reference.
+
+It does not mean that the data lives forever.
+
+It does not allocate memory.
+
+It does not manually extend object lifetime.
+
+It helps the compiler verify that references are used safely.
+
+---
+
+# 32. Rust Traits — The Alternative to Conventional Interfaces 🧬
+
+A trait describes behaviour that a type can provide.
+
+Example:
+
+```rust
+trait Printable {
+    fn print(&self);
+}
+```
+
+Implement the trait:
+
+```rust
+struct Report;
+
+impl Printable for Report {
+    fn print(&self) {
+        println!("Printing report...");
+    }
+}
+```
+
+Usage:
+
+```rust
+fn main() {
+    let report = Report;
+
+    report.print();
+}
+```
+
+## 32.1 Multiple trait implementations
+
+```rust
+trait Printable {
+    fn print(&self);
+}
+
+trait Savable {
+    fn save(&self);
+}
+
+struct Document;
+
+impl Printable for Document {
+    fn print(&self) {
+        println!("Printing...");
+    }
+}
+
+impl Savable for Document {
+    fn save(&self) {
+        println!("Saving...");
+    }
+}
+```
+
+A type can implement multiple traits.
+
+## 32.2 Default trait methods
+
+Traits can provide default method implementations.
+
+```rust
+trait Greetable {
+    fn greet(&self) {
+        println!("Hello!");
+    }
+}
+
+struct Student;
+
+impl Greetable for Student {}
+```
+
+The `Student` type can use the default implementation.
+
+## 32.3 Trait bounds
+
+A generic function can require a trait.
+
+```rust
+fn print_item<T: std::fmt::Display>(value: T) {
+    println!("{}", value);
+}
+```
+
+The type must implement `Display`.
+
+## 32.4 Multiple trait bounds
+
+```rust
+fn process<T: std::fmt::Display + Clone>(value: T) {
+    println!("{}", value);
+
+    let copy = value.clone();
+
+    println!("{}", copy);
+}
+```
+
+The type must implement both traits.
+
+---
+
+# 33. Rust Static and Dynamic Dispatch ⚙️
+
+Rust supports both static and dynamic dispatch.
+
+## 33.1 Static dispatch
+
+Generic functions commonly use static dispatch.
+
+```rust
+trait Printable {
+    fn print(&self);
+}
+
+fn display<T: Printable>(value: &T) {
+    value.print();
+}
+```
+
+The compiler generates specialised code for concrete types through monomorphisation in typical generic code generation.
+
+This can enable optimisation.
+
+## 33.2 Dynamic dispatch
+
+Rust can use trait objects.
+
+```rust
+trait Printable {
+    fn print(&self);
+}
+
+struct Report;
+
+impl Printable for Report {
+    fn print(&self) {
+        println!("Printing report");
+    }
+}
+
+fn display(value: &dyn Printable) {
+    value.print();
+}
+```
+
+The `dyn Printable` type represents a trait object.
+
+Dynamic dispatch is used to select the implementation at runtime.
+
+Conceptually, a trait object carries information that allows the runtime to locate the appropriate implementation.
+
+## 33.3 Static versus dynamic dispatch
+
+| Static Dispatch | Dynamic Dispatch |
+|---|---|
+| Concrete type known during compilation | Concrete implementation selected at runtime |
+| Common with generics | Common with trait objects |
+| Can enable monomorphisation | Uses runtime dispatch machinery |
+| May increase generated code size | Often provides a more uniform representation |
+| Useful for performance-sensitive generic code | Useful for heterogeneous collections and runtime flexibility |
+
+Do not assume static dispatch is always faster in every real workload.
+
+Benchmark actual application behaviour.
+
+---
+
+# 34. Rust Enums and Pattern Matching 🎯
+
+Rust enums can represent multiple variants.
+
+```rust
+enum PaymentResult {
+    Success(String),
+    Failure(String),
+    Pending,
+}
+```
+
+Handle them:
+
+```rust
+fn process_payment(result: PaymentResult) {
+    match result {
+        PaymentResult::Success(id) => {
+            println!("Success: {}", id);
+        }
+
+        PaymentResult::Failure(reason) => {
+            println!("Failure: {}", reason);
+        }
+
+        PaymentResult::Pending => {
+            println!("Pending");
+        }
+    }
+}
+```
+
+The compiler checks that the `match` expression handles every possible variant unless an appropriate wildcard or other exhaustive pattern is used.
+
+This helps create robust state models.
+
+---
+
+# 35. Rust Error Handling ⚠️
+
+Rust commonly uses `Result` and `Option` rather than relying on exceptions for ordinary recoverable errors.
+
+## 35.1 Option
+
+`Option<T>` represents either:
+
+- `Some(value)`.
+- `None`.
+
+```rust
+fn find_age() -> Option<u32> {
+    Some(20)
+}
+```
+
+## 35.2 Result
+
+`Result<T, E>` represents either:
+
+- `Ok(value)`.
+- `Err(error)`.
+
+```rust
+fn divide(a: f64, b: f64) -> Result<f64, String> {
+    if b == 0.0 {
+        return Err("Cannot divide by zero".to_string());
+    }
+
+    Ok(a / b)
+}
+```
+
+Usage:
+
+```rust
+fn main() {
+    match divide(10.0, 2.0) {
+        Ok(result) => println!("{}", result),
+        Err(error) => println!("{}", error),
+    }
+}
+```
+
+## 35.3 The `?` operator
+
+The `?` operator propagates an error when the enclosing function supports the relevant return type.
+
+```rust
+fn calculate() -> Result<i32, String> {
+    let value = Ok::<i32, String>(10)?;
+
+    Ok(value * 2)
+}
+```
+
+This reduces repetitive error-handling code.
+
+---
+
+# 36. Rust Smart Pointers and Memory Management 🧠
+
+Rust's ownership system works with smart pointer types.
+
+Important examples:
+
+| Type | Purpose |
+|---|---|
+| `Box<T>` | Owned heap allocation |
+| `Rc<T>` | Reference-counted shared ownership in single-threaded contexts |
+| `Arc<T>` | Atomic reference-counted shared ownership |
+| `Weak<T>` | Non-owning weak reference |
+| `RefCell<T>` | Runtime-checked interior mutability |
+| `Mutex<T>` | Synchronised shared access |
+| `RwLock<T>` | Read/write synchronisation |
+
+## 36.1 Box
+
+```rust
+fn main() {
+    let value = Box::new(100);
+
+    println!("{}", value);
+}
+```
+
+`Box<T>` provides an owning pointer to a heap-allocated value.
+
+## 36.2 Rc
+
+```rust
+use std::rc::Rc;
+
+fn main() {
+    let value = Rc::new(String::from("Hello"));
+
+    let first = Rc::clone(&value);
+    let second = Rc::clone(&value);
+
+    println!("{}", Rc::strong_count(&value));
+}
+```
+
+Output:
+
+```text
+3
+```
+
+The value has three strong references.
+
+`Rc<T>` is not thread-safe.
+
+## 36.3 Arc
+
+`Arc<T>` provides atomic reference counting for shared ownership across threads.
+
+```rust
+use std::sync::Arc;
+
+fn main() {
+    let value = Arc::new(100);
+
+    let shared = Arc::clone(&value);
+
+    println!("{}", shared);
+}
+```
+
+`Arc<T>` alone does not make arbitrary mutable access thread-safe.
+
+Appropriate synchronisation or interior mutability mechanisms may still be required.
+
+## 36.4 Interior mutability
+
+Rust normally enforces borrowing rules at compile time.
+
+Some types provide controlled runtime-checked or synchronised mutation.
+
+Examples:
+
+- `Cell<T>`.
+- `RefCell<T>`.
+- `Mutex<T>`.
+- `RwLock<T>`.
+
+`RefCell<T>` checks borrowing rules at runtime.
+
+A violation causes a runtime panic rather than a compile-time rejection.
+
+---
+
+# 37. Rust Concurrency and Thread Safety ⚡
+
+Rust provides strong tools for safe concurrent programming.
+
+Two important traits are:
+
+- `Send`.
+- `Sync`.
+
+Simplified meanings:
+
+- `Send`: a value can be transferred safely between threads.
+- `Sync`: shared references to a value can be used safely across threads.
+
+Example:
+
+```rust
+use std::thread;
+
+fn main() {
+    let handle = thread::spawn(|| {
+        println!("Background task");
+    });
+
+    handle.join().unwrap();
+}
+```
+
+Rust's type system helps prevent many unsafe data races.
+
+However, unsafe code, incorrect synchronisation and logical concurrency bugs remain possible.
+
+Memory safety is not the same as complete application correctness.
+
+---
+
+# PART VI — COMPARATIVE ENGINEERING
+
+# 38. The Four Object Models Compared 🌍
+
+Now let's place the four languages side by side.
+
+| Concept | Kotlin | Swift | Go | Rust |
+|---|---|---|---|---|
+| Traditional classes | Yes | Yes | No | No |
+| Structures | Data classes and other classes; no C-style struct category | Yes | Yes | Yes |
+| Interfaces/protocols/traits | Interfaces | Protocols | Interfaces | Traits |
+| Multiple class inheritance | No | No | No | No |
+| Multiple contracts | Interfaces | Protocols | Interfaces | Traits |
+| Default behaviour | Interface defaults and delegation | Protocol extensions | Methods on types and embedding | Default trait methods |
+| Composition | Supported | Supported | Strongly encouraged | Strongly encouraged |
+| Value types | Primitive/value-like and other types depending on target | Structs and enums | Struct values | Most ordinary values |
+| Reference types | Classes on JVM | Classes | Pointers and reference-containing values | Explicit references and ownership types |
+| Memory management | Runtime-dependent | ARC for class instances | Garbage collection | Ownership and explicit resource models |
+| Generics | Yes | Yes | Yes | Yes |
+| Dynamic polymorphism | Interfaces and virtual methods | Protocol/class dispatch | Interface values | Trait objects |
+| Null safety | Nullable type system | Optionals | Nil-capable types | `Option<T>` |
+| Concurrency | Coroutines and platform mechanisms | Swift concurrency | Goroutines and channels | Threads and concurrency primitives |
+
+### Important qualification
+
+These are simplified conceptual comparisons.
+
+Each language has additional type-system and runtime details that cannot be reduced to one table.
+
+---
+
+# 39. One Problem, Four Implementations 🧪
+
+Let's solve the same problem in all four languages.
+
+## Problem
+
+We need a notification system.
+
+Different notification providers should expose a common operation:
+
+```text
+send(message)
+```
+
+The application should be able to use different providers without depending on their internal implementation.
+
+## 39.1 Kotlin implementation
+
+```kotlin
+interface Notification {
+    fun send(message: String)
+}
+
+class EmailNotification : Notification {
+    override fun send(message: String) {
+        println("Email: $message")
+    }
+}
+
+class NotificationService(
+    private val notification: Notification
+) {
+    fun notify(message: String) {
+        notification.send(message)
+    }
+}
+```
+
+Usage:
+
+```kotlin
+fun main() {
+    val service = NotificationService(
+        EmailNotification()
+    )
+
+    service.notify("Welcome!")
+}
+```
+
+## 39.2 Swift implementation
+
+```swift
+protocol Notification {
+    func send(message: String)
+}
+
+struct EmailNotification: Notification {
+    func send(message: String) {
+        print("Email: \(message)")
+    }
+}
+
+struct NotificationService {
+    let notification: any Notification
+
+    func notify(message: String) {
+        notification.send(message: message)
+    }
+}
+```
+
+Usage:
+
+```swift
+let service = NotificationService(
+    notification: EmailNotification()
+)
+
+service.notify(message: "Welcome!")
+```
+
+Here `any Notification` explicitly represents an existential value conforming to the protocol.
+
+## 39.3 Go implementation
+
+```go
+package main
+
+import "fmt"
+
+type Notification interface {
+    Send(message string)
+}
+
+type EmailNotification struct{}
+
+func (e EmailNotification) Send(message string) {
+    fmt.Println("Email:", message)
+}
+
+type NotificationService struct {
+    notification Notification
+}
+
+func (s NotificationService) Notify(message string) {
+    s.notification.Send(message)
+}
+
+func main() {
+    service := NotificationService{
+        notification: EmailNotification{},
+    }
+
+    service.Notify("Welcome!")
+}
+```
+
+The concrete type satisfies the interface implicitly.
+
+## 39.4 Rust implementation
+
+```rust
+trait Notification {
+    fn send(&self, message: &str);
+}
+
+struct EmailNotification;
+
+impl Notification for EmailNotification {
+    fn send(&self, message: &str) {
+        println!("Email: {}", message);
+    }
+}
+
+struct NotificationService {
+    notification: Box<dyn Notification>,
+}
+
+impl NotificationService {
+    fn notify(&self, message: &str) {
+        self.notification.send(message);
+    }
+}
+
+fn main() {
+    let service = NotificationService {
+        notification: Box::new(EmailNotification),
+    };
+
+    service.notify("Welcome!");
+}
+```
+
+The `Box<dyn Notification>` allows the service to own a dynamically dispatched trait object.
+
+## 39.5 What did we learn?
+
+All four implementations solve the same problem.
+
+But their design mechanisms differ.
+
+| Language | Abstraction Mechanism |
+|---|---|
+| Kotlin | Interface |
+| Swift | Protocol |
+| Go | Implicit interface |
+| Rust | Trait |
+
+The syntax is different, but the architectural objective is similar.
+
+This is why understanding programming concepts is more valuable than memorising syntax.
+
+---
+
+# 40. Memory Management Comparison 🧠
+
+Memory management is one of the biggest differences between these languages.
+
+| Language | Main Memory Management Model |
+|---|---|
+| Kotlin/JVM | Garbage collection |
+| Swift | Automatic Reference Counting for class instances |
+| Go | Garbage collection |
+| Rust | Ownership and borrowing |
+
+## 40.1 Garbage collection
+
+Kotlin/JVM and Go use garbage collection.
+
+The runtime identifies objects that are no longer reachable and reclaims their managed memory.
+
+Advantages:
+
+- Reduced manual memory-management burden.
+- Protection against many common manual deallocation errors.
+
+Limitations:
+
+- Collection has runtime costs.
+- Unreachable objects are not necessarily reclaimed immediately.
+- Reachable but unnecessary objects can still create memory leaks.
+- External resources require explicit lifecycle management.
+
+## 40.2 Automatic Reference Counting
+
+Swift uses ARC for class instances.
+
+The system tracks strong references.
+
+When the relevant strong reference count reaches zero, the instance can be deallocated.
+
+Advantages:
+
+- No need for a tracing garbage collector in the same model.
+- Object lifetime can be closely related to reference ownership.
+
+Challenges:
+
+- Strong reference cycles.
+- Weak/unowned reference decisions.
+- Understanding ownership relationships.
+
+## 40.3 Ownership and borrowing
+
+Rust uses compile-time ownership and borrowing rules.
+
+Advantages:
+
+- Many memory errors are rejected before execution.
+- No conventional tracing garbage collector is required for ordinary Rust ownership.
+- Fine-grained control over resource lifetime.
+
+Challenges:
+
+- Ownership rules require learning.
+- Complex reference relationships can require lifetime reasoning.
+- Shared mutation needs deliberate design.
+
+## 40.4 External resource management
+
+All four languages still need careful handling of resources such as:
+
+- Files.
+- Network connections.
+- Database transactions.
+- Locks.
+- Operating-system handles.
+
+Memory management and resource management are related but not identical.
+
+---
+
+# 41. Dispatch and Polymorphism Compared 🎭
+
+Let's understand how each language selects the implementation of a method.
+
+| Language | Common Mechanism |
+|---|---|
+| Kotlin | Virtual dispatch for overridable members and interface dispatch |
+| Swift | Class dispatch and protocol witness-based behaviour, depending on context |
+| Go | Interface method dispatch |
+| Rust | Static dispatch through generics and dynamic dispatch through trait objects |
+
+## 41.1 Static dispatch
+
+The compiler knows the concrete type or implementation.
+
+This can enable specialised code generation.
+
+Rust generics commonly use static dispatch.
+
+## 41.2 Dynamic dispatch
+
+The implementation is selected through runtime dispatch information.
+
+Examples include:
+
+- Kotlin virtual methods.
+- Swift class polymorphism.
+- Go interface method calls.
+- Rust trait objects.
+
+The exact runtime implementation differs.
+
+Never assume all languages use the same vtable layout or object representation.
+
+---
+
+# 42. Language Selection: Which One Should You Choose? 🎯
+
+Choosing a programming language is an engineering decision.
+
+It depends on requirements, platform, team expertise, ecosystem, performance, maintenance and deployment constraints.
+
+| Requirement | Possible Strong Choice |
+|---|---|
+| Android development | Kotlin |
+| Modern JVM enterprise application | Kotlin or Java |
+| Native iOS application | Swift |
+| macOS application | Swift |
+| Cloud-native backend | Go |
+| Lightweight network services | Go |
+| Operating-system components | Rust |
+| Memory-safe systems programming | Rust |
+| Embedded systems | Rust, depending on hardware and ecosystem |
+| Cross-platform shared application logic | Kotlin Multiplatform or another suitable framework |
+| High-performance networking | Go or Rust, depending on requirements |
+| Existing Apple-platform ecosystem | Swift |
+
+These are recommendations based on common ecosystem strengths, not absolute rules.
+
+A real decision must account for the project's constraints.
+
+## 42.1 Weighted decision model
+
+Suppose we need to choose a language for a backend service.
+
+We can define criteria:
+
+| Criterion | Weight |
+|---|---:|
+| Performance | 20% |
+| Development speed | 20% |
+| Memory safety | 15% |
+| Concurrency support | 15% |
+| Ecosystem | 15% |
+| Team experience | 15% |
+
+Give each candidate a score from 1 to 5.
+
+Then:
+
+\[
+S = \sum_{i=1}^{n} w_i \times r_i
+\]
+
+Where:
+
+- \(S\) = total weighted score.
+- \(w_i\) = normalised criterion weight.
+- \(r_i\) = candidate rating.
+
+The scoring is a decision aid, not scientific proof that one language is universally better.
+
+## 42.2 When not to choose a language
+
+Avoid selecting a language simply because:
+
+- It is trending.
+- A famous company uses it.
+- It has attractive syntax.
+- It performs well in an unrelated benchmark.
+- It is the language you currently know best.
+
+Understand the actual engineering problem first.
+
+---
+
+# PART VII — PRACTICAL ENGINEERING
+
+# 43. Professional Development Environments 🛠️
+
+Each language has its own tooling ecosystem.
+
+| Language | Compiler / Toolchain | Build Tools | Testing |
+|---|---|---|---|
+| Kotlin | Kotlin compiler, JDK where applicable | Gradle, Maven | JUnit, Kotlin Test |
+| Swift | Swift compiler and toolchain | Swift Package Manager, Xcode | XCTest, Swift Testing |
+| Go | Go toolchain | Go modules | `go test` |
+| Rust | `rustc`, Cargo | Cargo | Built-in test framework |
+
+## 43.1 Kotlin setup
+
+Install:
+
+- JDK.
+- Kotlin compiler or Kotlin plugin.
+- IntelliJ IDEA or Android Studio.
+- Gradle.
+
+Basic commands:
+
+```bash
+kotlinc Main.kt -include-runtime -d app.jar
+java -jar app.jar
+```
+
+For a project, prefer Gradle rather than manually managing compilation commands.
+
+## 43.2 Swift setup
+
+On supported Apple development environments:
+
+```bash
+swift --version
+```
+
+Create a package:
+
+```bash
+swift package init --type executable
+```
+
+Build:
+
+```bash
+swift build
+```
+
+Run:
+
+```bash
+swift run
+```
+
+Swift is also available on supported Linux environments, but Apple platform SDKs and frameworks require the appropriate Apple development environment.
+
+## 43.3 Go setup
+
+Check installation:
+
+```bash
+go version
+```
+
+Create a project:
+
+```bash
+mkdir go-project
+cd go-project
+go mod init example.com/go-project
+```
+
+Run:
+
+```bash
+go run .
+```
+
+Test:
+
+```bash
+go test ./...
+```
+
+Format:
+
+```bash
+gofmt -w .
+```
+
+## 43.4 Rust setup
+
+Install Rust using the official Rust toolchain manager.
+
+Check:
+
+```bash
+rustc --version
+cargo --version
+```
+
+Create a project:
+
+```bash
+cargo new rust-project
+cd rust-project
+```
+
+Run:
+
+```bash
+cargo run
+```
+
+Test:
+
+```bash
+cargo test
+```
+
+Check code without producing a final build:
+
+```bash
+cargo check
+```
+
+Format:
+
+```bash
+cargo fmt
+```
+
+Run the linter:
+
+```bash
+cargo clippy
+```
+
+---
+
+# 44. Testing and Quality Assurance 🧪
+
+Each language provides testing facilities.
+
+## Kotlin
+
+Important tools:
+
+- JUnit.
+- Kotlin Test.
+- MockK.
+
+## Swift
+
+Important tools:
+
+- XCTest.
+- Swift Testing.
+- Xcode testing tools.
+
+## Go
+
+Go includes a built-in testing package.
+
+Example:
+
+```go
+package main
+
+func Add(a, b int) int {
+    return a + b
+}
+```
+
+Test:
+
+```go
+package main
+
+import "testing"
+
+func TestAdd(t *testing.T) {
+    result := Add(10, 20)
+
+    if result != 30 {
+        t.Fatalf("expected 30, got %d", result)
+    }
+}
+```
+
+## Rust
+
+Rust includes a built-in testing framework.
+
+```rust
+fn add(a: i32, b: i32) -> i32 {
+    a + b
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn adds_numbers() {
+        assert_eq!(add(10, 20), 30);
+    }
+}
+```
+
+## Testing principles
+
+Regardless of language:
+
+1. Test expected behaviour.
+2. Test edge cases.
+3. Test invalid input.
+4. Test failure paths.
+5. Test resource cleanup.
+6. Test concurrency where relevant.
+7. Avoid tests that depend unnecessarily on implementation details.
+
+---
+
+# 45. Professional Engineering Practices 💼
+
+A professional developer should be able to work in an unfamiliar codebase.
+
+The language is only one part of the job.
+
+## 45.1 Standard development workflow
+
+```text
+       Receive Requirement
+               |
+               v
+       Understand Problem
+               |
+               v
+       Analyse Constraints
+               |
+               v
+       Design Component
+               |
+               v
+       Create Feature Branch
+               |
+               v
+       Implement Solution
+               |
+               v
+       Write Tests
+               |
+               v
+       Debug and Validate
+               |
+               v
+       Submit Pull Request
+               |
+               v
+       Code Review
+               |
+               v
+       Improve and Deliver
+```
+
+## 45.2 Code quality checklist
+
+Before submitting a feature, verify:
+
+- Naming is meaningful.
+- Responsibilities are separated.
+- Dependencies are controlled.
+- Error handling is appropriate.
+- Tests cover important behaviour.
+- External resources are cleaned up.
+- Security requirements are considered.
+- Documentation is sufficient.
+- No unnecessary code remains.
+- Build and CI checks pass.
+
+## 45.3 Language-specific quality tools
+
+| Language | Useful Tools |
+|---|---|
+| Kotlin | Detekt, ktlint |
+| Swift | SwiftLint |
+| Go | gofmt, go vet, staticcheck |
+| Rust | Clippy, rustfmt |
+
+Tool selection depends on the repository's conventions and project requirements.
+
+---
+
+# PART VIII — PRACTICAL LABORATORIES
+
+# 46. Practical Coding Laboratory 🧪
+
+Complete these exercises progressively.
+
+## Kotlin Labs
+
+### Lab 01 — Student Class
+
+Create a Student class with:
+
+- Name.
+- Roll number.
+- Age.
+- Introduction method.
+
+### Lab 02 — Inheritance
+
+Create:
+
+```text
+Person
+  |
+  +-- Student
+  |
+  +-- Teacher
+```
+
+Use constructors and overriding.
+
+### Lab 03 — Interface Design
+
+Create:
+
+- Printable.
+- Savable.
+- Document.
+
+Implement multiple interfaces.
+
+### Lab 04 — Delegation
+
+Build a logging service using Kotlin's `by` delegation.
+
+### Lab 05 — Sealed Results
+
+Create a sealed payment result model and handle every possible state.
+
+### Lab 06 — Null Safety
+
+Build a student search function that safely handles missing students and optional information.
+
+## Swift Labs
+
+### Lab 07 — Class versus Struct
+
+Create equivalent Student models using a class and a structure.
+
+Demonstrate reference versus value semantics.
+
+### Lab 08 — Protocol Conformance
+
+Create:
+
+- Printable.
+- Savable.
+- Report.
+- Invoice.
+
+### Lab 09 — Protocol-Oriented Design
+
+Create Flyable and Swimmable capabilities.
+
+Implement different animal types without artificial inheritance.
+
+### Lab 10 — Optionals
+
+Build a student lookup function returning an optional student.
+
+### Lab 11 — Enumerations
+
+Model application states using associated values.
+
+### Lab 12 — ARC
+
+Create a reference cycle and demonstrate how a weak reference can break it.
+
+## Go Labs
+
+### Lab 13 — Structs and Methods
+
+Create a Student struct and associated methods.
+
+### Lab 14 — Embedding
+
+Create a Car that embeds an Engine.
+
+### Lab 15 — Interfaces
+
+Create a Printer interface implemented by Report and Invoice.
+
+### Lab 16 — Interface Polymorphism
+
+Build a notification service that accepts multiple implementations.
+
+### Lab 17 — Goroutines
+
+Run multiple independent tasks concurrently.
+
+### Lab 18 — Channels
+
+Use channels to exchange results between goroutines.
+
+## Rust Labs
+
+### Lab 19 — Structs and Methods
+
+Create a Student struct with an `impl` block.
+
+### Lab 20 — Ownership
+
+Demonstrate moving a String and explain why the previous variable cannot be used.
+
+### Lab 21 — Borrowing
+
+Create functions accepting immutable and mutable references.
+
+### Lab 22 — Lifetimes
+
+Write a function returning a reference with an appropriate lifetime relationship.
+
+### Lab 23 — Traits
+
+Create Printable and Savable traits.
+
+### Lab 24 — Trait Objects
+
+Build a collection of heterogeneous printable objects.
+
+### Lab 25 — Smart Pointers
+
+Demonstrate Box, Rc and Arc.
+
+### Lab 26 — Error Handling
+
+Build a payment function returning `Result`.
+
+---
+
+# 47. Problem-Solving Challenges 🧠
+
+These challenges test whether you understand the concepts rather than merely recognising syntax.
+
+## Challenge 01 — Kotlin
+
+Why are Kotlin classes final by default?
+
+Explain how `open`, `abstract` and `override` affect inheritance.
+
+## Challenge 02 — Kotlin
+
+What is the difference between delegation and inheritance?
+
+Design a logging component using delegation.
+
+## Challenge 03 — Swift
+
+Predict the output:
+
+```swift
+class Box {
+    var value: Int
+
+    init(value: Int) {
+        self.value = value
+    }
+}
+
+let first = Box(value: 10)
+let second = first
+
+second.value = 20
+
+print(first.value)
+```
+
+Explain the result using reference semantics.
+
+## Challenge 04 — Swift
+
+Why can two structures containing the same values be independent even after assignment?
+
+Explain value semantics and copy-on-write as a possible optimisation.
+
+## Challenge 05 — Go
+
+Why does Go not need an explicit `implements` declaration?
+
+Explain implicit interface satisfaction.
+
+## Challenge 06 — Go
+
+What is the difference between embedding a struct and inheriting from a class?
+
+## Challenge 07 — Rust
+
+Why does this fail?
+
+```rust
+fn main() {
+    let first = String::from("Hello");
+
+    let second = first;
+
+    println!("{}", first);
+}
+```
+
+Explain ownership transfer.
+
+## Challenge 08 — Rust
+
+Explain the difference between:
+
+```rust
+&T
+```
+
+and:
+
+```rust
+&mut T
+```
+
+## Challenge 09 — Rust
+
+What is the difference between:
+
+```rust
+Box<T>
+```
+
+and:
+
+```rust
+Rc<T>
+```
+
+## Challenge 10 — Comparative Engineering
+
+Design the same notification framework in all four languages.
+
+Compare:
+
+- Abstraction.
+- Polymorphism.
+- Memory management.
+- Dependency injection.
+- Code complexity.
+- Testing strategy.
+
+---
+
+# PART IX — INTERNSHIP SIMULATION
+
+# 48. Internship Assignment — STAGE-V-M30-A01 💼
+
+## Project: Cross-Language University Service Framework
+
+Build a small service framework using Kotlin, Swift, Go and Rust.
+
+The framework should implement a common conceptual problem across all four languages.
+
+### Required functionality
+
+1. Student management.
+2. Course management.
+3. Notification service.
+4. Data storage abstraction.
+5. Student search.
+6. Error handling.
+7. Automated tests.
+
+### Required implementations
+
+| Component | Kotlin | Swift | Go | Rust |
+|---|---|---|---|---|
+| Student model | Data class or class | Struct or class | Struct | Struct |
+| Notification contract | Interface | Protocol | Interface | Trait |
+| Service implementation | Class | Struct/class | Struct | Struct |
+| Polymorphism | Interface dispatch | Protocol/class dispatch | Interface dispatch | Trait dispatch |
+| Error handling | Exceptions/results | Errors and optionals | Error values | Result |
+| Tests | Kotlin Test/JUnit | XCTest/Swift Testing | `go test` | Cargo tests |
+
+### Important rule
+
+Do not force identical implementation details across all four languages.
+
+The objective is to solve the same problem idiomatically in each language.
+
+### Expected deliverables
+
+Create:
+
+| File | Purpose |
+|---|---|
+| `PROJECT_REQUIREMENTS.md` | Functional and nonfunctional requirements |
+| `DOMAIN_MODEL.md` | Core entities and relationships |
+| `KOTLIN_DESIGN.md` | Kotlin implementation design |
+| `SWIFT_DESIGN.md` | Swift implementation design |
+| `GO_DESIGN.md` | Go implementation design |
+| `RUST_DESIGN.md` | Rust implementation design |
+| `MEMORY_MODEL_COMPARISON.md` | Memory-management comparison |
+| `POLYMORPHISM_COMPARISON.md` | Dispatch and abstraction comparison |
+| `ARCHITECTURE_COMPARISON.md` | Architectural trade-offs |
+| `TEST_PLAN.md` | Testing strategy |
+| `DESIGN_DECISIONS.md` | Language and implementation choices |
+| `PROJECT_REVIEW.md` | Final engineering review |
+
+These are expected repository deliverables, not files created automatically.
+
+---
+
+# 49. Advanced Engineering Challenge — STAGE-V-M30-C01 🚀
+
+## Project: Polyglot Companion Service Architecture
+
+Design a system inspired by a real AI companion operating system.
+
+The architecture should contain:
+
+- AI inference service.
+- Memory service.
+- Storage service.
+- Authentication service.
+- Notification service.
+- Search service.
+- Background task service.
+
+### Suggested technology allocation
+
+| Component | Candidate Language | Reason |
+|---|---|---|
+| Android application layer | Kotlin | Android ecosystem |
+| Apple application layer | Swift | Apple platform integration |
+| Network service | Go | Lightweight concurrent services |
+| Systems component | Rust | Ownership and memory safety |
+
+This is a proposed architecture, not a claim that each component must use that language.
+
+### Architecture visualisation
+
+```text
+                  COMPANION OS
+                       |
+         +-------------+-------------+
+         |             |             |
+         v             v             v
+      Android        Apple        Backend
+      Kotlin         Swift          |
+                                    |
+                            +-------+-------+
+                            |               |
+                            v               v
+                           Go             Rust
+                       API Services   Systems Modules
+```
+
+### Engineering requirements
+
+1. Define service contracts.
+2. Design independent components.
+3. Document language-specific memory behaviour.
+4. Define error-handling conventions.
+5. Implement at least one replaceable provider.
+6. Build automated tests.
+7. Document interoperability requirements.
+8. Identify security boundaries.
+9. Measure performance rather than assuming it.
+10. Prepare an architecture review.
+
+### Required engineering question
+
+If a component is replaced with a different implementation language, how much of the rest of the system must change?
+
+Your architecture should minimise unnecessary cross-component dependencies.
+
+---
+
+# 50. Assessment Framework 📝
+
+## Technical Assessment
+
+| Assessment | Topic | Required Demonstration |
+|---|---|---|
+| T1 | Kotlin object model | Classes, properties and constructors |
+| T2 | Kotlin design | Interfaces and delegation |
+| T3 | Swift type model | Classes and structures |
+| T4 | Swift protocols | Protocol conformance and extensions |
+| T5 | Swift memory | ARC and retain cycles |
+| T6 | Go object model | Structs and methods |
+| T7 | Go interfaces | Implicit satisfaction and polymorphism |
+| T8 | Go concurrency | Goroutines and channels |
+| T9 | Rust ownership | Move and borrow |
+| T10 | Rust traits | Generic bounds and trait objects |
+| T11 | Rust memory | Box, Rc and Arc |
+| T12 | Comparative engineering | Select and justify a language |
+
+## Professional Assessment
+
+| Assessment | Evidence |
+|---|---|
+| P1 — Requirements | Complete requirements documentation |
+| P2 — Architecture | Component design |
+| P3 — Implementation | Working implementations |
+| P4 — Testing | Automated tests |
+| P5 — Debugging | Reproducible issue investigation |
+| P6 — Documentation | Language-specific technical documents |
+| P7 — Collaboration | GitHub commits and pull requests |
+| P8 — Delivery | Demonstrable project |
+
+## Suggested scoring
+
+| Category | Weight |
+|---|---:|
+| Kotlin implementation | 15% |
+| Swift implementation | 15% |
+| Go implementation | 15% |
+| Rust implementation | 15% |
+| Comparative understanding | 15% |
+| Testing and quality | 10% |
+| Documentation | 5% |
+| Professional delivery | 10% |
+| **Total** | **100%** |
+
+---
+
+# 51. Mastery Tracker 📊
+
+| Skill | L0 | L1 | L2 | L3 | L4 | L5 |
+|---|---|---|---|---|---|---|
+| Kotlin classes | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+| Kotlin interfaces | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+| Kotlin delegation | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+| Kotlin null safety | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+| Swift classes | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+| Swift structures | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+| Swift protocols | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+| Swift ARC | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+| Go structs | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+| Go interfaces | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+| Go composition | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+| Go concurrency | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+| Rust ownership | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+| Rust borrowing | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+| Rust lifetimes | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+| Rust traits | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+| Rust smart pointers | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+| Language comparison | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+| Architecture design | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+| Professional delivery | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ |
+
+### Mastery levels
+
+| Level | Meaning |
+|---|---|
+| L0 | Not Started |
+| L1 | Concepts Understood |
+| L2 | Implementation Completed |
+| L3 | Standard Problems Solved |
+| L4 | Unfamiliar Problems Solved |
+| L5 | Advanced Mastery Demonstrated |
+
+Reading the module is not proof of mastery.
+
+Demonstrate each skill through independent implementation, debugging and technical explanation.
+
+---
+
+# 52. Common Mistakes to Avoid 🚨
+
+### Kotlin
+
+- Assuming every class can automatically be inherited.
+- Confusing `val` with deep immutability.
+- Using `!!` everywhere.
+- Treating delegation as exactly the same thing as inheritance.
+- Assuming every Kotlin target uses JVM garbage collection.
+
+### Swift
+
+- Assuming structures and classes have identical semantics.
+- Forgetting that classes use reference semantics.
+- Creating strong reference cycles.
+- Treating every protocol as a runtime class.
+- Assuming `weak` and `unowned` are interchangeable.
+
+### Go
+
+- Assuming embedding is inheritance.
+- Making every interface unnecessarily large.
+- Using `any` when a specific interface is available.
+- Ignoring data races.
+- Using arbitrary sleeps instead of proper goroutine coordination.
+
+### Rust
+
+- Fighting ownership instead of understanding it.
+- Cloning everything to silence compiler errors.
+- Using `unwrap()` without considering failure behaviour.
+- Confusing `Rc` with `Arc`.
+- Assuming `Arc` automatically makes mutable data thread-safe.
+- Treating lifetime annotations as runtime memory-management commands.
+- Using `unsafe` without a carefully justified reason.
+
+---
+
+# 53. Official Learning References 📚
+
+Use official documentation as the primary source for language behaviour and version-specific features.
+
+## Kotlin
+
+- [Kotlin Official Documentation](https://kotlinlang.org/docs/home.html)
+- [Kotlin Classes](https://kotlinlang.org/docs/classes.html)
+- [Kotlin Interfaces](https://kotlinlang.org/docs/interfaces.html)
+- [Kotlin Delegation](https://kotlinlang.org/docs/delegation.html)
+- [Kotlin Null Safety](https://kotlinlang.org/docs/null-safety.html)
+- [Kotlin Multiplatform](https://kotlinlang.org/docs/multiplatform.html)
+
+## Swift
+
+- [Swift Official Documentation](https://www.swift.org/documentation/)
+- [The Swift Programming Language](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/)
+- [Swift Classes and Structures](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/classesandstructures/)
+- [Swift Protocols](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/protocols/)
+- [Swift Automatic Reference Counting](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/automaticreferencecounting/)
+
+## Go
+
+- [Go Official Documentation](https://go.dev/doc/)
+- [A Tour of Go](https://go.dev/tour/)
+- [Go Specification](https://go.dev/ref/spec)
+- [Go Effective Go](https://go.dev/doc/effective_go)
+- [Go Memory Model](https://go.dev/ref/mem)
+- [Go Testing](https://go.dev/doc/tutorial/add-a-test)
+
+## Rust
+
+- [The Rust Programming Language Book](https://doc.rust-lang.org/book/)
+- [Rust Standard Library](https://doc.rust-lang.org/std/)
+- [Rust Reference](https://doc.rust-lang.org/reference/)
+- [Rust Ownership](https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html)
+- [Rust Traits](https://doc.rust-lang.org/book/ch10-02-traits.html)
+- [Rust Lifetimes](https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html)
+- [Rust Cargo](https://doc.rust-lang.org/cargo/)
+
+---
+
+# 54. Final Comparative Mental Model 🧠
+
+Let's remember the central philosophy of all four languages.
+
+```text
+                  SOFTWARE DESIGN
+                        |
+        +---------------+---------------+
+        |               |               |
+        v               v               v
+      KOTLIN           SWIFT            GO
+        |               |               |
+        v               v               v
+    Classes and     Protocols and    Structs and
+    Interfaces      Value Types      Interfaces
+        |               |               |
+        |               |               |
+        +---------------+---------------+
+                        |
+                        v
+                       RUST
+                        |
+                        v
+                Structs and Traits
+                        |
+                        v
+                Ownership and Borrowing
+```
+
+## The four ideas you must remember
+
+### 1. Kotlin — Deliberate Object-Oriented Design 🟣
+
+Kotlin provides classes, interfaces, delegation, null safety and functional programming capabilities.
+
+Its final-by-default design encourages deliberate inheritance.
+
+### 2. Swift — Protocols and Value Semantics 🍎
+
+Swift combines classes, structures, enumerations and protocols.
+
+Understanding value semantics, reference semantics and ARC is essential.
+
+### 3. Go — Composition and Implicit Interfaces 🟦
+
+Go avoids conventional class inheritance.
+
+It uses structs, embedding and implicit interface satisfaction to build composable systems.
+
+### 4. Rust — Ownership and Trait-Based Design 🦀
+
+Rust combines traits and generics with ownership, borrowing and lifetimes.
+
+Its type system helps prevent many memory-safety problems before execution.
+
+---
+
+# 55. Module Completion and Next Stage 🎓
+
+| Component | Status |
+|---|---|
+| Kotlin fundamentals | Documented |
+| Kotlin inheritance and interfaces | Documented |
+| Kotlin delegation | Documented |
+| Swift classes and structures | Documented |
+| Swift protocols | Documented |
+| Swift ARC | Documented |
+| Go structs and methods | Documented |
+| Go interfaces and composition | Documented |
+| Go concurrency | Documented |
+| Rust ownership and borrowing | Documented |
+| Rust traits and generics | Documented |
+| Rust smart pointers | Documented |
+| Comparative object models | Documented |
+| Practical laboratories | Defined |
+| Internship assignment | Defined |
+| Engineering challenge | Defined |
+| Practical implementation | Pending |
+| Mastery evidence | Pending |
+
+**Module 30 completes Stage V — Multi-Language Engineering.** 🎉
+
+You have now studied six major language ecosystems across this stage:
+
+- C++.
+- Java.
+- Python.
+- C#.
+- JavaScript and TypeScript.
+- Kotlin, Swift, Go and Rust.
+
+The objective was never to make you memorise ten languages.
+
+It was to make you understand that programming concepts can be implemented through different language philosophies.
+
+## Next Stage — Stage VI: Design and Architecture 🏗️
+
+We now move from understanding individual programming languages to designing complete software systems.
+
+| Module | Title |
+|---|---|
+| 31 | Object-Oriented Analysis and Design |
+| 32 | UML Class and Object Diagrams |
+| 33 | UML Sequence, Activity and State Diagrams |
+| 34 | Class Relationships and Architectural Modelling |
+| 35 | Coupling, Cohesion and Dependency Management |
+| 36 | Software Architecture and Modular System Design |
+
+Our next major objective is to take an unfamiliar software requirement, analyse it, construct its domain model, create UML diagrams and develop a maintainable architecture.
+
+**Module 30 complete — documentation delivered; practical mastery and comparative implementation remain pending.** 🚀
