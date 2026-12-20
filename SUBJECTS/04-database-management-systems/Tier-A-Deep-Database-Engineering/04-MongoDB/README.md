@@ -1,1952 +1,1407 @@
-# 🍃 MONGODB — L1: UNDERSTAND
-## Module 01 — Database Foundations, Document Model, MongoDB Architecture and Ecosystem 🧠
+# 🍃 MONGODB — TIER A: DEEP ENGINEERING
 
-**Suggested filename:** `01-database-foundations-document-model-architecture-and-ecosystem.md` 📄
+## Complete Database Engineering Roadmap | L1–L6 🧬
 
-**Tier:** A — Deep Engineering 🏆  
-**Mastery Level:** L1 — Understand 🎓  
+**Subject:** 04 — Database Management Systems & Database Engineering 🎓  
 **Technology:** MongoDB 🍃  
-**Module:** 01 of 05 🚀
+**Tier:** A — Deep Engineering 🏆  
+**Coverage:** L1–L6 🔬  
+**Total Modules:** 30 🎯  
+**Learning Philosophy:** Understand → Implement → Engineer → Evaluate → Operate → Innovate 🚀
 
 ---
 
-# 1. Welcome to the Document Database World! 🌍
+# 1. Welcome to MongoDB Engineering! 🍃
 
-Imagine you are building a university management application. 🏫
+Welcome to the document database engineering journey! 🥹
 
-You need to store information about students, teachers, courses, attendance, marks and examinations.
+In previous technologies, we explored relational and embedded database architectures, but MongoDB introduces another way of organising and managing information. 🧠
 
-A traditional relational database might organise information into multiple tables.
+MongoDB is a **document-oriented NoSQL database** that stores data as BSON documents inside collections. 🗄️
 
-For example:
+Instead of organising every piece of information around relational tables, rows and columns, MongoDB provides a document-based data model with flexible schema capabilities. 🧩
+
+But remember:
+
+**MongoDB is not simply SQL without tables; it has its own data model, query language, indexing architecture, storage engine and distributed-system design.** ⚙️
+
+Our objective is to understand those systems deeply.
+
+---
+
+# 2. Why Are We Learning MongoDB? 🤔
+
+Imagine you are building an online learning platform.
+
+You need to store:
+
+- Students 👨‍🎓
+- Courses 📚
+- Lessons 📖
+- Quizzes 🧠
+- Progress 📊
+- Certificates 🏆
+- Notifications 🔔
+
+A traditional relational database can represent this information using tables and relationships.
+
+MongoDB offers another approach by allowing related information to be represented through documents and embedded structures where appropriate.
+
+### Relational representation
 
 ```text
 STUDENTS
-+----+----------+-------+
-| ID | Name     | Age   |
-+----+----------+-------+
-| 1  | Aman     | 20    |
-| 2  | Rahul    | 21    |
-+----+----------+-------+
++----+----------+
+| ID | Name     |
++----+----------+
+| 01 | Aman     |
++----+----------+
 
 COURSES
-+----+----------------+
-| ID | Course Name    |
-+----+----------------+
-| 1  | Computer Science|
-| 2  | Mathematics    |
-+----+----------------+
++----+------------+
+| ID | Course     |
++----+------------+
+| 10 | Python     |
++----+------------+
+
+ENROLLMENTS
++------------+-----------+
+| Student ID | Course ID |
++------------+-----------+
+| 01         | 10        |
++------------+-----------+
 ```
 
-Now imagine a different approach. 🤔
-
-Instead of splitting every piece of information into separate tables, what if we stored related information together inside a structured document?
+### Document-oriented representation
 
 ```json
 {
   "_id": 1,
   "name": "Aman",
-  "age": 20,
-  "department": "Computer Science",
-  "courses": [
-    "Database Management Systems",
-    "Operating Systems",
-    "Computer Networks"
+  "enrolledCourses": [
+    {
+      "courseId": 10,
+      "title": "Python",
+      "progress": 75
+    }
   ]
 }
 ```
 
-This is the basic idea behind a document-oriented database. 🍃
+The second example represents a student and some course information inside one document.
 
-MongoDB is a popular database system built around this document model.
-
-**The central idea: Store related information in flexible, structured documents rather than requiring every piece of information to fit into a traditional relational table structure.** 🧠
-
-But remember, MongoDB is not simply a database where we store JSON files.
-
-It has a query engine, indexes, transactions, storage engine, replication, security features and sophisticated internal architecture.
-
-Let's understand it properly. 🔥
-
----
-
-# 2. First Understand What a Database Actually Is 🗄️
-
-Before MongoDB, let's understand the foundation.
-
-## 2.1 Data vs Information
-
-Imagine these values:
-
-```text
-Aman
-20
-CSE
-India
-```
-
-These are individual pieces of data.
-
-When we organise them:
-
-```text
-Name: Aman
-Age: 20
-Department: CSE
-Country: India
-```
-
-They become meaningful information.
-
-| Term | Meaning |
-|---|---|
-| Data | Raw values |
-| Information | Organised and meaningful data |
-| Database | An organised collection of data |
-| DBMS | Software that manages databases |
-| Database Engine | Core software responsible for database operations |
-
-## 2.2 Why Do We Need Databases?
-
-Imagine storing university records in ordinary text files.
-
-```text
-students.txt
-courses.txt
-attendance.txt
-marks.txt
-```
-
-Initially, this might work.
-
-But problems appear as the application grows. 😵
-
-| Problem | Example |
-|---|---|
-| Data duplication | Same student information repeated |
-| Data inconsistency | Different files contain different phone numbers |
-| Searching | Finding one student among millions |
-| Concurrent access | Multiple users updating records |
-| Security | Preventing unauthorised access |
-| Recovery | Recovering after a crash |
-| Scalability | Supporting increasing application workloads |
-
-A database management system helps solve these problems.
-
-## 2.3 What Does a DBMS Do?
-
-```text
-              DATABASE APPLICATION
-                       |
-                       v
-                DATABASE SYSTEM
-                       |
-       +---------------+---------------+
-       |               |               |
-       v               v               v
-    STORAGE         QUERY           SECURITY
-    MANAGEMENT      PROCESSING      MANAGEMENT
-       |               |               |
-       +---------------+---------------+
-                       |
-                       v
-                DATA PERSISTENCE
-```
-
-A DBMS typically provides:
-
-1. Data storage.
-2. Data retrieval.
-3. Data modification.
-4. Indexing.
-5. Concurrency control.
-6. Transaction management.
-7. Security.
-8. Recovery mechanisms.
-
-MongoDB provides these capabilities using a document-oriented architecture.
-
----
-
-# 3. Database Families — The Big Picture 🌳
-
-Not every database stores information in the same way.
-
-Different applications have different data requirements.
-
-Let's explore the major database families.
-
-## 3.1 Relational Databases
-
-Examples:
-
-- PostgreSQL
-- MySQL
-- SQLite
-- Oracle Database
-
-They organise data into relations, commonly represented as tables.
-
-```text
-STUDENT TABLE
-
-+----+-------+-----+
-| ID | NAME  | AGE |
-+----+-------+-----+
-| 1  | Aman  | 20  |
-| 2  | Rahul | 21  |
-+----+-------+-----+
-```
-
-Relationships are commonly represented using keys and constraints.
-
-## 3.2 Document Databases
-
-Examples:
-
-- MongoDB
-- CouchDB
-
-They store structured documents.
-
-```json
-{
-  "_id": 101,
-  "name": "Aman",
-  "department": "CSE",
-  "skills": ["C", "Python", "SQL"]
-}
-```
-
-Related information can be embedded inside the same document.
-
-## 3.3 Key-Value Databases
-
-Examples:
-
-- Redis
-- Amazon DynamoDB, which offers a richer key-value/document data model
-
-Conceptually:
-
-```text
-KEY                VALUE
---------------------------------
-user:101           Aman
-user:102           Rahul
-user:103           Sneha
-```
-
-The application retrieves values using keys.
-
-## 3.4 Wide-Column Databases
-
-Examples:
-
-- Apache Cassandra
-- ScyllaDB
-- Apache HBase
-
-These systems organise data around partition keys and column-oriented structures designed for particular distributed workloads.
-
-## 3.5 Graph Databases
-
-Examples:
-
-- Neo4j
-- Amazon Neptune
-
-They represent entities and relationships as nodes and edges.
-
-```text
-       AMAN
-         |
-       STUDIES
-         |
-         v
-   COMPUTER SCIENCE
-         |
-       CONTAINS
-         |
-         v
-    DATABASE SYSTEMS
-```
-
-## 3.6 Vector Databases
-
-Examples:
-
-- Qdrant
-- Milvus
-
-They are designed to store and search vector representations, often for semantic similarity and AI retrieval workloads.
-
-## 3.7 Analytical and Columnar Databases
-
-Examples:
-
-- ClickHouse
-- DuckDB
-- Snowflake
-
-They are designed for analytical workloads involving large-scale aggregation and data analysis.
-
-### Database Family Comparison
-
-| Family | Primary data model | Typical application |
-|---|---|---|
-| Relational | Tables and relations | Banking, ERP |
-| Document | Structured documents | Content platforms |
-| Key-value | Key and value | Caching, sessions |
-| Wide-column | Distributed column families | Large distributed workloads |
-| Graph | Nodes and edges | Relationship analysis |
-| Vector | Embeddings | Semantic search |
-| Columnar analytical | Column-oriented storage | Analytics |
-
-**Important:** These families describe architectural approaches, not strict boundaries. Modern database products may support multiple data models. 🌍
-
----
-
-# 4. What Exactly Is MongoDB? 🍃
-
-MongoDB is a general-purpose, document-oriented database management system.
-
-It stores application data as BSON documents.
-
-Let's break this definition into smaller parts.
-
-| Term | Meaning |
-|---|---|
-| General-purpose | Supports multiple application workloads |
-| Document-oriented | Organises records as documents |
-| Database management system | Manages data storage and retrieval |
-| BSON | Binary representation used by MongoDB documents |
-
-MongoDB is not just a JSON storage application.
-
-It provides:
-
-- Query processing.
-- Indexing.
-- Aggregation.
-- Transactions.
-- Replication.
-- Sharding.
-- Authentication.
-- Authorisation.
-- Storage management.
-- Backup and recovery facilities.
-
-## 4.1 MongoDB in One Sentence
-
-**MongoDB stores and manages application data using a flexible document model, allowing applications to work with structured records that can contain nested objects and arrays.** 🧠
-
----
-
-# 5. Understanding the Document Model 📄
-
-This is the most important foundation of MongoDB.
-
-Let's understand it carefully.
-
-## 5.1 What Is a Document?
-
-A document is a structured collection of field-value pairs.
-
-Example:
-
-```json
-{
-  "_id": 101,
-  "name": "Aman",
-  "age": 20,
-  "department": "CSE"
-}
-```
-
-Here:
-
-| Field | Value |
-|---|---|
-| `_id` | 101 |
-| `name` | Aman |
-| `age` | 20 |
-| `department` | CSE |
-
-Think of a document as a digital information card. 🪪
-
-Each field describes some property of the object.
-
-## 5.2 What Is a Collection?
-
-A collection is a group of documents.
-
-Imagine a folder containing student information cards.
-
-```text
-                 DATABASE
-                    |
-                    v
-              STUDENTS
-              COLLECTION
-                    |
-          +---------+---------+
-          |         |         |
-          v         v         v
-       DOCUMENT  DOCUMENT  DOCUMENT
-       STUDENT 1 STUDENT 2 STUDENT 3
-```
-
-Example documents:
-
-```json
-{
-  "_id": 101,
-  "name": "Aman",
-  "department": "CSE"
-}
-```
-
-```json
-{
-  "_id": 102,
-  "name": "Rahul",
-  "department": "ECE"
-}
-```
-
-```json
-{
-  "_id": 103,
-  "name": "Sneha",
-  "department": "IT"
-}
-```
-
-All three can belong to the same collection.
-
-## 5.3 What Is a Database in MongoDB?
-
-A MongoDB database contains collections.
-
-Collections contain documents.
-
-The hierarchy:
-
-```text
-INSTANCE
-   |
-   +---- DATABASE: University
-   |          |
-   |          +---- COLLECTION: Students
-   |          |          |
-   |          |          +---- Document 101
-   |          |          +---- Document 102
-   |          |
-   |          +---- COLLECTION: Courses
-   |                     |
-   |                     +---- Document 201
-   |
-   +---- DATABASE: Library
-              |
-              +---- COLLECTION: Books
-                         |
-                         +---- Document 301
-```
-
-### Remember This Hierarchy
-
-\[
-Database \rightarrow Collection \rightarrow Document
-\]
-
----
-
-# 6. The Most Interesting Feature — Flexible Documents 🧩
-
-Traditional relational databases commonly define a table schema before inserting records.
-
-For example:
-
-```sql
-CREATE TABLE students (
-    id INTEGER PRIMARY KEY,
-    name VARCHAR(100),
-    age INTEGER
-);
-```
-
-This defines the expected columns.
-
-MongoDB allows documents in a collection to have different fields by default.
-
-Example:
-
-**Document A**
-
-```json
-{
-  "_id": 1,
-  "name": "Aman",
-  "age": 20
-}
-```
-
-**Document B**
-
-```json
-{
-  "_id": 2,
-  "name": "Rahul",
-  "skills": ["C", "Java", "Python"]
-}
-```
-
-**Document C**
-
-```json
-{
-  "_id": 3,
-  "name": "Sneha",
-  "age": 21,
-  "department": "CSE",
-  "active": true
-}
-```
-
-All three can exist in one collection.
-
-This is called a flexible schema.
-
-## 6.1 Does Flexible Schema Mean No Rules?
-
-No! Absolutely not. 😭
-
-Flexible schema does not mean careless data design.
-
-MongoDB supports schema validation.
-
-You can define rules for:
-
-- Required fields.
-- Field types.
-- Allowed values.
-- Numeric limits.
-- Nested document structures.
-
-For example, you may require every student document to contain:
-
-```text
-name       → String
-age        → Integer
-department → String
-```
-
-A flexible document model gives you design freedom.
-
-Schema validation helps maintain data quality.
-
-## 6.2 Schema-on-Read vs Schema-on-Write
-
-These are useful architectural concepts.
-
-**Schema-on-write:**
-
-The structure is strongly enforced when data is written.
-
-**Schema-on-read:**
-
-The application or processing system interprets the structure when data is read.
-
-MongoDB's flexible model often permits more schema decisions to be made at application or query time, but MongoDB also supports schema validation.
-
-Therefore, MongoDB should not be described as having absolutely no schema.
-
----
-
-# 7. Embedded Documents — Documents Inside Documents 🪆
-
-Now let's explore one of MongoDB's most useful modelling features.
-
-Imagine a student has an address.
-
-Instead of storing the address as a separate record, we can embed it.
-
-```json
-{
-  "_id": 101,
-  "name": "Aman",
-  "age": 20,
-  "address": {
-    "city": "Varanasi",
-    "state": "Uttar Pradesh",
-    "country": "India"
-  }
-}
-```
-
-Notice something interesting.
-
-The `address` field contains another document.
-
-This is called an embedded document.
-
-## 7.1 Visual Structure
-
-```text
-STUDENT DOCUMENT
-|
-+-- _id
-|
-+-- name
-|
-+-- age
-|
-+-- address
-      |
-      +-- city
-      |
-      +-- state
-      |
-      +-- country
-```
-
-This creates a hierarchical data structure.
-
-## 7.2 Why Is Embedding Useful?
-
-Suppose you frequently retrieve a student's profile and address together.
-
-Embedding allows the related information to be stored in one document.
-
-This can simplify reads and updates.
+This is called **embedding**.
 
 However, embedding is not always the correct choice.
 
-If an embedded object grows without bounds, is shared across many parent records, or needs independent lifecycle management, referencing may be more appropriate.
+Sometimes referencing another document is more appropriate.
+
+Learning when to embed and when to reference is one of the most important MongoDB engineering skills. 🧠
 
 ---
 
-# 8. Arrays Inside Documents 📦
+# 3. MongoDB Architecture at a Glance 🏗️
 
-MongoDB documents can contain arrays.
-
-Example:
-
-```json
-{
-  "_id": 101,
-  "name": "Aman",
-  "skills": [
-    "C",
-    "Python",
-    "Java",
-    "SQL"
-  ]
-}
-```
-
-An array stores multiple values under one field.
-
-Arrays can also contain documents.
-
-```json
-{
-  "_id": 101,
-  "name": "Aman",
-  "courses": [
-    {
-      "name": "DBMS",
-      "credits": 4
-    },
-    {
-      "name": "Operating Systems",
-      "credits": 4
-    }
-  ]
-}
-```
-
-This is a powerful feature for hierarchical data.
-
-### Real-World Example
-
-A social media post might contain:
-
-```json
-{
-  "_id": 501,
-  "author": "Aman",
-  "content": "Learning MongoDB!",
-  "tags": [
-    "database",
-    "mongodb",
-    "backend"
-  ],
-  "likes": 120
-}
-```
-
-The document represents one logical post.
-
----
-
-# 9. Embedding vs Referencing — An Important Design Decision ⚖️
-
-This is one of the most important MongoDB concepts.
-
-Suppose you have:
-
-- Students.
-- Courses.
-
-A student can enrol in multiple courses.
-
-A course can contain multiple students.
-
-How should we represent this?
-
-## 9.1 Approach A — Embedding
-
-```json
-{
-  "_id": 101,
-  "name": "Aman",
-  "courses": [
-    {
-      "course_id": "C01",
-      "name": "DBMS"
-    },
-    {
-      "course_id": "C02",
-      "name": "Operating Systems"
-    }
-  ]
-}
-```
-
-Advantages:
-
-- Related information is available together.
-- Fewer separate retrieval operations may be needed.
-- Single-document updates are atomic.
-
-Disadvantages:
-
-- Repeated information may increase.
-- Frequently changing shared information can become difficult to maintain.
-- Unbounded arrays can create problems.
-- Documents have a maximum BSON size of 16 MiB.
-
-## 9.2 Approach B — Referencing
-
-Store the entities separately.
-
-**Students collection**
-
-```json
-{
-  "_id": 101,
-  "name": "Aman",
-  "course_ids": ["C01", "C02"]
-}
-```
-
-**Courses collection**
-
-```json
-{
-  "_id": "C01",
-  "name": "DBMS"
-}
-```
-
-```json
-{
-  "_id": "C02",
-  "name": "Operating Systems"
-}
-```
-
-Advantages:
-
-- Shared information can be stored once.
-- Independent updates become easier.
-- Better suited to certain many-to-many relationships.
-
-Disadvantages:
-
-- Related information may require additional queries.
-- Application-level coordination may be necessary.
-- Multi-document consistency requirements can introduce transaction complexity.
-
-## 9.3 Decision Framework
+Before learning commands, understand the main architectural components.
 
 ```text
-              RELATED DATA
-                   |
-                   v
-          IS IT USUALLY READ
-            TOGETHER?
-                   |
-             +-----+-----+
-             |           |
-            YES          NO
-             |           |
-             v           v
-        CONSIDER       CONSIDER
-        EMBEDDING      REFERENCING
-             |           |
-             +-----+-----+
-                   |
-                   v
-          CHECK OTHER FACTORS
-                   |
-       +-----------+-----------+
-       |           |           |
-       v           v           v
-   DATA SIZE   UPDATE RATE  CARDINALITY
-       |           |           |
-       +-----------+-----------+
-                   |
-                   v
-          SELECT THE MODEL
-```
-
-This is a conceptual guide, not a universal rule.
-
-Real schema design must also consider:
-
-- Read patterns.
-- Write patterns.
-- Data duplication.
-- Consistency requirements.
-- Document growth.
-- Access frequency.
-- Sharding strategy.
-
-**Golden rule:** Design your MongoDB documents around application access patterns, not merely around how objects look in programming code. 🧠
-
----
-
-# 10. Understanding JSON and BSON 🔬
-
-Now let's understand what makes MongoDB documents different from ordinary JSON.
-
-## 10.1 What Is JSON?
-
-JSON stands for JavaScript Object Notation.
-
-Example:
-
-```json
-{
-  "name": "Aman",
-  "age": 20,
-  "active": true
-}
-```
-
-JSON is a text-based data interchange format.
-
-It is widely used in:
-
-- Web APIs.
-- Configuration files.
-- Application communication.
-- Data exchange.
-
-## 10.2 What Is BSON?
-
-BSON stands for Binary JSON.
-
-It is a binary-encoded document format used by MongoDB.
-
-BSON supports several data types beyond the basic JSON types.
-
-For example:
-
-- ObjectId.
-- Date.
-- Binary data.
-- 32-bit integer.
-- 64-bit integer.
-- Decimal128.
-- Timestamp.
-- Regular expression.
-
-## 10.3 JSON vs BSON
-
-| Feature | JSON | BSON |
-|---|---|---|
-| Representation | Text | Binary |
-| Human readability | High | Not directly human-readable |
-| ObjectId | No native type | Supported |
-| Date | No dedicated type | Supported |
-| Binary data | Requires encoding conventions | Supported |
-| Integer distinctions | Limited | Multiple numeric types |
-| MongoDB storage format | Not the native BSON representation | Used by MongoDB |
-
-Important: BSON is not simply JSON compressed into binary.
-
-It has its own encoding rules and type system.
-
-## 10.4 BSON Example
-
-Conceptual JSON:
-
-```json
-{
-  "_id": "ObjectId value",
-  "name": "Aman",
-  "age": 20
-}
-```
-
-A MongoDB document can use an actual ObjectId type rather than a string.
-
-This distinction matters when working with drivers and queries.
-
----
-
-# 11. The `_id` Field and ObjectId 🆔
-
-Every MongoDB document in a collection has a unique `_id` field.
-
-If you do not provide one when inserting a document, MongoDB drivers commonly generate an ObjectId automatically.
-
-Example:
-
-```json
-{
-  "_id": "ObjectId(...)",
-  "name": "Aman"
-}
-```
-
-## 11.1 What Is ObjectId?
-
-ObjectId is a BSON type commonly used as MongoDB's default identifier.
-
-It is a 12-byte value.
-
-Its structure includes:
-
-| Component | Size |
-|---|---:|
-| Timestamp component | 4 bytes |
-| Random component | 5 bytes |
-| Counter component | 3 bytes |
-| Total | 12 bytes |
-
-ObjectId values are designed to be highly likely to be unique.
-
-They also contain a timestamp component.
-
-However, do not treat ObjectId as a perfect globally ordered event clock.
-
-Different machines, clocks and generation times can affect ordering.
-
-## 11.2 Can We Use Our Own `_id`?
-
-Yes.
-
-Example:
-
-```json
-{
-  "_id": 101,
-  "name": "Aman"
-}
-```
-
-You can use a string, integer or another supported BSON value as the identifier.
-
-But `_id` values must be unique within the collection.
-
----
-
-# 12. MongoDB Architecture — Big Picture 🏗️
-
-Now let's move from documents to the actual database system.
-
-MongoDB is not merely a collection of JSON documents.
-
-It has several internal components.
-
-## 12.1 High-Level Architecture
-
-```text
-                 APPLICATION
-                      |
-                      v
+                  APPLICATION
+                       |
+                       v
                MONGODB DRIVER
-                      |
-                      v
-                MONGOD SERVER
-                      |
-          +-----------+-----------+
-          |           |           |
-          v           v           v
-       QUERY       AUTHENTICATION  COMMAND
-       PROCESSING  & SECURITY      PROCESSING
-          |
-          v
-       QUERY PLANNER
-          |
-          v
-       EXECUTION ENGINE
-          |
-          v
-       STORAGE ENGINE
-          |
-          v
-       PERSISTENT STORAGE
+                       |
+                       v
+                 MONGODB SERVER
+                       |
+              +--------+--------+
+              |                 |
+              v                 v
+          QUERY LAYER       COMMAND LAYER
+              |                 |
+              +--------+--------+
+                       |
+                       v
+                 QUERY ENGINE
+                       |
+                       v
+                 STORAGE ENGINE
+                       |
+                       v
+                  WIREDTIGER
+                       |
+                       v
+                 DATABASE FILES
 ```
 
-This is a conceptual architecture diagram.
+This is a simplified conceptual diagram.
 
-Actual execution paths depend on the command, MongoDB version and selected execution engine.
-
-## 12.2 Application
-
-This is your software.
-
-Examples:
-
-- React application.
-- Android application.
-- FastAPI backend.
-- Node.js server.
-- Java application.
-
-Your application communicates with MongoDB through a driver or another supported interface.
-
-## 12.3 MongoDB Driver
-
-A driver is a software library that allows an application to communicate with MongoDB.
-
-Examples include:
-
-- Python PyMongo.
-- Node.js MongoDB driver.
-- Java MongoDB driver.
-- Go MongoDB driver.
-- C# MongoDB driver.
-
-The driver handles communication protocols, BSON encoding and decoding, connection management and other client-side responsibilities.
-
-## 12.4 MongoDB Server
-
-The main MongoDB database server process is commonly called `mongod`.
-
-It handles database operations.
-
-It is responsible for coordinating many database functions, including:
-
-- Commands.
-- Queries.
-- Storage.
-- Transactions.
-- Indexes.
-- Replication-related operations.
-
-## 12.5 Storage Engine
-
-The storage engine manages how database data is stored and accessed.
-
-MongoDB's standard storage engine is WiredTiger.
-
-We will study WiredTiger in depth in Module 05.
-
-For now, remember:
-
-**The query layer determines how a request is processed, while the storage engine manages the underlying persistence and storage behaviour.**
-
----
-
-# 13. MongoDB Server Components ⚙️
-
-Let's understand the major conceptual components.
-
-## 13.1 Query Layer
-
-Receives and interprets database operations.
-
-For example:
-
-```javascript
-db.students.find({
-    department: "CSE"
-})
-```
-
-The query layer helps process the requested operation.
-
-## 13.2 Query Planner
-
-When multiple execution strategies are possible, MongoDB can evaluate candidate plans.
-
-For example:
-
-```text
-QUERY:
-Find students where department = CSE
-
-Possible strategies:
-
-1. Collection scan
-2. Index-based access
-```
-
-The query planner evaluates available choices.
-
-## 13.3 Execution Engine
-
-Executes the selected query plan.
-
-It performs the required operations to retrieve or modify data.
-
-## 13.4 Indexing System
-
-Indexes help MongoDB locate relevant documents more efficiently for suitable query patterns.
-
-Without an appropriate index, MongoDB may need to examine many documents.
-
-Indexes have costs:
-
-- Additional storage.
-- Write maintenance.
-- Memory usage.
-- Build and update overhead.
-
-We will explore indexing in Module 04.
-
-## 13.5 Storage Engine
-
-Handles data persistence and storage-level operations.
-
-WiredTiger provides features including:
-
-- Document storage.
-- Index storage.
-- Compression.
-- Concurrency control.
-- Checkpointing.
-- Recovery mechanisms.
-
-These details will become clearer when we study storage internals.
-
----
-
-# 14. MongoDB Deployment Architecture 🌐
-
-MongoDB can be deployed in different configurations.
-
-The main concepts include:
-
-1. Standalone deployment.
-2. Replica set.
-3. Sharded cluster.
-
-## 14.1 Standalone Deployment
-
-A standalone deployment uses one MongoDB server process.
-
-```text
-         APPLICATION
-              |
-              v
-        MONGOD SERVER
-              |
-              v
-          DATABASE
-```
-
-This is useful for learning and some smaller deployment scenarios.
-
-However, a standalone deployment does not provide replica-set high availability.
-
-## 14.2 Replica Set
-
-A replica set is a group of MongoDB servers maintaining the same dataset through replication.
-
-```text
-             APPLICATION
-                  |
-                  v
-             REPLICA SET
-                  |
-       +----------+----------+
-       |          |          |
-       v          v          v
-   PRIMARY    SECONDARY  SECONDARY
-       |          |          |
-       +----------+----------+
-                  |
-                  v
-          REPLICATED DATA
-```
-
-### Primary
-
-The primary normally receives write operations.
-
-### Secondary
-
-Secondaries replicate data from the primary through MongoDB's replication mechanism.
-
-### Why Is This Useful?
-
-Suppose the primary becomes unavailable.
-
-The replica set can conduct an election and choose another eligible member as primary, subject to its configuration and election rules.
-
-This supports high availability.
-
-Important: Replication is not a replacement for backups.
-
-A mistakenly deleted record can also be replicated.
-
-## 14.3 Sharded Cluster
-
-A sharded cluster distributes data across multiple shards.
-
-```text
-              APPLICATION
-                   |
-                   v
-              MONGOS ROUTER
-                   |
-           +-------+-------+
-           |       |       |
-           v       v       v
-         SHARD A SHARD B SHARD C
-           |       |       |
-           v       v       v
-          DATA    DATA    DATA
-```
-
-### Why Sharding?
-
-Suppose your application grows significantly.
-
-A single server may become insufficient for your workload.
-
-Sharding distributes data across multiple shards using a shard key.
-
-This supports horizontal scaling.
+Actual internal execution paths depend on the MongoDB version, operation and configuration.
 
 ### Important Components
 
 | Component | Responsibility |
 |---|---|
-| `mongos` | Routes client requests |
-| Shard | Stores a portion of the sharded data |
-| Config servers | Store sharded-cluster metadata |
+| MongoDB Driver | Connects applications to MongoDB |
+| MongoDB Server | Executes database operations |
+| Query Layer | Processes queries and query planning |
+| Aggregation Framework | Processes data transformation pipelines |
+| Storage Engine | Manages persistent storage and transactions |
+| WiredTiger | Default storage engine in modern MongoDB deployments |
+| Replica Set | Maintains replicated database members |
+| Sharding | Distributes data across shards |
 
-In production deployments, each shard is commonly deployed as a replica set.
-
----
-
-# 15. MongoDB's Ecosystem 🧰
-
-MongoDB includes more than the database server.
-
-Let's explore the major tools.
-
-## 15.1 MongoDB Server
-
-The database server that manages database operations.
-
-Main process:
-
-```text
-mongod
-```
-
-## 15.2 MongoDB Shell — mongosh
-
-A command-line interface for interacting with MongoDB.
-
-Example:
-
-```bash
-mongosh
-```
-
-Inside the shell:
-
-```javascript
-show dbs
-```
-
-This displays available databases.
-
-## 15.3 MongoDB Compass
-
-A graphical user interface for MongoDB.
-
-It helps users:
-
-- Explore databases.
-- Browse collections.
-- Inspect documents.
-- Create indexes.
-- Build queries.
-- Visualise aggregation pipelines.
-
-## 15.4 MongoDB Atlas
-
-MongoDB Atlas is MongoDB's managed cloud database platform.
-
-It provides managed deployment and operational capabilities.
-
-Common capabilities include:
-
-- Cloud database hosting.
-- Monitoring.
-- Scaling.
-- Backup options.
-- Security configuration.
-- Search and other integrated services, depending on the selected offering.
-
-Official platform: [MongoDB Atlas](https://www.mongodb.com/atlas).
-
-## 15.5 MongoDB Drivers
-
-Drivers connect application code to MongoDB.
-
-Example:
-
-```text
-PYTHON APPLICATION
-        |
-        v
-     PYMONGO
-        |
-        v
-  MONGODB SERVER
-```
-
-## 15.6 MongoDB Database Tools
-
-MongoDB provides command-line tools for database administration and data movement.
-
-Examples:
-
-| Tool | Purpose |
-|---|---|
-| `mongodump` | Export database data into a dump |
-| `mongorestore` | Restore from a dump |
-| `mongoexport` | Export collection data |
-| `mongoimport` | Import collection data |
-
-These tools are not substitutes for understanding the database's backup and recovery requirements.
+We will investigate these components throughout L1–L6.
 
 ---
 
-# 16. Where Is MongoDB Used in the Real World? 🌍
+# 4. MongoDB Data Model 🧩
 
-MongoDB is useful for workloads where a document model aligns with the application's data and access patterns.
+MongoDB uses a document-oriented data model.
 
-Examples include:
+Let's understand its hierarchy.
 
-## 16.1 Content Management Systems
-
-A content item may contain:
-
-```json
-{
-  "title": "Introduction to Databases",
-  "author": "Aman",
-  "tags": ["DBMS", "CSE"],
-  "content": "Database learning material...",
-  "published": true
-}
+```text
+                 MONGODB DATABASE
+                        |
+          +-------------+-------------+
+          |                           |
+          v                           v
+      COLLECTION                  COLLECTION
+       STUDENTS                     COURSES
+          |                           |
+     +----+----+                 +----+----+
+     |         |                 |         |
+     v         v                 v         v
+  DOCUMENT  DOCUMENT          DOCUMENT  DOCUMENT
+     |         |
+     v         v
+   BSON      BSON
 ```
 
-Different content types may need different fields.
+## 4.1 Database
 
-A document model can accommodate such variation.
+A database contains collections.
 
-## 16.2 E-Commerce Applications
+Example:
 
-A product may contain different attributes depending on its category.
+`dhritii_learning`
 
-```json
-{
-  "name": "Laptop",
-  "category": "Electronics",
-  "specifications": {
-    "ram": "16GB",
-    "storage": "512GB SSD",
-    "processor": "Intel Core i5"
-  }
-}
-```
+## 4.2 Collection
 
-A clothing product may have completely different attributes.
+A collection contains documents.
 
-Flexible documents can be useful for this variation.
+Example:
 
-## 16.3 Social Media Platforms
+`students`
 
-A post can contain:
+## 4.3 Document
 
-- Author.
-- Content.
-- Tags.
-- Media metadata.
-- Reactions.
-- Comments or references to comments.
-
-The appropriate model depends on growth, access patterns and consistency requirements.
-
-## 16.4 Internet of Things
-
-An IoT device may generate records with varying metadata.
-
-```json
-{
-  "device_id": "sensor-101",
-  "temperature": 31.5,
-  "humidity": 62,
-  "location": {
-    "city": "Varanasi"
-  }
-}
-```
-
-MongoDB can be suitable for certain IoT applications, although workload requirements may make time-series or specialised databases more appropriate.
-
-## 16.5 AI Applications
-
-AI applications often work with structured metadata.
+A document stores structured information using field-value pairs.
 
 Example:
 
 ```json
 {
-  "document_id": "DOC101",
-  "title": "Operating Systems",
-  "metadata": {
-    "subject": "CSE",
-    "unit": 3,
-    "difficulty": "Intermediate"
-  }
-}
-```
-
-This is useful for understanding how MongoDB can store application metadata.
-
-It does not mean MongoDB automatically replaces a specialised vector database.
-
----
-
-# 17. MongoDB and Your DHritii Companion OS Project 🧠
-
-Let's apply the document model to an actual software architecture.
-
-Imagine DHritii needs to store learning content.
-
-A course could look like this:
-
-```json
-{
-  "_id": "course-101",
-  "title": "Database Engineering",
-  "category": "Computer Science",
-  "level": "Beginner",
-  "modules": [
-    {
-      "module_id": "M01",
-      "title": "Database Foundations",
-      "lessons": [
-        "Introduction to Databases",
-        "Database Architecture",
-        "Database Models"
-      ]
-    },
-    {
-      "module_id": "M02",
-      "title": "Data Modelling",
-      "lessons": [
-        "Document Model",
-        "Relational Model"
-      ]
-    }
-  ]
-}
-```
-
-This document contains a hierarchy.
-
-```text
-COURSE
-  |
-  +-- TITLE
-  |
-  +-- CATEGORY
-  |
-  +-- MODULES
-        |
-        +-- MODULE 01
-        |      |
-        |      +-- LESSONS
-        |
-        +-- MODULE 02
-               |
-               +-- LESSONS
-```
-
-This can be convenient when modules and their lesson metadata are commonly retrieved together.
-
-However, imagine one course contains millions of learning events or an enormous unbounded lesson array.
-
-Embedding everything would be a poor design.
-
-You may separate large or independently managed entities into other collections.
-
-### Potential DHritii Use Cases
-
-| Data domain | MongoDB possibility |
-|---|---|
-| Course metadata | Document storage |
-| Learning content metadata | Document storage |
-| User preferences | Document storage |
-| Activity events | Depends on event volume and retention |
-| Device synchronisation metadata | Depends on consistency requirements |
-| Vector embeddings | Evaluate specialised vector storage |
-| Financial transactions | Evaluate transaction and consistency requirements carefully |
-
-MongoDB is one architectural option, not an automatic replacement for PostgreSQL or SQLite.
-
-A real system may use multiple databases for different workloads.
-
----
-
-# 18. MongoDB Strengths and Limitations ⚖️
-
-A professional engineer must understand both.
-
-## Strengths
-
-1. Flexible document model.
-2. Natural representation of nested objects.
-3. Rich query capabilities.
-4. Aggregation framework.
-5. Index support.
-6. Replication.
-7. Sharding.
-8. Multi-document transactions.
-9. Broad application-driver ecosystem.
-10. Managed cloud deployment options.
-
-## Limitations and Trade-Offs
-
-1. Flexible schemas require disciplined data modelling.
-2. Poorly designed documents can create duplication.
-3. Unbounded arrays can cause growth problems.
-4. Indexes increase storage and write costs.
-5. Distributed deployment introduces operational complexity.
-6. Shard-key selection can strongly affect performance.
-7. Cross-document relationships may require additional queries or transactions.
-8. MongoDB is not automatically better than relational databases.
-
-### MongoDB vs PostgreSQL vs SQLite
-
-| Feature | MongoDB | PostgreSQL | SQLite |
-|---|---|---|---|
-| Main model | Document | Relational | Relational |
-| Data representation | BSON documents | Rows and columns | Rows and columns |
-| Primary architecture | Client-server | Client-server | Embedded |
-| Nested structures | Native documents and arrays | JSON/JSONB and other types | JSON support depends on build/version |
-| Schema approach | Flexible with validation | Defined relational schema with flexible types | Dynamic typing with optional STRICT tables |
-| Replication | Native replica sets | Native replication capabilities | No native built-in replica-set equivalent |
-| Sharding | Native sharded clusters | External/distributed solutions or extensions | Not a native distributed sharding system |
-| Typical strength | Document-oriented workloads | Relational and complex SQL workloads | Embedded local storage |
-
-There is no universal winner.
-
-The correct choice depends on workload, data model, consistency, scale, operational constraints and team expertise.
-
----
-
-# 19. Common Beginner Misconceptions 🚫
-
-### Misconception 1: MongoDB has no schema.
-
-Incorrect.
-
-MongoDB has a flexible document model and supports schema validation.
-
-### Misconception 2: MongoDB stores JSON files.
-
-Incorrect.
-
-MongoDB stores BSON documents using its database storage engine.
-
-### Misconception 3: MongoDB is always faster than SQL databases.
-
-Incorrect.
-
-Performance depends on workload, indexing, data model, query design, configuration and hardware.
-
-### Misconception 4: MongoDB does not support transactions.
-
-Incorrect.
-
-MongoDB supports multi-document transactions.
-
-### Misconception 5: Embedding is always better than referencing.
-
-Incorrect.
-
-Both approaches have different trade-offs.
-
-### Misconception 6: Replication is the same as backup.
-
-Incorrect.
-
-Replication improves availability and data redundancy, while backups support recovery from data loss and other failure scenarios.
-
-### Misconception 7: MongoDB is only suitable for unstructured data.
-
-Incorrect.
-
-MongoDB stores structured documents with defined fields, nested structures and validation rules.
-
----
-
-# 20. Practical Laboratory — First MongoDB Environment 🧪
-
-Now let's prepare for implementation.
-
-This is an L1 understanding module, so the goal is to become familiar with the environment rather than perform every advanced operation.
-
-## Lab 01 — Identify MongoDB Components
-
-Understand the purpose of:
-
-```text
-mongod
-mongosh
-MongoDB Compass
-MongoDB Driver
-MongoDB Atlas
-```
-
-Write one or two sentences explaining each component.
-
-## Lab 02 — Document Modelling
-
-Create a sample student document.
-
-```json
-{
-  "_id": 101,
   "name": "Aman",
   "age": 20,
-  "department": "CSE",
-  "skills": [
-    "C",
-    "Python",
-    "SQL"
-  ],
-  "address": {
-    "city": "Varanasi",
-    "country": "India"
-  }
+  "branch": "CSE"
 }
 ```
 
-Identify:
+## 4.4 BSON
 
-- Top-level fields.
-- Nested document.
-- Array.
-- Identifier.
-- Different value types.
+BSON stands for Binary JSON.
 
-## Lab 03 — Embedding or Referencing?
+It is the binary-encoded document representation used by MongoDB.
 
-Design data models for:
+BSON supports types beyond ordinary JSON, including:
 
-1. Student and permanent address.
-2. Student and enrolled courses.
-3. Product and product reviews.
-4. User and login sessions.
-5. Course and lesson metadata.
+- ObjectId
+- Date
+- Binary
+- Decimal128
+- Int32
+- Int64
+- Timestamp
 
-For each, explain whether embedding or referencing is more suitable and why.
+BSON is not simply JSON stored as a binary string.
 
-There may be more than one valid design.
-
-## Lab 04 — Architecture Investigation
-
-Draw your own MongoDB architecture diagram.
-
-Include:
-
-- Application.
-- Driver.
-- `mongod`.
-- Query processing.
-- Query planner.
-- Storage engine.
-- Persistent storage.
-
-## Lab 05 — Database Family Comparison
-
-Compare:
-
-- MongoDB.
-- PostgreSQL.
-- Redis.
-- Neo4j.
-- Qdrant.
-
-Explain why they have different data models and what workloads each is designed to address.
+It has its own encoding format and type system.
 
 ---
 
-# 21. Industry Engineering Scenario 🏢
+# 5. Three-Tier MongoDB Engineering Strategy 🎯
 
-Imagine a company is building a large online learning platform.
+MongoDB belongs to Tier A — Deep Engineering.
 
-The system needs:
+We will cover all six mastery levels.
+
+| Tier | Technology | Coverage |
+|---|---|---|
+| Tier A | MongoDB | L1–L6 |
+| Tier B | Applied Database Technologies | L1–L4 + selected L5 |
+| Tier C | Database Awareness | L1–L2 + selected comparative labs |
+
+MongoDB's six levels will progressively develop your engineering capability.
+
+---
+
+# 6. Six MongoDB Mastery Levels 🏆
+
+## L1 — Understand 🧠
+
+**Objective:** Understand MongoDB's purpose, data model, architecture and internal foundations.
+
+You will learn:
+
+- NoSQL fundamentals.
+- Document-oriented databases.
+- MongoDB architecture.
+- BSON.
+- Collections and documents.
+- Data modelling.
+- Query processing.
+- Indexing foundations.
+- WiredTiger fundamentals.
+- Transactions and consistency foundations.
+
+**Expected outcome:** Explain how MongoDB works and when it is appropriate.
+
+## L2 — Implement 🛠️
+
+**Objective:** Build real MongoDB-backed applications.
+
+You will learn:
+
+- Installation.
+- Configuration.
+- MongoDB Shell.
+- Database and collection management.
+- CRUD operations.
+- Query operators.
+- Aggregation pipelines.
+- Index implementation.
+- Data modelling.
+- Transactions.
+- Application integration.
+- Testing.
+- Backup and restore.
+- Deployment.
+
+**Expected outcome:** Independently develop a functional MongoDB application.
+
+## L3 — Engineer ⚙️
+
+**Objective:** Diagnose and solve complex MongoDB engineering problems.
+
+You will learn:
+
+- Query execution analysis.
+- Index engineering.
+- Aggregation optimisation.
+- WiredTiger diagnostics.
+- Locking and concurrency.
+- Replication troubleshooting.
+- Sharding diagnostics.
+- Performance investigation.
+- Failure analysis.
+- Root-cause analysis.
+
+**Expected outcome:** Investigate unfamiliar MongoDB problems using evidence.
+
+## L4 — Evaluate 📊
+
+**Objective:** Compare MongoDB with other database technologies and make architectural decisions.
+
+You will learn:
+
+- Workload analysis.
+- MongoDB vs PostgreSQL.
+- MongoDB vs MySQL.
+- MongoDB vs Cassandra.
+- MongoDB vs Redis.
+- Document vs relational modelling.
+- Benchmark engineering.
+- Scalability.
+- Consistency.
+- Reliability.
+- Cost evaluation.
+- Database selection.
+- Architecture Decision Records.
+
+**Expected outcome:** Select and justify database architecture based on real requirements.
+
+## L5 — Operate 🛡️
+
+**Objective:** Operate MongoDB in production environments.
+
+You will learn:
+
+- Deployment architecture.
+- Authentication and authorisation.
+- Role-Based Access Control.
+- Encryption.
+- Replica sets.
+- Sharding operations.
+- Backup and recovery.
+- Monitoring.
+- Capacity planning.
+- Incident response.
+- Disaster recovery.
+- Operational automation.
+
+**Expected outcome:** Operate a reliable and secure MongoDB deployment.
+
+## L6 — Innovate 🧬
+
+**Objective:** Explore MongoDB internals and contribute to engineering innovation.
+
+You will learn:
+
+- Source-code architecture.
+- Server internals.
+- Defect reproduction.
+- Regression testing.
+- Performance research.
+- Benchmark development.
+- Open-source contribution.
+- Code review.
+- Independent database research.
+- Engineering innovation.
+
+**Expected outcome:** Conduct independent investigations and produce meaningful engineering contributions.
+
+---
+
+# 7. COMPLETE MONGODB MODULE ROADMAP 🗺️
+
+**Every mastery level contains exactly five comprehensive modules.** 🎯
+
+## L1 — UNDERSTAND 🧠
+
+### Module 01 — Database Foundations, Document Model, MongoDB Architecture and Ecosystem 🍃
+
+Topics:
+
+- Introduction to database systems.
+- Evolution of database technologies.
+- SQL vs NoSQL.
+- NoSQL database families.
+- Document-oriented database concepts.
+- MongoDB history and ecosystem.
+- MongoDB database architecture.
+- Client-server architecture.
+- MongoDB server and drivers.
+- Database, collection and document hierarchy.
+- BSON foundations.
+- MongoDB deployment models.
+- MongoDB use cases and limitations.
+- MongoDB vs relational database overview.
+
+### Module 02 — NoSQL Theory, Document Data Modelling and Database Design 🧩
+
+Topics:
+
+- NoSQL principles.
+- Document data modelling.
+- Embedding vs referencing.
+- One-to-one relationships.
+- One-to-many relationships.
+- Many-to-many relationships.
+- Nested documents.
+- Arrays and subdocuments.
+- Document growth.
+- Data duplication.
+- Denormalisation.
+- Schema flexibility.
+- Schema validation.
+- Data consistency.
+- Modelling for application access patterns.
+- MongoDB design patterns.
+- Anti-patterns.
+
+### Module 03 — BSON, Data Types, MongoDB Query Language and Query Semantics 🔍
+
+Topics:
+
+- BSON architecture.
+- BSON data types.
+- ObjectId.
+- String.
+- Boolean.
+- Integer.
+- Long.
+- Double.
+- Decimal128.
+- Date.
+- Timestamp.
+- Binary.
+- Null.
+- Arrays.
+- Embedded documents.
+- Field paths.
+- MongoDB Query Language.
+- Comparison operators.
+- Logical operators.
+- Element operators.
+- Array operators.
+- Projection.
+- Sorting.
+- Pagination.
+- Update operators.
+- Null and missing-field behaviour.
+- Type conversion.
+- Query semantics.
+
+### Module 04 — Query Processing, Indexing, Query Planner and Execution Architecture ⚙️
+
+Topics:
+
+- Query lifecycle.
+- Query parsing.
+- Query planning.
+- Query optimisation.
+- Query execution.
+- Index fundamentals.
+- Single-field indexes.
+- Compound indexes.
+- Multikey indexes.
+- Unique indexes.
+- Sparse indexes.
+- Partial indexes.
+- TTL indexes.
+- Text indexes.
+- Geospatial indexes.
+- Wildcard indexes.
+- Covered queries.
+- Index intersection.
+- Selectivity.
+- Cardinality.
+- `explain()`.
+- Query-plan interpretation.
+
+### Module 05 — Storage Engine, WiredTiger Internals, Transactions and Concurrency Foundations 🏗️
+
+Topics:
+
+- MongoDB storage architecture.
+- Storage engine concepts.
+- WiredTiger architecture.
+- B-tree foundations.
+- Document storage.
+- Record organisation.
+- Cache management.
+- Compression.
+- Journaling.
+- Checkpointing.
+- Write-ahead logging concepts.
+- Transaction foundations.
+- Atomicity.
+- Consistency.
+- Isolation.
+- Durability.
+- Multi-document transactions.
+- Locking.
+- Concurrency.
+- Snapshot concepts.
+- Replication foundations.
+
+---
+
+## L2 — IMPLEMENT 🛠️
+
+### Module 01 — MongoDB Installation, Development Environment and Configuration 💻
+
+Topics:
+
+- MongoDB Community Server installation.
+- MongoDB Atlas introduction.
+- Local development environment.
+- MongoDB Shell.
+- MongoDB Compass.
+- MongoDB drivers.
+- Configuration files.
+- Server startup.
+- Connection strings.
+- Authentication configuration.
+- Database connection verification.
+- Development environment troubleshooting.
+- Version inspection.
+- Local lab preparation.
+
+### Module 02 — Database, Collection, Document and Administration Implementation 🗄️
+
+Topics:
+
+- Database creation.
+- Database selection.
+- Collection creation.
+- Collection management.
+- Document insertion.
+- BSON document inspection.
+- Collection validation.
+- Collection statistics.
+- Database statistics.
+- Collection deletion.
+- Database deletion.
+- Index administration.
+- Database users.
+- Roles.
+- Basic administration.
+- Naming conventions.
+- Administrative commands.
+
+### Module 03 — CRUD, Query Operators and Data Manipulation Engineering 🔍
+
+Topics:
+
+- Insert operations.
+- Find operations.
+- Update operations.
+- Delete operations.
+- Query filters.
+- Comparison operators.
+- Logical operators.
+- Array queries.
+- Embedded-document queries.
+- Projection.
+- Sorting.
+- Pagination.
+- Update operators.
+- Upsert.
+- Bulk writes.
+- Atomic update patterns.
+- Error handling.
+- Parameterised application queries.
+- Data validation.
+
+### Module 04 — Aggregation Pipelines, Application Integration and Transaction Engineering 🔄
+
+Topics:
+
+- Aggregation framework.
+- Pipeline stages.
+- `$match`.
+- `$project`.
+- `$group`.
+- `$sort`.
+- `$limit`.
+- `$skip`.
+- `$unwind`.
+- `$lookup`.
+- `$set`.
+- `$replaceRoot`.
+- `$facet`.
+- Aggregation expressions.
+- Python integration.
+- JavaScript and TypeScript integration.
+- Application architecture.
+- Connection lifecycle.
+- Session management.
+- Transactions.
+- Transaction retries.
+- Error handling.
+- Application testing.
+
+### Module 05 — Testing, Performance, Backup, Recovery and Deployment Capstone 🚀
+
+Topics:
+
+- Database testing.
+- Integration testing.
+- Query testing.
+- Index testing.
+- Performance testing.
+- Query profiling.
+- Backup.
+- Restore.
+- Export and import.
+- Deployment.
+- Environment configuration.
+- Security verification.
+- Application monitoring.
+- Failure testing.
+- Production readiness.
+- DHritii MongoDB integration capstone.
+
+---
+
+## L3 — ENGINEER ⚙️
+
+### Module 01 — MongoDB Internals, WiredTiger and Storage Diagnostics 🔬
+
+Topics:
+
+- Internal server architecture.
+- Storage-engine investigation.
+- WiredTiger internals.
+- B-tree behaviour.
+- Cache diagnostics.
+- Compression investigation.
+- Journal diagnostics.
+- Checkpoint behaviour.
+- Storage statistics.
+- Memory investigation.
+- Disk utilisation.
+- Storage-engine metrics.
+- Diagnostic commands.
+
+### Module 02 — Advanced Query Performance and Index Engineering 📈
+
+Topics:
+
+- Query planner investigation.
+- Execution statistics.
+- Index selection.
+- Compound-index ordering.
+- Index selectivity.
+- Multikey index behaviour.
+- Covered queries.
+- Query-plan analysis.
+- Aggregation performance.
+- Sorting and memory.
+- Index maintenance.
+- Slow-query analysis.
+- Query optimisation.
+- Performance regression investigation.
+
+### Module 03 — Transaction, Concurrency and Locking Failure Engineering 🔐
+
+Topics:
+
+- Transaction internals.
+- Read and write concerns.
+- Read preferences.
+- Transaction isolation behaviour.
+- Locking.
+- Concurrency control.
+- Write conflicts.
+- Transaction retries.
+- Deadlock-related investigation.
+- Long-running transactions.
+- Session management.
+- Atomicity boundaries.
+- Consistency investigation.
+- Failure reproduction.
+
+### Module 04 — Replication, Sharding and Distributed-System Diagnostics 🌐
+
+Topics:
+
+- Replica-set architecture.
+- Primary and secondary members.
+- Elections.
+- Oplog.
+- Replication lag.
+- Read preferences.
+- Write concerns.
+- Sharding architecture.
+- Shard keys.
+- Chunks.
+- Balancing.
+- Routing.
+- `mongos`.
+- Config servers.
+- Distributed query behaviour.
+- Failure investigation.
+
+### Module 05 — Production Troubleshooting, Root-Cause Analysis and Engineering Capstone 🧰
+
+Topics:
+
+- Production incident classification.
+- Server failures.
+- Connection problems.
+- Memory pressure.
+- Disk pressure.
+- Slow queries.
+- Index failures.
+- Replication problems.
+- Sharding problems.
+- Transaction failures.
+- Diagnostic logs.
+- Root-cause analysis.
+- Incident reports.
+- Reliability testing.
+- Engineering capstone.
+
+---
+
+## L4 — EVALUATE 📊
+
+### Module 01 — Database Workload Analysis and Requirements Engineering 🎯
+
+Topics:
+
+- Database workload classification.
+- OLTP.
+- OLAP.
+- Read-heavy workloads.
+- Write-heavy workloads.
+- Mixed workloads.
+- Document-oriented workloads.
+- Data access patterns.
+- Latency requirements.
+- Throughput.
+- Consistency requirements.
+- Availability.
+- Scalability.
+- Data volume.
+- Growth projections.
+- Functional and non-functional requirements.
+
+### Module 02 — MongoDB vs Relational and NoSQL Database Architecture ⚖️
+
+Topics:
+
+- MongoDB vs PostgreSQL.
+- MongoDB vs MySQL.
+- MongoDB vs SQLite.
+- MongoDB vs Cassandra.
+- MongoDB vs Redis.
+- MongoDB vs Elasticsearch.
+- Document vs relational architecture.
+- Flexible vs predefined schemas.
+- Embedding vs normalisation.
+- Transaction trade-offs.
+- Replication comparisons.
+- Distributed architecture.
+- Data consistency.
+- Technology selection.
+
+### Module 03 — Benchmark Engineering, Performance and Scalability Evaluation 🏎️
+
+Topics:
+
+- Benchmark design.
+- Dataset design.
+- Workload generation.
+- Read/write ratios.
+- Latency percentiles.
+- Throughput.
+- CPU utilisation.
+- Memory consumption.
+- Disk I/O.
+- Index overhead.
+- Aggregation benchmarks.
+- Replication performance.
+- Sharding performance.
+- Bottleneck identification.
+- Benchmark reproducibility.
+- Performance reporting.
+
+### Module 04 — Reliability, Consistency, Security and Cost Evaluation 🛡️
+
+Topics:
+
+- Reliability analysis.
+- Availability.
+- Durability.
+- Consistency models.
+- Read concern.
+- Write concern.
+- Replication guarantees.
+- Failure domains.
+- Security evaluation.
+- Encryption.
+- Authentication.
+- Authorisation.
+- Operational complexity.
+- Infrastructure cost.
+- Maintenance cost.
+- Total Cost of Ownership.
+- Risk assessment.
+
+### Module 05 — Database Selection, Architecture Decision Records and Evaluation Capstone 🏗️
+
+Topics:
+
+- Requirements-driven database selection.
+- Weighted decision matrices.
+- Hard constraints.
+- Sensitivity analysis.
+- Polyglot persistence.
+- Data ownership.
+- Service boundaries.
+- Data distribution.
+- Migration strategies.
+- Failure-mode analysis.
+- Architecture diagrams.
+- Architecture Decision Records.
+- DHritii database architecture evaluation.
+- Final comparative capstone.
+
+---
+
+## L5 — OPERATE 🛡️
+
+### Module 01 — Production Deployment, Infrastructure and Operational Architecture 🚀
+
+Topics:
+
+- Production deployment architecture.
+- MongoDB installation planning.
+- Replica-set deployment.
+- Sharded-cluster deployment.
+- Infrastructure sizing.
+- Resource allocation.
+- Configuration management.
+- Network architecture.
+- Connection management.
+- Deployment automation.
+- Rolling maintenance.
+- Version upgrades.
+- Operational readiness.
+
+### Module 02 — Security Hardening, Authentication and Data Protection 🔐
+
+Topics:
+
+- Authentication.
+- Role-Based Access Control.
+- Users and roles.
+- Least privilege.
+- Network security.
+- TLS.
+- Encryption at rest.
+- Encryption in transit.
+- Key management.
+- Auditing.
+- Secret management.
+- Security configuration.
+- Vulnerability management.
+- Security incident response.
+
+### Module 03 — Backup, Recovery, Disaster Recovery and Business Continuity 💾
+
+Topics:
+
+- Logical backups.
+- Physical backups.
+- `mongodump`.
+- `mongorestore`.
+- Filesystem snapshots.
+- Replica-set backup considerations.
+- Point-in-time recovery.
+- Oplog-based recovery.
+- Recovery procedures.
+- RPO.
+- RTO.
+- Backup verification.
+- Disaster recovery.
+- Business continuity.
+- Restore testing.
+
+### Module 04 — Monitoring, Observability, Capacity Planning and Performance Operations 📡
+
+Topics:
+
+- Monitoring architecture.
+- Server metrics.
+- Database metrics.
+- Query metrics.
+- Connection metrics.
+- Replication metrics.
+- Sharding metrics.
+- Memory monitoring.
+- Disk monitoring.
+- CPU monitoring.
+- Alerting.
+- Capacity planning.
+- Performance baselines.
+- Log analysis.
+- Operational dashboards.
+- Maintenance planning.
+
+### Module 05 — Incident Response, Reliability Automation and Production Operations Capstone 🧯
+
+Topics:
+
+- Incident management.
+- Alert investigation.
+- Service degradation.
+- Replication incidents.
+- Sharding incidents.
+- Database recovery.
+- Performance incidents.
+- Security incidents.
+- Operational runbooks.
+- Automated maintenance.
+- Backup automation.
+- Monitoring automation.
+- Postmortems.
+- Reliability engineering.
+- Production operations capstone.
+
+---
+
+## L6 — INNOVATE 🧬
+
+### Module 01 — MongoDB Server Source-Code Architecture and Research Exploration 🔬
+
+Topics:
+
+- MongoDB source-code organisation.
+- C++ foundations.
+- Server architecture.
+- Query execution internals.
+- Storage-engine integration.
+- WiredTiger integration.
+- Replication internals.
+- Sharding internals.
+- Source-code navigation.
+- Build-system exploration.
+- Debug builds.
+- Source-level tracing.
+- Technical research notebooks.
+
+### Module 02 — Bug Reproduction, Regression Testing and Defect Investigation 🐛
+
+Topics:
+
+- Defect classification.
+- Reproduction methodology.
+- Minimal reproducible examples.
+- Server logs.
+- Stack traces.
+- Debugging.
+- Regression testing.
+- Unit tests.
+- Integration tests.
+- Concurrency testing.
+- Failure testing.
+- Memory diagnostics.
+- Root-cause analysis.
+- Defect reports.
+- Responsible disclosure.
+
+### Module 03 — Performance Research, Benchmarking and Experimental Engineering 🏎️
+
+Topics:
+
+- Performance research.
+- Query execution experiments.
+- Index experiments.
+- Storage-engine experiments.
+- WiredTiger investigation.
+- Cache experiments.
+- Transaction benchmarks.
+- Replication benchmarks.
+- Sharding experiments.
+- Benchmark methodology.
+- Statistical analysis.
+- Performance regression.
+- Experimental reproducibility.
+- Research reporting.
+
+### Module 04 — Open-Source Contribution, Code Review and Engineering Collaboration 🤝
+
+Topics:
+
+- MongoDB open-source ecosystem.
+- Repository exploration.
+- Contribution guidelines.
+- Issue investigation.
+- Patch preparation.
+- Code review.
+- Test requirements.
+- Documentation contributions.
+- Engineering communication.
+- Maintainer collaboration.
+- Contribution workflow.
+- Technical portfolio.
+- Responsible security practices.
+
+### Module 05 — Independent Database Research and MongoDB Innovation Capstone 🚀
+
+Topics:
+
+- Independent research.
+- Research problem selection.
+- Hypothesis formulation.
+- Experimental methodology.
+- Source-code investigation.
+- Defect research.
+- Performance analysis.
+- Developer tooling.
+- Research prototypes.
+- Engineering innovation.
+- Technical documentation.
+- Final research presentation.
+- MongoDB innovation capstone.
+
+---
+
+# 8. Practical Project Architecture 🛠️
+
+We will not learn MongoDB only through isolated commands.
+
+We will use practical projects to connect concepts with engineering problems.
+
+## Project A — Student Management System 🎓
+
+Features:
 
 - Student profiles.
-- Course information.
-- Learning progress.
-- Course reviews.
-- Video metadata.
-- Notifications.
-- Payment records.
+- Course enrolments.
+- Academic records.
+- Search.
+- Filtering.
+- Data validation.
 
-A junior engineer suggests:
+## Project B — Learning Management System 📚
 
-> Let's put everything into one giant MongoDB document per student.
+Features:
 
-Would that be a good design?
+- Courses.
+- Lessons.
+- Quizzes.
+- Progress.
+- Certificates.
+- Activity history.
+- Aggregation-based analytics.
 
-Not necessarily.
+## Project C — DHritii Companion OS Database Integration 🤖
 
-Let's investigate.
+Investigate MongoDB for selected application domains.
 
-| Data | Potential modelling consideration |
-|---|---|
-| Student profile | Bounded profile document |
-| Course information | Separate course documents |
-| Learning progress | Model around user/course access patterns |
-| Reviews | Separate documents if numerous and independently queried |
-| Video metadata | Document model may fit well |
-| Notifications | Separate records with lifecycle and retention policies |
-| Payments | Strong transaction and audit requirements |
+Potential areas:
 
-A professional engineer does not force every data domain into one document.
+- Flexible learning content.
+- Activity events.
+- User-facing document structures.
+- Metadata.
+- Content management.
 
-They identify:
+Database selection will be based on actual workload and consistency requirements.
 
-1. Entity ownership.
-2. Data relationships.
-3. Read patterns.
-4. Write patterns.
-5. Growth expectations.
-6. Consistency requirements.
-7. Security requirements.
+MongoDB will not automatically replace PostgreSQL or SQLite in the DHritii architecture.
 
-Then they design the schema.
+## Project D — MongoDB Engineering Diagnostics Toolkit 🔬
+
+Features:
+
+- Query-plan inspection.
+- Index analysis.
+- Collection statistics.
+- Performance measurements.
+- Diagnostic reports.
+- Research experiments.
 
 ---
 
-# 22. AKTU and GATE Preparation 🎓
+# 9. Practical Engineering Methodology 🧠
 
-## Important Short Questions
+Every module should follow a consistent learning cycle.
 
-1. Define MongoDB.
-2. What is a document database?
-3. Define BSON.
-4. Differentiate JSON and BSON.
-5. What is a collection?
-6. What is a document?
-7. Explain flexible schema.
-8. What is an embedded document?
-9. What is referencing?
-10. Explain ObjectId.
-11. What is a MongoDB database?
-12. What is a MongoDB driver?
-13. What is `mongod`?
-14. What is `mongosh`?
-15. Define replica set.
-16. What is sharding?
-17. Explain the role of WiredTiger.
-18. Differentiate relational and document databases.
-
-## Long-Answer Questions
-
-1. Explain MongoDB architecture with a labelled diagram.
-2. Explain the document model with examples.
-3. Discuss embedding and referencing with suitable examples.
-4. Compare JSON and BSON.
-5. Explain MongoDB deployment architectures.
-6. Discuss MongoDB's advantages and limitations.
-7. Compare MongoDB with PostgreSQL and SQLite.
-8. Explain MongoDB's application ecosystem.
-
-## GATE-Level Conceptual Thinking
-
-Consider the following document:
-
-```json
-{
-  "_id": 101,
-  "name": "Aman",
-  "courses": [
-    {
-      "id": "C01",
-      "name": "DBMS"
-    },
-    {
-      "id": "C02",
-      "name": "OS"
-    }
-  ]
-}
+```text
+          UNDERSTAND
+               |
+               v
+           VISUALISE
+               |
+               v
+          IMPLEMENT
+               |
+               v
+            TEST
+               |
+               v
+           DEBUG
+               |
+               v
+          OPTIMISE
+               |
+               v
+           EVALUATE
+               |
+               v
+           DOCUMENT
+               |
+               v
+           MASTER
 ```
 
-Answer:
-
-1. How many top-level fields are present?
-2. Which field contains an array?
-3. How many documents are nested inside the array?
-4. Is the `courses` field a separate collection?
-5. What is the difference between embedding this information and referencing another collection?
-
-**Answers:** 🧠
-
-1. Three top-level fields.
-2. `courses`.
-3. Two embedded documents.
-4. No, it is an array inside the current document.
-5. Embedding stores related data within the parent document; referencing stores identifiers that point to separately stored data.
+You should be able to explain a concept, implement it, test it and investigate what happens when it fails.
 
 ---
 
-# 23. Module 01 Mastery Checklist 🏆
+# 10. Learning and Assessment Standards 🎯
 
-Before moving to Module 02, verify that you can explain these concepts without copying notes.
+Every module should include the following components.
 
-### Database Foundations
+| Component | Purpose |
+|---|---|
+| Concept foundations | Build intuitive understanding |
+| Technical explanation | Understand implementation details |
+| Visual architecture | Understand relationships |
+| Real-world examples | Connect concepts with industry |
+| Code demonstrations | Apply concepts |
+| Practical laboratories | Build experience |
+| Debugging exercises | Investigate failures |
+| AKTU questions | Academic preparation |
+| GATE questions | Competitive preparation |
+| Coding challenges | Develop problem-solving |
+| Engineering assignments | Apply knowledge independently |
+| Mastery checklist | Verify competency |
 
-- [ ] Difference between data and information.
-- [ ] Purpose of a DBMS.
-- [ ] Major database families.
-- [ ] Relational vs document database.
+Reading alone does not establish mastery.
 
-### MongoDB Fundamentals
-
-- [ ] MongoDB definition.
-- [ ] Database, collection and document hierarchy.
-- [ ] Flexible document model.
-- [ ] Schema validation.
-- [ ] Nested documents.
-- [ ] Arrays.
-
-### Data Modelling
-
-- [ ] Embedding.
-- [ ] Referencing.
-- [ ] Advantages and disadvantages of both.
-- [ ] Document growth considerations.
-- [ ] Application access patterns.
-
-### Architecture
-
-- [ ] MongoDB driver.
-- [ ] `mongod`.
-- [ ] Query processing.
-- [ ] Query planner.
-- [ ] Storage engine.
-- [ ] WiredTiger basics.
-
-### Ecosystem
-
-- [ ] mongosh.
-- [ ] MongoDB Compass.
-- [ ] MongoDB Atlas.
-- [ ] MongoDB drivers.
-- [ ] MongoDB Database Tools.
-
-### Deployment
-
-- [ ] Standalone deployment.
-- [ ] Replica set.
-- [ ] Primary and secondary.
-- [ ] Sharded cluster.
-- [ ] `mongos`.
-- [ ] Config servers.
+Practical evidence is required.
 
 ---
 
-# 24. Knowledge Bridge — What Comes Next? 🌉
+# 11. Important MongoDB Engineering Principles ⚠️
 
-We have understood the basic MongoDB world.
+Keep these principles in mind throughout the roadmap.
 
-But one major question remains:
+### 1. Flexible Schema Does Not Mean No Schema
 
-**How should we design documents and relationships for real applications?** 🤔
+MongoDB allows flexible document structures, but applications still need deliberate data modelling and validation.
 
-For example:
+### 2. Embedding Is Not Always Better
 
-- Should an address be embedded?
-- Should comments be embedded?
-- Should a user reference multiple courses?
-- How do we model one-to-many relationships?
-- What happens when an array grows too large?
-- How do we avoid unnecessary duplication?
-- How do we design a scalable document schema?
+Embedding can simplify reads, but excessive document growth and update patterns can make it unsuitable.
 
-These questions lead us to Module 02.
+### 3. Indexes Have Costs
 
-## Next Module
+Indexes can improve selected reads but consume storage and add write-maintenance overhead.
 
-**MongoDB L1 — Module 02: NoSQL Theory, Document Data Modelling and Database Design** 🧩
+### 4. Replication Is Not the Same as Sharding
 
-We will explore:
+Replication maintains copies of data across replica-set members.
 
-- NoSQL database theory.
-- CAP theorem.
-- Consistency and availability concepts.
-- Document modelling principles.
-- Entity relationships.
-- Embedding and referencing in depth.
-- One-to-one, one-to-many and many-to-many modelling.
-- Schema design patterns.
-- Data duplication and consistency.
-- Unbounded document growth.
-- Real-world application schema design.
-- DHritii Companion OS modelling exercises.
+Sharding distributes data across multiple shards.
+
+### 5. Distributed Transactions Have Costs
+
+Transactions provide useful guarantees but should be designed around workload and operational requirements.
+
+### 6. NoSQL Does Not Mean No Consistency
+
+MongoDB supports configurable consistency-related behaviour through mechanisms such as read concern and write concern.
+
+### 7. MongoDB Is Not a Universal Replacement
+
+Database selection should follow requirements, access patterns, operational constraints and measurable evidence.
 
 ---
 
-# 🎉 MODULE 01 COMPLETE
+# 12. Academic and Professional Integration 🎓
 
-You have now established the conceptual foundation of MongoDB.
+The MongoDB roadmap will connect database engineering with broader CSE subjects.
 
-Remember this architecture:
+| CSE Subject | MongoDB Connection |
+|---|---|
+| Data Structures | Trees, indexing, document structures |
+| DBMS | Data models, transactions, indexing |
+| Operating Systems | Memory, storage, concurrency |
+| Computer Networks | Distributed database communication |
+| Computer Organisation | Storage and memory hierarchy |
+| Algorithms | Query execution and optimisation |
+| Software Engineering | Testing, architecture and maintenance |
+| Distributed Systems | Replication, sharding and consistency |
+| Computer Security | Authentication and encryption |
 
-\[
-Database \rightarrow Collection \rightarrow Document
-\]
+This helps connect university-level concepts with practical database engineering.
 
-And remember the central design principle:
+---
 
-**A good MongoDB schema represents the way an application accesses and manages its data.** 🧠
+# 13. Professional Competency Targets 🏆
 
-Don't just learn MongoDB syntax.
+At the end of MongoDB L6, the target is to demonstrate:
 
-Understand why the database is designed this way, how its components cooperate and where its architectural trade-offs appear.
+- Understanding of document database architecture.
+- Ability to design document-oriented data models.
+- Ability to build MongoDB-backed applications.
+- Ability to investigate query performance.
+- Ability to diagnose database problems.
+- Understanding of distributed MongoDB architecture.
+- Ability to evaluate database choices.
+- Ability to operate secure deployments.
+- Ability to investigate source code.
+- Ability to conduct reproducible research.
+- Ability to collaborate on open-source engineering work.
 
-That's how we train an engineer. 😎🔥
+These are learning targets, not guaranteed employment outcomes.
+
+---
+
+# 14. Recommended Official Learning Resources 📚
+
+Use official resources alongside the learning modules.
+
+- [MongoDB Official Documentation](https://www.mongodb.com/docs/)
+- [MongoDB Server Manual](https://www.mongodb.com/docs/manual/)
+- [MongoDB University](https://learn.mongodb.com/)
+- [MongoDB Developer Center](https://www.mongodb.com/developer/)
+- [MongoDB GitHub Organisation](https://github.com/mongodb)
+- [MongoDB Source Code](https://github.com/mongodb/mongo)
+
+Version-sensitive behaviour should always be verified against the relevant server documentation.
+
+---
+
+# 15. Repository Structure 📁
+
+Recommended structure:
+
+```text
+SUBJECTS/
+|
++-- 04-database-management-systems/
+    |
+    +-- 01-tier-a-deep-engineering/
+        |
+        +-- 03-mongodb/
+            |
+            +-- README.md
+            |
+            +-- 01-understand/
+            |   |
+            |   +-- README.md
+            |   +-- 01-database-foundations-architecture-and-ecosystem.md
+            |   +-- 02-nosql-theory-document-data-modelling-and-database-design.md
+            |   +-- 03-bson-data-types-mql-and-query-semantics.md
+            |   +-- 04-query-processing-indexing-and-query-planner.md
+            |   +-- 05-storage-engine-wiredtiger-transactions-and-concurrency.md
+            |
+            +-- 02-implement/
+            |   |
+            |   +-- README.md
+            |   +-- 01-installation-development-environment-and-configuration.md
+            |   +-- 02-database-collection-document-and-administration.md
+            |   +-- 03-crud-query-operators-and-data-manipulation.md
+            |   +-- 04-aggregation-application-integration-and-transactions.md
+            |   +-- 05-testing-performance-backup-recovery-and-deployment.md
+            |
+            +-- 03-engineer/
+            |   |
+            |   +-- README.md
+            |   +-- 01-internals-wiredtiger-and-storage-diagnostics.md
+            |   +-- 02-query-performance-and-index-engineering.md
+            |   +-- 03-transaction-concurrency-and-locking-failure-engineering.md
+            |   +-- 04-replication-sharding-and-distributed-diagnostics.md
+            |   +-- 05-production-troubleshooting-and-engineering-capstone.md
+            |
+            +-- 04-evaluate/
+            |   |
+            |   +-- README.md
+            |   +-- 01-workload-analysis-and-requirements-engineering.md
+            |   +-- 02-mongodb-vs-relational-and-nosql-architectures.md
+            |   +-- 03-benchmark-performance-and-scalability-evaluation.md
+            |   +-- 04-reliability-consistency-security-and-cost-evaluation.md
+            |   +-- 05-database-selection-and-architecture-decision-records.md
+            |
+            +-- 05-operate/
+            |   |
+            |   +-- README.md
+            |   +-- 01-production-deployment-and-operational-architecture.md
+            |   +-- 02-security-hardening-and-data-protection.md
+            |   +-- 03-backup-recovery-and-disaster-recovery.md
+            |   +-- 04-monitoring-observability-and-capacity-planning.md
+            |   +-- 05-incident-response-and-production-operations-capstone.md
+            |
+            +-- 06-innovate/
+                |
+                +-- README.md
+                +-- 01-source-code-architecture-and-research-exploration.md
+                +-- 02-bug-reproduction-and-regression-testing.md
+                +-- 03-performance-research-and-benchmarking.md
+                +-- 04-open-source-contribution-and-code-review.md
+                +-- 05-independent-research-and-innovation-capstone.md
+```
+
+---
+
+# 16. Final Completion Criteria 🏁
+
+MongoDB L1–L6 learning material will be considered complete when all 30 module documents have been delivered.
+
+Practical mastery will require separate evidence.
+
+### L1 Evidence
+
+- Explain document architecture.
+- Explain BSON.
+- Design appropriate documents.
+- Understand query and storage foundations.
+
+### L2 Evidence
+
+- Build working applications.
+- Implement CRUD.
+- Implement aggregation.
+- Integrate drivers.
+- Test and deploy.
+
+### L3 Evidence
+
+- Diagnose query problems.
+- Investigate concurrency.
+- Analyse replication.
+- Produce root-cause reports.
+
+### L4 Evidence
+
+- Compare database technologies.
+- Benchmark workloads.
+- Produce architecture decisions.
+
+### L5 Evidence
+
+- Deploy and secure MongoDB.
+- Verify backups.
+- Monitor operations.
+- Perform recovery exercises.
+
+### L6 Evidence
+
+- Investigate source code.
+- Reproduce a defect or performance issue.
+- Build a research tool.
+- Produce reproducible findings.
+- Demonstrate meaningful engineering collaboration.
+
+---
+
+# 17. The MongoDB Engineering Mission 🚀
+
+```text
+                 MONGODB
+                    |
+                    v
+              L1 — UNDERSTAND
+                    |
+                    v
+              L2 — IMPLEMENT
+                    |
+                    v
+               L3 — ENGINEER
+                    |
+                    v
+               L4 — EVALUATE
+                    |
+                    v
+                L5 — OPERATE
+                    |
+                    v
+               L6 — INNOVATE
+                    |
+                    v
+          DATABASE ENGINEERING
+               COMPETENCY
+                    |
+                    v
+            PROFESSIONAL GROWTH
+```
+
+**Our mission is not to memorise MongoDB commands; it is to develop the ability to understand, build, investigate, evaluate and improve database systems.** 🧠
+
+Let's make every module a real engineering learning experience. 🥹
+
+# 🍃 MONGODB — MASTER ROADMAP ESTABLISHED
+
+**6 Mastery Levels × 5 Modules = 30 Comprehensive Modules** 🎯
+
+**Next document:** MongoDB L1 — Module 01: Database Foundations, Document Model, MongoDB Architecture and Ecosystem. 🚀
