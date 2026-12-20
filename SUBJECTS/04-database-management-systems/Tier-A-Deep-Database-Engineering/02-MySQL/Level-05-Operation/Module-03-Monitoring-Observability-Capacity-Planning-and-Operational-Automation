@@ -1,0 +1,2513 @@
+# MySQL L5 — Operate 🏭
+# Module 03 — Monitoring, Observability, Capacity Planning and Operational Automation 📡
+
+> 🎯 Tier: A — Deep Database Engineering  
+> 📚 Level: L5 — Operate  
+> 🗄️ Technology: MySQL  
+> 🧩 Module: 03 of 05  
+> 🏗️ Engineering Domain: Database Monitoring, Observability, Performance Intelligence, Capacity Planning and Automation  
+> 🚀 Mission: Learn how to observe database health, detect operational problems, understand performance behaviour, predict resource requirements and automate routine database operations.
+
+---
+
+# 1. Welcome to Database Observability Engineering 👀
+
+Imagine DHritii has launched its learning platform. 🎓
+
+Thousands of students are using it every day. ❤️
+
+The database is running, applications are connected and everything appears normal. 😎
+
+But internally, something is going wrong. 😵‍💫
+
+- CPU utilisation is increasing. 🔥
+- Disk space is decreasing. 💽
+- Query latency is rising. 🐌
+- Database connections are approaching their limit. 🔌
+- Replication is falling behind. 🔁
+- Backup jobs are taking longer. 💾
+
+The database has not crashed yet.
+
+But warning signs are already visible. 🚨
+
+How will you detect them?
+
+You cannot continuously stare at the terminal and hope something interesting happens. 😂
+
+You need a monitoring and observability system. 🧠
+
+## 1.1 The human-body analogy 🫀
+
+Think of MySQL as a human body. 🧍
+
+| Human body | Database equivalent |
+|---|---|
+| Heart rate | Transaction and activity metrics |
+| Body temperature | Resource pressure |
+| Blood pressure | System and workload pressure |
+| Breathing | Database activity |
+| Medical tests | Performance diagnostics |
+| Doctor's observations | Operational investigation |
+| Health records | Historical monitoring data |
+| Medical alarm | Monitoring alert |
+
+A doctor does not diagnose a patient using only one number. 🧠
+
+Similarly, a database engineer should not declare a database healthy merely because CPU usage is low. ⚠️
+
+Different signals must be examined together.
+
+```text
+                 MYSQL DATABASE
+                        |
+              +---------+---------+
+              |         |         |
+              v         v         v
+             CPU       MEMORY    STORAGE
+              |         |         |
+              +---------+---------+
+                        |
+                        v
+                   CONNECTIONS
+                        |
+                        v
+                  QUERY LATENCY
+                        |
+                        v
+                 DATABASE HEALTH
+```
+
+**Monitoring tells you what is happening. Observability helps you investigate why it is happening.** 🧠
+
+---
+
+# 2. What Is Monitoring? 📊
+
+Monitoring is the process of collecting and examining information about a system's behaviour and health. 👀
+
+For example, you may continuously collect:
+
+- CPU utilisation.
+- Memory consumption.
+- Disk usage.
+- Query latency.
+- Connection count.
+- Transaction activity.
+- Replication lag.
+- Error counts.
+
+This information helps you detect abnormal conditions. 🚨
+
+## 2.1 A simple monitoring example
+
+Suppose your MySQL server has the following illustrative observations:
+
+| Time | CPU utilisation |
+|---|---:|
+| 10:00 | 20% |
+| 10:05 | 25% |
+| 10:10 | 38% |
+| 10:15 | 62% |
+| 10:20 | 85% |
+
+You can observe that CPU utilisation is increasing. 📈
+
+But does this prove that a database problem exists?
+
+Not necessarily. ⚠️
+
+Perhaps a scheduled reporting job started.
+
+Perhaps the application received more traffic.
+
+Perhaps an inefficient query appeared.
+
+Monitoring identifies a signal; investigation determines its meaning. 🔍
+
+## 2.2 Monitoring lifecycle
+
+```text
+            MYSQL SERVER
+                 |
+                 v
+          COLLECT METRICS
+                 |
+                 v
+          STORE OBSERVATIONS
+                 |
+                 v
+           ANALYSE VALUES
+                 |
+                 v
+          DETECT ABNORMALITY
+                 |
+                 v
+             SEND ALERT
+                 |
+                 v
+          ENGINEER INVESTIGATES
+```
+
+## 2.3 Why monitoring is necessary
+
+Without monitoring:
+
+- Problems may remain unnoticed.
+- Disk space may run out unexpectedly.
+- Connections may become exhausted.
+- Query performance may degrade.
+- Replication failures may remain hidden.
+- Backup jobs may silently stop working.
+
+Monitoring reduces the time between a problem appearing and the engineering team detecting it. 🛡️
+
+---
+
+# 3. Monitoring vs Observability vs Profiling vs Benchmarking 🧠
+
+These terms are related, but they are not interchangeable. ⚠️
+
+## 3.1 Monitoring
+
+Monitoring answers:
+
+**Is the system behaving normally?**
+
+Example:
+
+The database has 90% CPU utilisation. 🔥
+
+## 3.2 Observability
+
+Observability concerns how well you can understand a system's internal state using the information it exposes. 🔍
+
+Example:
+
+CPU utilisation is high, so you investigate query activity, lock waits, execution plans and application traffic to understand the cause. 🧠
+
+## 3.3 Profiling
+
+Profiling examines where resources are being consumed. 📊
+
+Example:
+
+You identify which queries or execution operations are consuming the most time or resources. ⚙️
+
+## 3.4 Benchmarking
+
+Benchmarking measures system performance under a defined workload and test methodology. 🧪
+
+Example:
+
+You compare database throughput before and after an index change using a repeatable workload. 📈
+
+### Comparison table
+
+| Concept | Primary question |
+|---|---|
+| Monitoring | What is happening? |
+| Observability | Why is it happening? |
+| Profiling | Where are resources being consumed? |
+| Benchmarking | How does the system perform under a defined test? |
+
+### Visual memory trick 🧠
+
+```text
+MONITORING
+    |
+    v
+Something is wrong.
+    |
+    v
+OBSERVABILITY
+    |
+    v
+Why is it wrong?
+    |
+    v
+PROFILING
+    |
+    v
+Where is the cost?
+    |
+    v
+BENCHMARKING
+    |
+    v
+Did our improvement actually work?
+```
+
+---
+
+# 4. The Three Pillars of Observability 🔺
+
+Modern observability commonly uses three important categories of telemetry. 📡
+
+1. Metrics.
+2. Logs.
+3. Traces.
+
+Let's understand them using one real scenario. 🧠
+
+Imagine a student clicks the Submit Quiz button. 🎓
+
+The application sends a request to its backend, and the backend executes a MySQL transaction. 🔄
+
+Something goes wrong.
+
+How do we investigate?
+
+## 4.1 Metrics — Numerical health information 📊
+
+Metrics are numerical measurements collected over time. 📈
+
+Examples:
+
+- CPU utilisation.
+- Memory usage.
+- Query latency.
+- Active connections.
+- Transactions per second.
+- Disk utilisation.
+
+Illustrative metrics:
+
+```text
+CPU Usage:             75%
+Active Connections:    120
+Query Latency (p95):   250 ms
+Disk Usage:            68%
+Replication Lag:       3 seconds
+```
+
+These values are examples, not actual DHritii measurements. 📌
+
+Metrics help answer:
+
+- Is the workload increasing?
+- Is latency getting worse?
+- Are connections approaching capacity?
+- Is storage filling up?
+
+## 4.2 Logs — Records of events 📜
+
+Logs contain records of events occurring inside a system. 🧠
+
+Example:
+
+```text
+2026-12-20 10:20:15 ERROR
+Connection timeout occurred.
+
+2026-12-20 10:20:18 WARN
+Query execution exceeded expected duration.
+
+2026-12-20 10:20:21 ERROR
+Replica SQL applier stopped.
+```
+
+These are illustrative log messages. 📌
+
+Logs provide details that a simple metric may not contain. 🔍
+
+## 4.3 Traces — Following one request across components 🧵
+
+A trace helps follow a request as it travels through different components. 🌐
+
+Imagine:
+
+```text
+             STUDENT REQUEST
+                    |
+                    v
+                FRONTEND
+                    |
+                    v
+                 API
+                    |
+                    v
+             AUTHENTICATION
+                    |
+                    v
+              DATABASE QUERY
+                    |
+                    v
+                MYSQL
+```
+
+A distributed trace may help identify which component consumed time. ⏱️
+
+For example:
+
+| Component | Illustrative duration |
+|---|---:|
+| Authentication | 10 ms |
+| Backend processing | 15 ms |
+| Database operation | 180 ms |
+| Response processing | 5 ms |
+
+In this example, the database operation is the largest measured component. 🔍
+
+But trace instrumentation must be correctly integrated to obtain reliable timings. ⚠️
+
+## 4.4 Combining the three pillars
+
+```text
+                  REQUEST FAILURE
+                         |
+             +-----------+-----------+
+             |           |           |
+             v           v           v
+           METRICS      LOGS       TRACES
+             |           |           |
+             v           v           v
+        High latency   SQL error   Slow DB span
+             |           |           |
+             +-----------+-----------+
+                         |
+                         v
+                 ROOT-CAUSE ANALYSIS
+```
+
+No single pillar tells the complete story in every situation. 🧠
+
+Together, they provide stronger diagnostic evidence. 🛡️
+
+---
+
+# 5. Understanding Database Metrics 📊
+
+A metric is not just a random number displayed on a dashboard. 🧠
+
+It must have a defined meaning, unit, collection method and interpretation. 📐
+
+Let's examine the most important database metric categories.
+
+## 5.1 CPU metrics 🔥
+
+CPU metrics help reveal processing pressure. 🖥️
+
+Important measurements:
+
+- CPU utilisation.
+- User CPU time.
+- System CPU time.
+- CPU idle time.
+- CPU load.
+- CPU saturation.
+
+### Example
+
+Suppose CPU usage increases from 25% to 90%.
+
+Possible causes:
+
+1. More application requests.
+2. Expensive SQL queries.
+3. Large sorting operations.
+4. Heavy joins.
+5. Increased background work.
+6. Resource contention.
+
+Do not immediately increase CPU resources. ⚠️
+
+First investigate the workload.
+
+### Linux commands
+
+```bash
+top
+```
+
+```bash
+htop
+```
+
+```bash
+mpstat
+```
+
+`mpstat` is provided by the `sysstat` package on common Linux distributions. 🐧
+
+## 5.2 Memory metrics 🧠
+
+Memory metrics help identify memory pressure. ⚡
+
+Important measurements:
+
+- Total memory.
+- Available memory.
+- Used memory.
+- Swap usage.
+- MySQL process memory.
+- InnoDB Buffer Pool size.
+- Buffer Pool activity.
+
+Check memory:
+
+```bash
+free -h
+```
+
+Check processes:
+
+```bash
+ps aux --sort=-%mem | head
+```
+
+### Why memory pressure matters
+
+Suppose MySQL is configured with an excessively large Buffer Pool. 😵
+
+The operating system and other applications may not have enough memory.
+
+This can cause:
+
+- Increased memory pressure.
+- Swapping.
+- Reduced application performance.
+- Process termination under severe conditions.
+
+Memory configuration must consider the complete machine, not MySQL alone. ⚠️
+
+## 5.3 Storage metrics 💽
+
+Storage metrics help understand disk health and performance.
+
+Important measurements:
+
+- Used capacity.
+- Available capacity.
+- Read IOPS.
+- Write IOPS.
+- Read latency.
+- Write latency.
+- Throughput.
+- Queue depth.
+
+Inspect storage capacity:
+
+```bash
+df -h
+```
+
+Inspect directory usage:
+
+```bash
+du -sh /var/lib/mysql
+```
+
+Inspect block devices:
+
+```bash
+lsblk
+```
+
+Inspect storage activity:
+
+```bash
+iostat -xz 1
+```
+
+Again, `iostat` is commonly provided by `sysstat`. 🐧
+
+### Capacity vs performance
+
+These are different problems. ⚠️
+
+A disk may have plenty of free space but poor I/O performance.
+
+A disk may have excellent performance but almost no free space.
+
+Monitor both. 🧠
+
+## 5.4 Connection metrics 🔌
+
+MySQL uses client connections to communicate with applications and tools. 🌐
+
+Important measurements include:
+
+- Current connections.
+- Maximum connections.
+- Connection creation rate.
+- Connection errors.
+- Aborted connections.
+- Connection pool usage.
+
+Inspect:
+
+```sql
+SHOW GLOBAL STATUS LIKE 'Threads_connected';
+
+SHOW GLOBAL STATUS LIKE 'Threads_running';
+
+SHOW GLOBAL STATUS LIKE 'Max_used_connections';
+
+SHOW VARIABLES LIKE 'max_connections';
+```
+
+Understand the difference:
+
+| Variable | Meaning |
+|---|---|
+| `Threads_connected` | Current connected client threads |
+| `Threads_running` | Threads that are not sleeping |
+| `Max_used_connections` | Highest simultaneous connection count observed since relevant server status reset |
+| `max_connections` | Configured connection limit |
+
+A high connection count is not automatically a problem. ⚠️
+
+But a connection count approaching the configured limit deserves investigation. 🔍
+
+## 5.5 Query latency metrics ⏱️
+
+Latency is the time required for an operation to complete. 🧠
+
+Suppose a query takes:
+
+```text
+Query A = 10 ms
+Query B = 20 ms
+Query C = 500 ms
+Query D = 15 ms
+```
+
+Average latency:
+
+\[
+\frac{10+20+500+15}{4}=136.25\text{ ms}
+\]
+
+One slow query has strongly affected the average. 😵
+
+This is why production monitoring also uses percentiles.
+
+### Percentiles
+
+| Metric | Meaning |
+|---|---|
+| p50 | 50% of observations are at or below this value |
+| p90 | 90% are at or below this value |
+| p95 | 95% are at or below this value |
+| p99 | 99% are at or below this value |
+
+Example:
+
+```text
+p50 = 20 ms
+p95 = 120 ms
+p99 = 450 ms
+```
+
+These are illustrative values. 📌
+
+A p99 of 450 ms means the slowest 1% of observations are above that threshold, subject to the measurement population and percentile calculation. 🧠
+
+Percentiles help reveal slow-tail behaviour that averages may hide. 🔍
+
+## 5.6 Transaction metrics 🔄
+
+Transactions are essential to database correctness. ❤️
+
+Monitor:
+
+- Commit rate.
+- Rollback rate.
+- Transaction duration.
+- Active transactions.
+- Lock waits.
+- Deadlocks.
+
+A long-running transaction may retain old row versions and contribute to operational pressure. ⚠️
+
+## 5.7 Replication metrics 🔁
+
+Important replication indicators include:
+
+- Replica receiver status.
+- Replica applier status.
+- Replication errors.
+- Replication delay.
+- Retrieved transaction information.
+- Executed GTID information.
+
+Inspect:
+
+```sql
+SHOW REPLICA STATUS\G
+```
+
+Use the appropriate terminology for your installed MySQL version. ⚠️
+
+## 5.8 Backup metrics 💾
+
+Backups must also be monitored.
+
+Useful measurements include:
+
+- Last successful backup.
+- Backup duration.
+- Backup size.
+- Backup failure count.
+- Backup storage usage.
+- Last successful restore test.
+
+A database can appear healthy while its backup pipeline has been failing for days. 😨
+
+That is why backup monitoring is essential. 🛡️
+
+---
+
+# 6. MySQL Monitoring Interfaces 🔍
+
+MySQL exposes internal information through several interfaces.
+
+The most important include:
+
+1. Performance Schema.
+2. Information Schema.
+3. SHOW statements.
+4. Error logs.
+5. Slow query logs.
+6. InnoDB status information.
+
+Let's understand each one.
+
+## 6.1 Performance Schema
+
+Performance Schema is an instrumentation facility built into MySQL. 🧠
+
+It provides information about server execution and internal activity. 🔍
+
+It can help investigate:
+
+- SQL statements.
+- Wait events.
+- Locks.
+- Stages.
+- Connections.
+- Table activity.
+- Memory instrumentation.
+- Server performance behaviour.
+
+Think of Performance Schema as an internal observation system for MySQL. 👀
+
+### Check whether it is enabled
+
+```sql
+SHOW VARIABLES LIKE 'performance_schema';
+```
+
+### Inspect available statement events
+
+```sql
+SELECT *
+FROM performance_schema.events_statements_summary_by_digest
+LIMIT 5;
+```
+
+This table summarises statement activity by digest where instrumentation and collection are available. 📊
+
+### Important concepts
+
+| Concept | Meaning |
+|---|---|
+| Instrument | A component being measured |
+| Consumer | A destination or collection mechanism for instrumentation events |
+| Event | An observed operation or activity |
+| Summary table | Aggregated information about collected activity |
+| Digest | A normalised representation used to group similar SQL statements |
+
+Performance Schema instrumentation can have overhead, and not every instrument or consumer is necessarily enabled. ⚠️
+
+## 6.2 Information Schema
+
+Information Schema exposes metadata about databases and database objects. 📚
+
+Examples:
+
+- Tables.
+- Columns.
+- Indexes.
+- Constraints.
+- Table sizes.
+- Schema information.
+
+Inspect tables:
+
+```sql
+SELECT
+    TABLE_SCHEMA,
+    TABLE_NAME,
+    ENGINE
+FROM information_schema.tables
+WHERE TABLE_SCHEMA = 'dhritii_db';
+```
+
+Inspect indexes:
+
+```sql
+SELECT
+    TABLE_NAME,
+    INDEX_NAME,
+    COLUMN_NAME
+FROM information_schema.statistics
+WHERE TABLE_SCHEMA = 'dhritii_db';
+```
+
+Information Schema is useful for metadata inspection and operational reporting. 🔍
+
+## 6.3 SHOW statements
+
+MySQL provides many `SHOW` statements for operational inspection. 🛠️
+
+Examples:
+
+```sql
+SHOW GLOBAL STATUS;
+```
+
+```sql
+SHOW GLOBAL VARIABLES;
+```
+
+```sql
+SHOW PROCESSLIST;
+```
+
+```sql
+SHOW ENGINE INNODB STATUS;
+```
+
+These commands expose different aspects of the running server. 🧠
+
+## 6.4 Error log
+
+The error log records important server events. 📜
+
+It may contain information about:
+
+- Startup.
+- Shutdown.
+- Configuration problems.
+- Warnings.
+- Errors.
+- Recovery operations.
+- Certain replication and storage events.
+
+The location and logging destination depend on configuration and platform. ⚠️
+
+Inspect:
+
+```sql
+SHOW VARIABLES LIKE 'log_error';
+```
+
+## 6.5 Slow query log
+
+The slow query log records statements that meet configured slow-query logging criteria. 🐌
+
+Inspect:
+
+```sql
+SHOW VARIABLES LIKE 'slow_query_log';
+```
+
+Inspect threshold:
+
+```sql
+SHOW VARIABLES LIKE 'long_query_time';
+```
+
+Enable or configure the slow query log according to the environment's requirements. 🛠️
+
+A simplified configuration example:
+
+```ini
+[mysqld]
+slow_query_log=ON
+long_query_time=1
+```
+
+This example sets a one-second threshold. 📌
+
+The threshold should be chosen according to workload and service objectives, not copied blindly. ⚠️
+
+---
+
+# 7. SQL Monitoring and Database Health Investigation 🧪
+
+Now let's perform practical inspection.
+
+## 7.1 Inspect active sessions
+
+```sql
+SHOW FULL PROCESSLIST;
+```
+
+This helps identify active sessions and statements. 🔍
+
+Look for:
+
+- Long-running queries.
+- Waiting sessions.
+- Unexpected connections.
+- Locked operations.
+- Idle connections.
+
+A processlist snapshot is useful, but it is not a complete historical monitoring system. ⚠️
+
+## 7.2 Inspect global connection activity
+
+```sql
+SHOW GLOBAL STATUS LIKE 'Connections';
+
+SHOW GLOBAL STATUS LIKE 'Aborted_connects';
+
+SHOW GLOBAL STATUS LIKE 'Threads_connected';
+
+SHOW GLOBAL STATUS LIKE 'Threads_running';
+```
+
+These counters can help identify connection patterns. 📊
+
+For rates, collect values at multiple timestamps and calculate the difference over the elapsed interval. ⏱️
+
+For example:
+
+\[
+Connection\ Rate =
+\frac{C_2-C_1}{T_2-T_1}
+\]
+
+Where:
+
+- \(C_1\) is the first counter value.
+- \(C_2\) is the later counter value.
+- \(T_1\) and \(T_2\) are observation times.
+
+## 7.3 Inspect InnoDB health
+
+```sql
+SHOW ENGINE INNODB STATUS\G
+```
+
+This provides diagnostic information about InnoDB internals. 🧠
+
+Depending on the version and workload, it can reveal:
+
+- Transaction information.
+- Lock information.
+- Deadlock details.
+- Buffer Pool statistics.
+- I/O activity.
+- Semaphore information.
+
+It is a diagnostic snapshot, not a replacement for continuous monitoring. ⚠️
+
+## 7.4 Inspect table sizes
+
+```sql
+SELECT
+    TABLE_NAME,
+    TABLE_ROWS,
+    DATA_LENGTH,
+    INDEX_LENGTH
+FROM information_schema.tables
+WHERE TABLE_SCHEMA = 'dhritii_db'
+ORDER BY DATA_LENGTH DESC;
+```
+
+Important:
+
+For InnoDB, `TABLE_ROWS` may be an estimate rather than an exact count. ⚠️
+
+`DATA_LENGTH` and `INDEX_LENGTH` are useful metadata-based size estimates, but they do not necessarily represent exact filesystem consumption. 🧠
+
+---
+
+# 8. Building a Monitoring Architecture 🏗️
+
+Now we move beyond individual SQL commands.
+
+A professional monitoring system usually contains multiple components. 🧠
+
+## 8.1 Basic monitoring architecture
+
+```text
+                  MYSQL SERVER
+                       |
+              +--------+--------+
+              |                 |
+              v                 v
+           METRICS             LOGS
+              |                 |
+              +--------+--------+
+                       |
+                       v
+               COLLECTION SYSTEM
+                       |
+                       v
+                MONITORING STORE
+                       |
+              +--------+--------+
+              |                 |
+              v                 v
+           DASHBOARD           ALERT
+              |                 |
+              v                 v
+        ENGINEERING TEAM   INCIDENT RESPONSE
+```
+
+## 8.2 Monitoring system components
+
+| Component | Responsibility |
+|---|---|
+| Exporter / collector | Collects measurements |
+| Monitoring server | Receives and stores metrics |
+| Dashboard | Visualises information |
+| Alert manager | Evaluates and routes alerts |
+| Log system | Stores and searches logs |
+| Tracing system | Follows application requests |
+| Operator | Investigates and responds |
+
+## 8.3 Important monitoring tools
+
+### Prometheus
+
+Prometheus is a monitoring and time-series data platform. 📊
+
+It commonly collects metrics through configured scrape targets. 🔍
+
+### Grafana
+
+Grafana is commonly used to build dashboards and visualise monitoring data. 📈
+
+### Percona Monitoring and Management
+
+Percona Monitoring and Management is a database monitoring and management platform that supports relevant database observability workflows. 🛠️
+
+### OpenTelemetry
+
+OpenTelemetry provides standards and tooling for generating and handling telemetry such as metrics, logs and traces. 🧵
+
+### MySQL Performance Schema
+
+This is the native MySQL instrumentation facility that helps expose internal database activity. 🧠
+
+These tools solve different parts of the observability problem and may be combined. 🔗
+
+---
+
+# 9. Prometheus and Grafana — Understanding the Relationship 📊
+
+Let's use a simplified example.
+
+Imagine your MySQL server exposes metrics through a suitable exporter. 📡
+
+Prometheus collects those metrics. 🧠
+
+Grafana displays them as dashboards. 📈
+
+```text
+                 MYSQL SERVER
+                      |
+                      v
+               MYSQL EXPORTER
+                      |
+                      v
+                 PROMETHEUS
+                      |
+                      v
+                   GRAFANA
+                      |
+                      v
+                  DASHBOARD
+                      |
+                      v
+                DBA / SRE TEAM
+```
+
+The exporter is a bridge that exposes relevant database information in a format the monitoring system can collect. 🌉
+
+Prometheus stores time-series observations. 📊
+
+Grafana queries data sources and visualises information. 👀
+
+## 9.1 What is a time series?
+
+A time series is a sequence of measurements associated with timestamps. ⏱️
+
+Example:
+
+| Timestamp | CPU |
+|---|---:|
+| 10:00 | 20% |
+| 10:05 | 25% |
+| 10:10 | 38% |
+| 10:15 | 62% |
+| 10:20 | 85% |
+
+A time series lets you observe trends, spikes and changes over time. 📈
+
+## 9.2 Why historical data matters
+
+Suppose CPU usage is currently 80%.
+
+Is this normal? 🤔
+
+You need historical context.
+
+Perhaps normal usage during peak hours is 75%.
+
+Perhaps the usual value is 20%.
+
+Without historical data, interpreting the current measurement is difficult. 🧠
+
+---
+
+# 10. Database Dashboards — Visualising System Health 👀
+
+A dashboard should help engineers understand important system conditions quickly. 🎯
+
+It should not simply contain every metric available. ⚠️
+
+## 10.1 Essential dashboard sections
+
+### A. Server health
+
+- CPU.
+- Memory.
+- Storage.
+- Network.
+
+### B. MySQL health
+
+- Connections.
+- Running threads.
+- Transaction activity.
+- InnoDB status.
+- Error counts.
+
+### C. Query performance
+
+- Query latency.
+- Slow queries.
+- Rows examined.
+- Throughput.
+- Query errors.
+
+### D. Replication
+
+- Receiver status.
+- Applier status.
+- Lag.
+- Replication errors.
+
+### E. Backup health
+
+- Last backup.
+- Backup duration.
+- Backup size.
+- Last restore test.
+
+## 10.2 Conceptual dashboard
+
+```text
++------------------------------------------------+
+|             MYSQL HEALTH DASHBOARD             |
++------------------------------------------------+
+| CPU              MEMORY             DISK       |
+| 45%              62%                70%        |
+|                                                |
++------------------------------------------------+
+| CONNECTIONS       QUERY LATENCY     ERRORS     |
+| 120               85 ms             2          |
+|                                                |
++------------------------------------------------+
+| REPLICATION       BACKUP STATUS     STORAGE    |
+| Healthy           Successful        Normal     |
+|                                                |
++------------------------------------------------+
+| ALERTS                                         |
+| No critical alerts                             |
++------------------------------------------------+
+```
+
+All values above are illustrative. 📌
+
+## 10.3 Dashboard design principles
+
+1. Display important metrics first. 🎯
+2. Use clear units. 📐
+3. Show historical trends. 📈
+4. Avoid unnecessary information. 🧹
+5. Make critical failures visible. 🚨
+6. Provide useful drill-down views. 🔍
+7. Distinguish missing data from healthy data. ⚠️
+
+A missing metric does not mean the system is healthy. 🧠
+
+It may mean the monitoring pipeline itself has failed. 😵
+
+---
+
+# 11. Alerting — Teaching the System to Raise Its Hand 🚨
+
+Monitoring collects information. 📊
+
+Alerting notifies people or systems when defined conditions occur. 🔔
+
+Imagine your database is running normally.
+
+Suddenly, free disk space becomes dangerously low.
+
+Would you prefer:
+
+A. Discover it after MySQL stops writing? 😭
+
+B. Receive an alert while there is still time to respond? 😎
+
+Obviously, B. ❤️
+
+## 11.1 What is an alert?
+
+An alert is a notification generated when a defined monitoring condition is satisfied. 🚨
+
+Example:
+
+```text
+IF:
+Disk free space < Defined threshold
+
+THEN:
+Generate storage warning
+```
+
+## 11.2 Alert categories
+
+| Severity | Meaning |
+|---|---|
+| Informational | Useful operational information |
+| Warning | Condition needs attention |
+| Critical | Serious service or reliability risk |
+| Emergency | Immediate response required |
+
+These are example severity categories. 📌
+
+Organisations may use different naming and escalation systems. 🧠
+
+## 11.3 Useful database alerts
+
+Consider alerting for:
+
+- Database unavailable.
+- Connection exhaustion.
+- Disk capacity critically low.
+- Replication stopped.
+- Replication lag beyond objective.
+- Backup job failed.
+- Restore verification failed.
+- Unexpected error-rate increase.
+- Query latency degradation.
+- Excessive lock waits.
+- Repeated deadlocks.
+- Abnormal memory pressure.
+
+## 11.4 Alert thresholds
+
+A threshold defines a condition that may trigger an alert. 🎯
+
+For example:
+
+```text
+Warning:
+Disk usage > 80%
+
+Critical:
+Disk usage > 95%
+```
+
+These are illustrative thresholds, not universal production recommendations. ⚠️
+
+Actual thresholds should account for workload, storage growth, monitoring delay and recovery time. 🧠
+
+## 11.5 Alert fatigue
+
+Imagine your monitoring system sends 1,000 notifications every day. 😭
+
+Engineers may begin ignoring them.
+
+This is called alert fatigue. 🧠
+
+To reduce it:
+
+- Remove noisy alerts.
+- Group related notifications.
+- Use meaningful thresholds.
+- Avoid duplicate alerts.
+- Add clear response instructions.
+- Prioritise user-impacting conditions.
+
+A good alert tells the operator what happened, why it matters and what to investigate next. 🎯
+
+---
+
+# 12. SLI, SLO and SLA — Reliability Measurement ❤️‍🩹
+
+These terms are important in modern reliability engineering. 🧠
+
+## 12.1 SLI — Service Level Indicator
+
+An SLI is a measurement of service behaviour. 📊
+
+Example:
+
+The percentage of successful database-backed application requests. 🎯
+
+## 12.2 SLO — Service Level Objective
+
+An SLO is a target for an SLI over a defined measurement window. 🎯
+
+Example:
+
+A service may target 99.9% successful requests over a particular month. 📈
+
+This is an illustrative objective. 📌
+
+## 12.3 SLA — Service Level Agreement
+
+An SLA is an agreement that defines service commitments between parties. 📄
+
+It may include availability targets and consequences when contractual commitments are not met. 🏛️
+
+## 12.4 Comparison
+
+| Term | Meaning |
+|---|---|
+| SLI | What we measure |
+| SLO | What we target |
+| SLA | What we agree contractually |
+
+### Visualise the relationship
+
+```text
+                 SLA
+                  |
+                  v
+            SERVICE PROMISE
+                  |
+                  v
+                 SLO
+                  |
+                  v
+            TARGET VALUE
+                  |
+                  v
+                 SLI
+                  |
+                  v
+            ACTUAL MEASUREMENT
+```
+
+## 12.5 Error budget
+
+An error budget is the amount of unreliability allowed by a particular SLO over its measurement window. 🧠
+
+For a 99.9% availability target, the remaining 0.1% is the error budget. 📊
+
+The error budget helps teams balance reliability work and feature delivery. ⚖️
+
+---
+
+# 13. Capacity Planning — Preparing for Tomorrow's Workload 📦
+
+Now we enter another important engineering discipline. 🧠
+
+Imagine your learning platform currently has 1,000 users. 🎓
+
+Next year, it may have 50,000 users.
+
+Will your current database infrastructure be sufficient? 🤔
+
+You cannot answer that by guessing. ⚠️
+
+You need capacity planning. 📈
+
+## 13.1 What is capacity planning?
+
+Capacity planning estimates the resources required to support current and future workloads. 🏗️
+
+It considers:
+
+- CPU.
+- Memory.
+- Storage.
+- Network.
+- Connections.
+- I/O.
+- Database growth.
+- Query workload.
+- Replication.
+- Backup storage.
+
+## 13.2 Capacity planning lifecycle
+
+```text
+              CURRENT SYSTEM
+                    |
+                    v
+             MEASURE USAGE
+                    |
+                    v
+            ANALYSE WORKLOAD
+                    |
+                    v
+           IDENTIFY GROWTH RATE
+                    |
+                    v
+             FORECAST DEMAND
+                    |
+                    v
+          IDENTIFY FUTURE LIMITS
+                    |
+                    v
+             PLAN CAPACITY
+                    |
+                    v
+             VERIFY RESULTS
+```
+
+## 13.3 Why capacity planning matters
+
+Without capacity planning:
+
+- Storage may run out.
+- Connections may become exhausted.
+- CPU may become saturated.
+- Memory may become insufficient.
+- Backups may take too long.
+- Replication may fall behind.
+
+Capacity planning is proactive engineering. 🛡️
+
+---
+
+# 14. CPU Capacity Planning 🔥
+
+Suppose your database uses more CPU as application traffic increases. 📈
+
+You must understand how workload growth affects CPU demand. 🧠
+
+Important observations:
+
+- Average CPU utilisation.
+- Peak CPU utilisation.
+- Per-core utilisation.
+- CPU load.
+- Query execution cost.
+- Background processing.
+
+### Example
+
+Illustrative observations:
+
+| Active users | CPU utilisation |
+|---|---:|
+| 100 | 15% |
+| 250 | 28% |
+| 500 | 45% |
+| 750 | 68% |
+| 1,000 | 88% |
+
+This example shows increasing resource demand, but it is not a universal user-to-CPU relationship. ⚠️
+
+User count alone is not a reliable capacity model.
+
+Actual demand depends on:
+
+- Requests per user.
+- Query complexity.
+- Cache behaviour.
+- Concurrency.
+- Application design.
+- Data size.
+- Background jobs.
+
+## 14.1 CPU saturation
+
+CPU saturation occurs when the workload demands more processing capacity than the available CPU resources can efficiently provide. 🔥
+
+Possible symptoms:
+
+- Increased query latency.
+- Longer scheduling delays.
+- Higher queueing.
+- Reduced throughput under additional load.
+
+Do not confuse high CPU utilisation with CPU saturation in every case. ⚠️
+
+The surrounding workload and latency behaviour matter. 🧠
+
+---
+
+# 15. Memory Capacity Planning 🧠
+
+Memory is particularly important for MySQL. ⚡
+
+The InnoDB Buffer Pool stores frequently accessed database pages. 💾
+
+But MySQL also needs memory for:
+
+- Connection-related allocations.
+- Sort operations.
+- Joins.
+- Temporary work.
+- Internal buffers.
+- Other server operations.
+
+The operating system also needs memory. 🖥️
+
+## 15.1 Simplified memory model
+
+```text
+             SYSTEM RAM
+                 |
+      +----------+----------+
+      |                     |
+      v                     v
+  MYSQL MEMORY          OPERATING SYSTEM
+      |                     |
+      +----------+----------+
+                 |
+                 v
+           AVAILABLE RAM
+```
+
+## 15.2 Memory planning principles
+
+1. Measure actual memory usage. 📊
+2. Inspect Buffer Pool configuration. 🔍
+3. Understand per-connection memory behaviour. 🧠
+4. Monitor swap activity. 👀
+5. Reserve memory for the operating system. 🐧
+6. Avoid blindly increasing buffer sizes. ⚠️
+
+---
+
+# 16. Storage Capacity Forecasting 💽
+
+Database storage grows over time. 📈
+
+You must understand its growth rate.
+
+## 16.1 Basic growth calculation
+
+Suppose your database occupies 20 GB today.
+
+It grows by 2 GB every month.
+
+After six months:
+
+\[
+Future\ Size = Current\ Size + Monthly\ Growth \times Months
+\]
+
+\[
+=20+(2\times6)
+\]
+
+\[
+=32\text{ GB}
+\]
+
+This is a simple linear projection. 📐
+
+Real growth may not be linear, so forecasts must be revised using actual observations. ⚠️
+
+## 16.2 Growth categories
+
+Track:
+
+- Table data.
+- Indexes.
+- Binary logs.
+- Redo logs.
+- Temporary storage.
+- Backups.
+- Replication-related storage.
+
+## 16.3 Example storage forecast
+
+| Month | Illustrative database size |
+|---|---:|
+| Month 1 | 20 GB |
+| Month 2 | 22 GB |
+| Month 3 | 24 GB |
+| Month 4 | 26 GB |
+| Month 5 | 28 GB |
+| Month 6 | 30 GB |
+
+This is an illustrative forecast. 📌
+
+Do not confuse the database's logical size with total infrastructure storage requirements. ⚠️
+
+---
+
+# 17. Connection Capacity Planning 🔌
+
+Connections are an important resource. 🧠
+
+Imagine 1,000 requests arrive at the application.
+
+If the backend opens a new database connection for every request without effective pooling, the database may experience unnecessary connection pressure. 😵
+
+Connection pooling can help control this behaviour. ⚙️
+
+## 17.1 Basic connection model
+
+```text
+             APPLICATION REQUESTS
+                      |
+                      v
+                CONNECTION POOL
+                      |
+           +----------+----------+
+           |          |          |
+           v          v          v
+         CONN 1     CONN 2     CONN 3
+           |          |          |
+           +----------+----------+
+                      |
+                      v
+                 MYSQL SERVER
+```
+
+## 17.2 Little's Law
+
+Little's Law is a useful relationship for understanding queues and systems. 🧠
+
+\[
+L=\lambda W
+\]
+
+Where:
+
+- \(L\) = average number of items in the system.
+- \(\lambda\) = average arrival rate.
+- \(W\) = average time spent in the system.
+
+Example:
+
+Suppose an application receives 20 requests per second.
+
+Average time in the system is 0.5 seconds.
+
+\[
+L=20\times0.5
+\]
+
+\[
+L=10
+\]
+
+The average number of requests in the system is 10 under these assumptions. 📊
+
+This is not automatically the correct MySQL connection-pool size. ⚠️
+
+Requests may not all use the database simultaneously, and workload variability and service-time distributions matter. 🧠
+
+---
+
+# 18. Scaling Strategies — What Happens When Capacity Is Insufficient? 📈
+
+When resources become insufficient, several strategies are available. 🏗️
+
+## 18.1 Vertical scaling
+
+Vertical scaling means increasing resources on an existing server. 🖥️
+
+Examples:
+
+- More CPU.
+- More RAM.
+- Faster storage.
+- Higher I/O capacity.
+
+```text
+BEFORE
++-------------+
+| MYSQL       |
+| 4 CPU       |
+| 8 GB RAM    |
++-------------+
+
+AFTER
++-------------+
+| MYSQL       |
+| 8 CPU       |
+| 32 GB RAM   |
++-------------+
+```
+
+Advantages:
+
+- Often simpler than distributed scaling.
+- May require fewer architectural changes.
+
+Limitations:
+
+- Hardware has limits.
+- Larger instances can be expensive.
+- A single server may remain a failure domain.
+
+## 18.2 Horizontal scaling
+
+Horizontal scaling means distributing workload across multiple machines. 🌐
+
+Examples include:
+
+- Replicas for selected read workloads.
+- Sharding.
+- Distributed database architectures.
+
+```text
+             APPLICATION
+                  |
+        +---------+---------+
+        |         |         |
+        v         v         v
+      NODE A    NODE B    NODE C
+```
+
+Advantages:
+
+- Can distribute workload.
+- Can increase capacity.
+- May improve fault isolation.
+
+Limitations:
+
+- More operational complexity.
+- Network communication costs.
+- Data consistency challenges.
+- Rebalancing complexity.
+
+## 18.3 Scale the bottleneck, not the entire system
+
+Imagine your database is slow because one query scans millions of rows.
+
+Would adding more database servers automatically fix that query? 🤔
+
+Not necessarily. ⚠️
+
+First understand the bottleneck.
+
+It may be:
+
+- Query design.
+- Missing indexes.
+- CPU.
+- Storage.
+- Lock contention.
+- Network.
+- Connection handling.
+
+Good capacity planning starts with evidence. 🧠
+
+---
+
+# 19. Operational Automation — Let Computers Handle Repetitive Work 🤖
+
+Imagine checking disk usage manually every five minutes. 😭
+
+Imagine manually checking backup status every hour. 😵
+
+Imagine manually verifying service health all day. 💀
+
+That is not an efficient operational strategy. 😂
+
+Automation allows repetitive tasks to execute consistently. 🤖
+
+## 19.1 What is operational automation?
+
+Operational automation means using scripts and tools to perform defined infrastructure and database management tasks with limited manual intervention. ⚙️
+
+Examples:
+
+- Health checks.
+- Backup verification.
+- Monitoring collection.
+- Log rotation.
+- Capacity reporting.
+- Deployment validation.
+- Maintenance notifications.
+
+## 19.2 Automation architecture
+
+```text
+             SCHEDULE / TRIGGER
+                      |
+                      v
+               AUTOMATION SCRIPT
+                      |
+          +-----------+-----------+
+          |           |           |
+          v           v           v
+       MYSQL       FILESYSTEM    NETWORK
+          |           |           |
+          +-----------+-----------+
+                      |
+                      v
+                RESULT ANALYSIS
+                      |
+               +------+------+
+               |             |
+               v             v
+             SUCCESS       FAILURE
+               |             |
+               v             v
+            REPORT         ALERT
+```
+
+## 19.3 Automation safety principles
+
+Automation can make mistakes faster than humans. 😭
+
+Therefore:
+
+1. Validate inputs. 🔍
+2. Use least privilege. 🔐
+3. Handle errors. ⚠️
+4. Record execution results. 📝
+5. Avoid destructive defaults. 🛡️
+6. Make important tasks idempotent where possible. 🔄
+7. Test before production. 🧪
+
+---
+
+# 20. Bash Automation for MySQL Operations 🐧
+
+Let's begin with simple examples.
+
+## 20.1 Disk health script
+
+```bash
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+THRESHOLD=80
+
+USAGE=$(df -P / | awk 'NR==2 {gsub("%","",$5); print $5}')
+
+if [ "$USAGE" -ge "$THRESHOLD" ]; then
+    echo "WARNING: Root filesystem usage is ${USAGE}%"
+else
+    echo "Filesystem usage is ${USAGE}%"
+fi
+```
+
+### Explanation
+
+- `df` reports filesystem usage.
+- `awk` extracts the usage percentage.
+- `THRESHOLD` defines an example warning boundary.
+- The conditional checks whether usage has reached that boundary.
+
+This script checks the root filesystem. ⚠️
+
+For a MySQL deployment, monitor the filesystem that actually stores the database files and relevant logs. 🧠
+
+## 20.2 MySQL service health check
+
+```bash
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+if systemctl is-active --quiet mysql; then
+    echo "MySQL service is active"
+else
+    echo "WARNING: MySQL service is not active"
+    exit 1
+fi
+```
+
+On systems where the service is named `mysqld`, adjust the service identifier. ⚠️
+
+## 20.3 MySQL connectivity check
+
+```bash
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+if mysqladmin ping --silent; then
+    echo "MySQL is responding"
+else
+    echo "MySQL is not responding"
+    exit 1
+fi
+```
+
+This checks whether the server responds to the ping operation. 🔍
+
+It does not prove that every application query, account or database is functioning correctly. ⚠️
+
+---
+
+# 21. Python Automation for Database Health 🐍
+
+Python is useful for building richer operational scripts. 🚀
+
+For example, you can create a script that checks database connectivity and records the result. 📊
+
+Install a suitable MySQL connector in your Python environment.
+
+One common option is:
+
+```bash
+pip install mysql-connector-python
+```
+
+Example:
+
+```python
+import os
+import mysql.connector
+from mysql.connector import Error
+
+config = {
+    "host": os.environ["DB_HOST"],
+    "user": os.environ["DB_USER"],
+    "password": os.environ["DB_PASSWORD"],
+    "database": os.environ["DB_NAME"],
+    "connection_timeout": 5,
+}
+
+try:
+    connection = mysql.connector.connect(**config)
+
+    if connection.is_connected():
+        cursor = connection.cursor()
+        cursor.execute("SELECT 1")
+
+        result = cursor.fetchone()
+
+        print("Database health check:", result)
+
+        cursor.close()
+        connection.close()
+
+except Error as error:
+    print("Database health check failed:", error)
+    raise
+```
+
+## 21.1 What does this script do?
+
+1. Reads database configuration from environment variables. 🔐
+2. Connects to MySQL. 🌐
+3. Executes a simple query. 🧪
+4. Prints the result. 📊
+5. Closes resources. 🧹
+6. Reports connection or execution errors. 🚨
+
+This is a basic connectivity check, not a complete production health-check framework. ⚠️
+
+A mature implementation should also consider:
+
+- Credential provisioning.
+- Connection pooling.
+- Structured logging.
+- Timeouts.
+- Alert integration.
+- Secret-management controls.
+- Monitoring of the health-check process itself.
+
+---
+
+# 22. Scheduling Operational Tasks ⏰
+
+Many operational tasks must run repeatedly. 🔄
+
+Linux systems commonly use cron for scheduled tasks. 🐧
+
+Inspect your current user's crontab:
+
+```bash
+crontab -l
+```
+
+Edit it:
+
+```bash
+crontab -e
+```
+
+Example schedule:
+
+```cron
+*/5 * * * * /usr/local/bin/mysql-health-check.sh
+```
+
+This schedules the script every five minutes. ⏱️
+
+### Cron expression breakdown
+
+```text
+*/5 * * * *
+ |  | | | |
+ |  | | | +---- Day of week
+ |  | | +------ Month
+ |  | +-------- Day of month
+ |  +---------- Hour
+ +------------- Every five minutes
+```
+
+A production scheduled task should have:
+
+- Logging.
+- Failure handling.
+- Appropriate permissions.
+- Execution timeouts.
+- Alerting.
+- A defined owner.
+
+Do not schedule sensitive backup or maintenance operations without validating their operational consequences. ⚠️
+
+---
+
+# 23. Capacity Forecasting and Resource Reports 📈
+
+Now let's combine monitoring with capacity planning.
+
+Imagine your database storage is growing over time.
+
+You collect observations:
+
+| Month | Database size |
+|---|---:|
+| January | 20 GB |
+| February | 23 GB |
+| March | 25 GB |
+| April | 28 GB |
+
+The approximate average monthly growth is:
+
+\[
+Growth=\frac{28-20}{3}
+\]
+
+\[
+Growth\approx2.67\text{ GB/month}
+\]
+
+If this simplified trend continued, an initial estimate after six additional months would be:
+
+\[
+28+(2.67\times6)
+\]
+
+\[
+\approx44.02\text{ GB}
+\]
+
+This is a mathematical projection, not a guaranteed future size. 📌
+
+## 23.1 Why linear forecasts can fail
+
+Database growth may change because:
+
+- New features are introduced.
+- User activity increases.
+- Old records are deleted.
+- Retention policies change.
+- Indexes are added.
+- Data compression changes.
+- Binary log retention changes.
+
+Therefore, capacity forecasts should be updated using fresh measurements. 🧠
+
+## 23.2 Capacity planning report
+
+A useful report should include:
+
+```text
+DATABASE CAPACITY REPORT
+
+1. Observation Period
+2. Current Database Size
+3. Monthly Growth
+4. Index Growth
+5. Binary Log Growth
+6. Backup Storage Consumption
+7. CPU Utilisation
+8. Memory Utilisation
+9. Storage I/O
+10. Connection Utilisation
+11. Identified Bottlenecks
+12. Forecast
+13. Recommended Actions
+14. Risks and Assumptions
+```
+
+---
+
+# 24. Alerting and Incident Integration 🚨
+
+Monitoring becomes more useful when alerts connect to operational response procedures. 🧠
+
+Consider:
+
+```text
+            DISK SPACE ALERT
+                    |
+                    v
+              NOTIFICATION
+                    |
+                    v
+             ENGINEER RECEIVES
+                    |
+                    v
+              INVESTIGATES
+                    |
+                    v
+            IDENTIFIES CAUSE
+                    |
+                    v
+           SAFE REMEDIATION
+                    |
+                    v
+             VERIFY RECOVERY
+```
+
+## 24.1 Alerts should include context
+
+Bad alert:
+
+```text
+Disk problem!
+```
+
+Better alert:
+
+```text
+Severity: Critical
+
+Host: mysql-primary
+
+Filesystem: /var/lib/mysql
+
+Condition: Usage above configured threshold
+
+Observed value: 96%
+
+Action:
+Investigate database, binary log and filesystem growth.
+```
+
+The values above are illustrative. 📌
+
+## 24.2 Alert ownership
+
+Every important alert should have a clear owner or escalation path. 🧑‍💻
+
+An alert without an owner may remain unresolved. ⚠️
+
+---
+
+# 25. DHritii Engineering Project — Database Observability and Capacity Intelligence Platform 🚀
+
+Now we combine the entire module into a practical project.
+
+## 25.1 Project scenario
+
+DHritii operates a learning platform with a MySQL database. 🎓
+
+The engineering team wants to understand:
+
+- Whether the database is healthy.
+- Whether query latency is increasing.
+- Whether connections are approaching limits.
+- Whether replication is healthy.
+- Whether storage will run out.
+- Whether backups are executing successfully.
+
+Your task is to design a lightweight observability platform. 🧠
+
+## 25.2 Project architecture
+
+```text
+                  DHritii MYSQL
+                       |
+       +---------------+---------------+
+       |               |               |
+       v               v               v
+    METRICS           LOGS           STATUS
+       |               |               |
+       +---------------+---------------+
+                       |
+                       v
+                DATA COLLECTION
+                       |
+                       v
+                 MONITORING STORE
+                       |
+              +--------+--------+
+              |                 |
+              v                 v
+           DASHBOARD           ALERTS
+              |                 |
+              v                 v
+        ENGINEERING TEAM    INCIDENT FLOW
+              |
+              v
+       CAPACITY ANALYSIS
+              |
+              v
+       GROWTH FORECASTING
+```
+
+## 25.3 Project components
+
+### Component A — Database metrics collection
+
+Collect:
+
+- Connections.
+- Query activity.
+- Latency.
+- Error information.
+- InnoDB metrics.
+
+### Component B — Infrastructure monitoring
+
+Collect:
+
+- CPU.
+- RAM.
+- Storage.
+- Network.
+- Process status.
+
+### Component C — Monitoring dashboard
+
+Display:
+
+- Current health.
+- Historical trends.
+- Important warnings.
+- Replication information.
+- Backup information.
+
+### Component D — Alerting
+
+Create alerts for important operational conditions.
+
+### Component E — Capacity intelligence
+
+Analyse historical measurements and estimate future resource requirements.
+
+### Component F — Automation
+
+Build scripts for:
+
+- Connectivity checks.
+- Service checks.
+- Disk checks.
+- Backup-status checks.
+- Periodic reports.
+
+## 25.4 Project directory structure
+
+```text
+DHRITII_DATABASE_OBSERVABILITY/
+|
++-- README.md
+|
++-- architecture/
+|   |
+|   +-- observability-architecture.md
+|   +-- metrics-design.md
+|   +-- alerting-design.md
+|
++-- collection/
+|   |
+|   +-- mysql-metrics.md
+|   +-- system-metrics.md
+|   +-- logs.md
+|
++-- monitoring/
+|   |
+|   +-- dashboard-design.md
+|   +-- metric-definitions.md
+|   +-- alert-rules.md
+|
++-- automation/
+|   |
+|   +-- mysql-health-check.sh
+|   +-- disk-health-check.sh
+|   +-- mysql-health.py
+|
++-- capacity/
+|   |
+|   +-- storage-forecast.md
+|   +-- cpu-analysis.md
+|   +-- memory-analysis.md
+|   +-- connection-analysis.md
+|
++-- testing/
+|   |
+|   +-- test-plan.md
+|   +-- validation-report.md
+|
++-- reports/
+    |
+    +-- operational-health-report.md
+    +-- capacity-report.md
+    +-- incident-observations.md
+```
+
+---
+
+# 26. Practical Lab Roadmap 🧪
+
+Complete the following laboratories in order.
+
+| Lab | Activity | Main learning outcome |
+|---|---|---|
+| 01 | Inspect MySQL server status | Understand native monitoring |
+| 02 | Inspect Performance Schema | Explore internal instrumentation |
+| 03 | Investigate active connections | Understand connection activity |
+| 04 | Inspect slow query logging | Identify slow statements |
+| 05 | Inspect InnoDB status | Investigate engine behaviour |
+| 06 | Inspect Linux resources | Understand infrastructure health |
+| 07 | Collect historical metrics | Understand trends |
+| 08 | Design dashboard panels | Build operational visibility |
+| 09 | Define useful alert conditions | Detect abnormal behaviour |
+| 10 | Forecast storage growth | Perform capacity planning |
+| 11 | Build a health-check script | Automate routine checks |
+| 12 | Prepare an operational report | Communicate engineering findings |
+
+For your laptop, start with local MySQL and lightweight scripts. 🖥️
+
+Prometheus and Grafana can be introduced later when the basic monitoring concepts are clear. 🚀
+
+---
+
+# 27. Real Production Monitoring Mistakes 🚨
+
+| Mistake | Why it is dangerous |
+|---|---|
+| Monitoring only CPU | Other bottlenecks remain hidden |
+| Using only average latency | Slow-tail problems may be missed |
+| Ignoring disk capacity | Database may fail during writes |
+| Ignoring replication | Replica may become stale |
+| Monitoring without historical data | Trends become difficult to identify |
+| Too many alerts | Alert fatigue |
+| No alert owner | Problems remain unresolved |
+| Treating missing metrics as zero | Monitoring failures can look healthy |
+| Increasing resources without investigation | Money spent without fixing the bottleneck |
+| Collecting every metric unnecessarily | Storage and operational overhead |
+| Ignoring monitoring-system health | Blind spots may remain undetected |
+| Never testing automation | Scripts may fail during real incidents |
+
+---
+
+# 28. AKTU and GATE Preparation 🎓
+
+This module connects database engineering with several CSE subjects. 🧠
+
+## AKTU-style questions ✍️
+
+1. Define database monitoring and explain its importance.
+2. Differentiate monitoring and observability.
+3. Explain metrics, logs and traces.
+4. What is MySQL Performance Schema?
+5. Explain the purpose of the slow query log.
+6. What is database capacity planning?
+7. Explain CPU and memory monitoring.
+8. What is connection exhaustion?
+9. Differentiate SLI, SLO and SLA.
+10. Explain the importance of database alerting.
+11. What is operational automation?
+12. Explain the role of Prometheus and Grafana.
+
+## GATE-style conceptual questions 🧠
+
+### Q1
+
+A database has an average query latency of 20 ms, but its p99 latency is 800 ms.
+
+What does this suggest?
+
+**Answer:** A significant slow-tail latency problem may exist even though average latency is low.
+
+### Q2
+
+A database monitoring system reports no alerts, but its metrics collection has stopped.
+
+Can the database be declared healthy?
+
+**Answer:** No. Missing telemetry creates an observability gap; absence of alerts is not evidence of health.
+
+### Q3
+
+An application receives 40 requests per second, and the average time spent in the system is 0.25 seconds.
+
+Using Little's Law:
+
+\[
+L=\lambda W
+\]
+
+\[
+L=40\times0.25=10
+\]
+
+The average number of requests in the system is 10 under the stated assumptions.
+
+### Q4
+
+Why is a high CPU percentage not sufficient to prove that CPU is the cause of database latency?
+
+**Answer:** CPU may be high because of workload growth, background activity or another correlated condition. Additional investigation is needed to establish causality.
+
+### Q5
+
+Why should backup status be included in database monitoring?
+
+**Answer:** A database may be operational while its recovery capability is compromised by failed or invalid backups.
+
+---
+
+# 29. Module 03 Mastery Checklist 🏆
+
+## Conceptual understanding
+
+- [ ] Explain monitoring.
+- [ ] Explain observability.
+- [ ] Differentiate profiling and benchmarking.
+- [ ] Explain metrics, logs and traces.
+- [ ] Understand CPU metrics.
+- [ ] Understand memory metrics.
+- [ ] Understand storage metrics.
+- [ ] Understand connection metrics.
+- [ ] Understand query latency.
+- [ ] Explain latency percentiles.
+- [ ] Understand transaction metrics.
+- [ ] Understand replication monitoring.
+- [ ] Understand backup monitoring.
+- [ ] Explain Performance Schema.
+- [ ] Explain Information Schema.
+- [ ] Understand slow query logging.
+- [ ] Explain monitoring architecture.
+- [ ] Understand alerting.
+- [ ] Explain SLI, SLO and SLA.
+- [ ] Explain error budgets.
+- [ ] Understand capacity planning.
+- [ ] Explain vertical and horizontal scaling.
+- [ ] Understand Little's Law.
+- [ ] Explain operational automation.
+
+## Practical implementation
+
+- [ ] Inspect MySQL status.
+- [ ] Inspect Performance Schema.
+- [ ] Investigate slow queries.
+- [ ] Inspect active connections.
+- [ ] Inspect InnoDB status.
+- [ ] Monitor Linux resources.
+- [ ] Collect historical measurements.
+- [ ] Design a dashboard.
+- [ ] Define useful alerts.
+- [ ] Prepare a storage forecast.
+- [ ] Create a Bash health-check script.
+- [ ] Create a Python database check.
+- [ ] Prepare an operational report.
+
+## Engineering thinking
+
+- [ ] Interpret metrics in context.
+- [ ] Distinguish symptoms from root causes.
+- [ ] Identify bottlenecks.
+- [ ] Avoid alert fatigue.
+- [ ] Forecast future resource requirements.
+- [ ] Evaluate automation safety.
+- [ ] Explain monitoring limitations.
+- [ ] Present evidence-based operational recommendations.
+
+---
+
+# 30. Bridge to Module 04 — Incident Response and Reliability Management 🚨
+
+Now imagine your monitoring system detects:
+
+```text
+CRITICAL ALERT
+
+MySQL Primary:
+Connection exhaustion detected.
+
+Application:
+Requests timing out.
+
+Database:
+New connections failing.
+```
+
+What happens next? 🤔
+
+Who investigates?
+
+What evidence should be collected?
+
+Should you restart MySQL?
+
+Should you kill sessions?
+
+How do you restore service without making the situation worse? 😵‍💫
+
+These are the questions we will answer in the next module. 🧠
+
+## Next Module
+
+**MySQL L5 — Module 04: Production Incident Response, Performance Operations and Reliability Management**
+
+We will study:
+
+1. Incident management.
+2. Severity classification.
+3. Production troubleshooting.
+4. Connection exhaustion.
+5. CPU, memory and disk incidents.
+6. Query performance incidents.
+7. Locking and deadlock investigations.
+8. Replication failures.
+9. Root-cause analysis.
+10. Reliability engineering.
+11. SLI, SLO and error budgets in practice.
+12. Failure testing and operational improvement.
+
+---
+
+# Final Engineering Thought ❤️
+
+A beginner looks at a database and asks:
+
+"Is MySQL running?" 🤔
+
+A database engineer asks:
+
+"Are the queries executing efficiently?" 🧠
+
+A production reliability engineer asks:
+
+"What is changing, what is becoming unhealthy, why is it happening and how can I prevent a user-facing failure?" 🛡️
+
+**Monitoring gives you visibility, observability gives you investigative power, capacity planning prepares you for growth, and automation makes operational work repeatable.** 🚀
+
+That is the engineering mindset of MySQL L5 Module 03. 🏆
