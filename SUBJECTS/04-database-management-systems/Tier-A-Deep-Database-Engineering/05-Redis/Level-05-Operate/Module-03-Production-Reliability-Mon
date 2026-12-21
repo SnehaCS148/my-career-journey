@@ -1,0 +1,4111 @@
+# 🚀 REDIS LEVEL 05 — MODULE 03
+# PRODUCTION RELIABILITY, MONITORING & SCALING ENGINEERING
+
+### Production Operations · Observability · Metrics · Logging · Alerting · Reliability Engineering · Incident Management · Capacity Planning · Performance Tuning · Scaling · SRE Practices
+
+> 🧠 **MODULE MISSION:** Learn to operate Redis as a production infrastructure system: observe its internal behaviour, detect failures, investigate performance degradation, manage capacity, scale safely and continuously improve reliability.
+
+---
+
+# 🌍 00. WELCOME TO MODULE 03
+
+Imagine karo tum ek company mein Redis Infrastructure Engineer ho.
+
+Company ka application millions of requests process kar raha hai.
+
+Redis is being used for:
+
+- Application caching.
+- User sessions.
+- Rate limiting.
+- Real-time counters.
+- Background job coordination.
+- Application state.
+- Distributed application workflows.
+
+Everything seems fine.
+
+But suddenly...
+
+😨 API response time increases.
+
+😨 Redis memory usage reaches 95%.
+
+😨 CPU utilisation suddenly increases.
+
+😨 Some requests start timing out.
+
+😨 Replication lag increases.
+
+😨 Redis clients start disconnecting.
+
+😨 Application performance becomes inconsistent.
+
+Manager asks:
+
+**"What is happening inside our Redis infrastructure?"**
+
+Aur tumhare paas answer hona chahiye.
+
+Not:
+
+❌ "Maybe Redis is slow."
+
+But:
+
+✅ "Redis p99 latency increased from its normal baseline. Client connections increased significantly, and the primary node is approaching its configured memory limit. We are investigating command latency and network saturation."
+
+Difference samjhe? 😎
+
+Pehla guess hai.
+
+Doosra engineering observation hai.
+
+Isi transformation ka naam hai **Production Reliability Engineering**.
+
+## 00.1 Redis Operational Engineering Journey
+
+```text
+                  REDIS PRODUCTION
+                         |
+                         v
+                  OBSERVE SYSTEM
+                         |
+                         v
+                 COLLECT TELEMETRY
+                         |
+                         v
+                  DETECT ANOMALIES
+                         |
+                         v
+                INVESTIGATE CAUSES
+                         |
+                         v
+                 APPLY CORRECTIONS
+                         |
+                         v
+                  SCALE SAFELY
+                         |
+                         v
+               VALIDATE RELIABILITY
+                         |
+                         v
+                CONTINUOUS IMPROVEMENT
+```
+
+## 00.2 Level 05 — Complete Learning Context
+
+Redis Level 05 is named:
+
+# OPERATE ⚙️
+
+Its three modules:
+
+| Module | Name | Main Responsibility |
+|---|---|---|
+| M01 | Redis Administration & Infrastructure Engineering | Build, configure and administer infrastructure |
+| M02 | Security, Backup & Disaster Recovery Engineering | Protect data and prepare for recovery |
+| M03 | Production Reliability, Monitoring & Scaling Engineering | Observe, troubleshoot, optimise and scale production systems |
+
+Think of a hospital:
+
+🏥 M01 builds the hospital and prepares its infrastructure.
+
+🛡️ M02 protects patients' records and prepares emergency recovery.
+
+📊 M03 continuously monitors the hospital, detects problems and ensures it can handle increasing demand.
+
+---
+
+# 🗺️ 01. COMPLETE MODULE LEARNING MAP
+
+```text
+        PRODUCTION RELIABILITY ENGINEERING
+                       |
+       +---------------+---------------+
+       |               |               |
+       v               v               v
+   OBSERVABILITY    RELIABILITY       SCALING
+       |               |               |
+       v               v               v
+    Metrics         SLO / SLI        Capacity
+    Logging         Incidents        Vertical
+    Monitoring      RCA              Horizontal
+    Alerting        Availability     Cluster
+       |               |               |
+       +---------------+---------------+
+                       |
+                       v
+                PERFORMANCE
+                       |
+                       v
+                OPTIMISATION
+                       |
+                       v
+              PRODUCTION READINESS
+                       |
+                       v
+                  CAPSTONE
+```
+
+## Chapter Structure
+
+| Chapter | Topic | Main Objective |
+|---|---|---|
+| 01 | Production Reliability Foundations | Understand production reliability and SRE |
+| 02 | Redis Observability Architecture | Understand metrics, logs and traces |
+| 03 | Redis Monitoring & Metrics Engineering | Monitor Redis internals and application behaviour |
+| 04 | Alerting & Incident Detection | Detect and respond to operational problems |
+| 05 | Redis Performance Troubleshooting | Investigate latency, CPU, memory and network bottlenecks |
+| 06 | Reliability Engineering & SLO Management | Define and measure reliability objectives |
+| 07 | Capacity Planning & Resource Management | Predict resource requirements and prevent saturation |
+| 08 | Redis Scaling & High-Availability Operations | Scale Redis infrastructure safely |
+| 09 | Production Operations Automation & Chaos Engineering | Automate operational tasks and validate failure handling |
+| 10 | Production Intelligence & Reliability Capstone | Build an integrated reliability intelligence platform |
+
+---
+
+# 🧠 02. CHAPTER 01 — PRODUCTION RELIABILITY FOUNDATIONS
+
+## 🎯 Chapter Mission
+
+Understand what production reliability means, why production systems fail and how engineers design systems that remain dependable.
+
+## 2.1 Development Environment vs Production Environment
+
+Imagine tum ek small college project bana rahe ho.
+
+Five users application use karte hain.
+
+Everything works.
+
+Now imagine:
+
+100,000 users use that application simultaneously.
+
+Suddenly:
+
+- More requests.
+- More connections.
+- More memory consumption.
+- More CPU usage.
+- More network traffic.
+- More failure possibilities.
+
+A system that works locally is not automatically production-ready.
+
+### Development Environment
+
+Used for:
+
+- Coding.
+- Experimentation.
+- Debugging.
+- Feature development.
+- Testing.
+
+### Production Environment
+
+Used by real users and business applications.
+
+It requires:
+
+- Reliability.
+- Security.
+- Monitoring.
+- Performance.
+- Availability.
+- Operational procedures.
+- Recovery capabilities.
+
+```text
+          DEVELOPMENT
+               |
+               v
+        BUILD FEATURES
+               |
+               v
+          TEST SYSTEM
+               |
+               v
+        PRODUCTION READY?
+               |
+               v
+           DEPLOYMENT
+               |
+               v
+          PRODUCTION
+               |
+       +-------+-------+
+       |       |       |
+       v       v       v
+    MONITOR  OPERATE  IMPROVE
+```
+
+## 2.2 What Is Reliability?
+
+Reliability is the ability of a system to perform its intended function correctly over a specified period under defined conditions.
+
+Example:
+
+A Redis service should process requests correctly without unacceptable failures or performance degradation.
+
+Reliability includes:
+
+- Correctness.
+- Stability.
+- Fault tolerance.
+- Predictable performance.
+- Recovery capability.
+
+## 2.3 Availability vs Reliability
+
+These concepts are related but different.
+
+**Availability:** Is the service accessible when users need it?
+
+**Reliability:** Does the service perform its intended function correctly and consistently?
+
+Imagine Redis is responding to PING, but application requests are timing out because the system is overloaded.
+
+Redis may be technically reachable, but the application service is not behaving reliably.
+
+| Availability | Reliability |
+|---|---|
+| Service accessibility | Correct and dependable behaviour |
+| Focuses on being available | Focuses on dependable operation |
+| Often measured as uptime | Evaluated through failures and service objectives |
+
+## 2.4 Fault vs Error vs Failure
+
+Three important engineering terms.
+
+### Fault
+
+The underlying cause of a problem.
+
+Example: a network interface failure.
+
+### Error
+
+An incorrect internal state caused by a fault.
+
+Example: a client connection becomes unusable.
+
+### Failure
+
+The externally observable inability to provide the expected service.
+
+Example: application requests fail.
+
+```text
+            FAULT
+              |
+              v
+             ERROR
+              |
+              v
+            FAILURE
+              |
+              v
+        USER IMPACT
+```
+
+Not every fault becomes a service failure. Good system design attempts to contain faults.
+
+## 2.5 Reliability Is a System Property
+
+Redis alone does not determine the reliability of an application.
+
+Consider:
+
+```text
+             USER
+              |
+              v
+          FRONTEND
+              |
+              v
+          API SERVER
+              |
+       +------+------+
+       |             |
+       v             v
+    REDIS         DATABASE
+       |             |
+       +------+------+
+              |
+              v
+         APPLICATION
+```
+
+If the API server is broken, Redis being healthy does not make the application healthy.
+
+If Redis is healthy but the network between the API and Redis is broken, the application may still fail.
+
+Therefore:
+
+**Monitor the complete service path, not just the Redis process.**
+
+## 2.6 What Is SRE?
+
+SRE stands for Site Reliability Engineering.
+
+It applies engineering principles to operating reliable production services.
+
+SRE focuses on:
+
+- Reliability objectives.
+- Automation.
+- Monitoring.
+- Incident response.
+- Capacity planning.
+- Reducing repetitive manual work.
+- Learning from failures.
+
+Think of SRE as:
+
+```text
+       SOFTWARE ENGINEERING
+                +
+       SYSTEMS OPERATIONS
+                +
+       RELIABILITY SCIENCE
+                |
+                v
+               SRE
+```
+
+## 2.7 Toil
+
+Toil means repetitive operational work that can often be automated.
+
+Examples:
+
+- Manually checking Redis health every hour.
+- Manually collecting the same metrics.
+- Repeatedly generating identical reports.
+- Manually checking backup status.
+- Repeating routine maintenance commands.
+
+Not every manual task is toil.
+
+Engineering judgement, investigation and architectural decisions still require human involvement.
+
+## 2.8 Automation and Reliability
+
+Imagine checking 20 Redis instances manually.
+
+Every day.
+
+For months.
+
+😭 Congratulations, you have become a human monitoring script.
+
+Instead:
+
+```text
+          MANUAL OPERATIONS
+                 |
+                 v
+           IDENTIFY REPEAT
+                 |
+                 v
+          BUILD AUTOMATION
+                 |
+                 v
+          VALIDATE AUTOMATION
+                 |
+                 v
+          SCHEDULE EXECUTION
+                 |
+                 v
+          REVIEW EXCEPTIONS
+```
+
+Automation should include:
+
+- Error handling.
+- Logging.
+- Timeouts.
+- Safe retries.
+- Idempotency where appropriate.
+- Permissions.
+- Testing.
+
+## 2.9 Failure Domains
+
+A failure domain is the boundary within which one failure may affect multiple components.
+
+Examples:
+
+| Failure Domain | Example |
+|---|---|
+| Process | Redis process crash |
+| Container | Container termination |
+| Host | Server failure |
+| Network | Network partition |
+| Availability Zone | Zone outage |
+| Region | Regional infrastructure failure |
+
+A reliable architecture should avoid unnecessary dependence on a single failure domain.
+
+## 2.10 Operational Readiness
+
+Before deploying Redis into production, evaluate:
+
+- Authentication.
+- Network security.
+- Persistence.
+- Backup.
+- Recovery.
+- Monitoring.
+- Alerting.
+- Capacity.
+- Maintenance.
+- Incident response.
+
+## Practical Labs 🧪
+
+1. Identify development and production differences.
+2. Map an application service dependency graph.
+3. Identify Redis failure domains.
+4. Classify faults, errors and failures.
+5. Identify repetitive operational tasks.
+6. Create an automation opportunity list.
+7. Build a production readiness checklist.
+8. Document a Redis operational responsibility matrix.
+
+## Chapter Challenge 🧩
+
+A Redis service is running, but application users report that the website is slow.
+
+Explain why checking Redis PING alone is insufficient to establish application reliability.
+
+Identify at least five additional things you would investigate.
+
+---
+
+# 🔭 03. CHAPTER 02 — REDIS OBSERVABILITY ARCHITECTURE
+
+## 🎯 Chapter Mission
+
+Understand how engineers discover what is happening inside a running system.
+
+## 3.1 What Is Observability?
+
+Imagine tumhare paas ek car hai.
+
+You can see:
+
+- Speed.
+- Fuel.
+- Engine temperature.
+- Warning lights.
+
+These signals help you understand the vehicle's condition.
+
+A production system needs similar visibility.
+
+**Observability is the ability to understand a system's internal state by examining the information it produces.**
+
+For Redis, that information can include:
+
+- Metrics.
+- Logs.
+- Traces.
+- Events.
+- Configuration.
+- Application-level measurements.
+
+## 3.2 Monitoring vs Observability
+
+Monitoring answers questions such as:
+
+- Is CPU usage high?
+- Is Redis responding?
+- Is memory approaching its limit?
+
+Observability helps investigate less predictable questions:
+
+- Why did p99 latency suddenly increase?
+- Why are only some application requests slow?
+- Which command patterns correlate with memory growth?
+- Why did client timeouts increase after deployment?
+
+| Monitoring | Observability |
+|---|---|
+| Watches known conditions | Helps investigate unknown conditions |
+| Uses predefined signals | Combines multiple signals |
+| Detects symptoms | Helps investigate causes |
+| Dashboard and alerts | Metrics, logs, traces and context |
+
+Monitoring is an important part of observability.
+
+## 3.3 The Three Pillars
+
+```text
+                  OBSERVABILITY
+                        |
+          +-------------+-------------+
+          |             |             |
+          v             v             v
+        METRICS        LOGS         TRACES
+          |             |             |
+          v             v             v
+       NUMBERS       EVENTS        REQUEST PATH
+          |             |             |
+          +-------------+-------------+
+                        |
+                        v
+                 SYSTEM UNDERSTANDING
+```
+
+### A. Metrics
+
+Metrics are numerical measurements over time.
+
+Examples:
+
+- CPU usage.
+- Memory usage.
+- Commands processed per second.
+- Connected clients.
+- Keyspace hits.
+- Keyspace misses.
+
+### B. Logs
+
+Logs are records of events.
+
+Example:
+
+```text
+2026-12-21 10:15:00
+Redis connection timeout detected.
+```
+
+A log should provide useful context without exposing credentials or sensitive data.
+
+### C. Traces
+
+A distributed trace follows a request through multiple application components.
+
+Example:
+
+```text
+              USER REQUEST
+                    |
+                    v
+                API SERVER
+                    |
+                    v
+               REDIS CLIENT
+                    |
+                    v
+                  REDIS
+                    |
+                    v
+              API RESPONSE
+```
+
+Tracing helps determine where a request spent its time.
+
+Redis itself does not automatically provide a complete distributed trace for every application request. Instrumentation is generally needed in the application and relevant client libraries.
+
+## 3.4 Metrics, Logs and Traces Together
+
+Suppose API latency increases.
+
+Metrics show:
+
+```text
+API p99 latency: Increased
+Redis CPU: Normal
+Redis memory: Normal
+Client timeouts: Increased
+```
+
+Logs show connection timeout events.
+
+Traces show requests spending excessive time waiting for Redis responses.
+
+Now you have a better investigation path.
+
+One signal rarely tells the whole story.
+
+## 3.5 What Is Telemetry?
+
+Telemetry is information collected from a system and transmitted for monitoring or analysis.
+
+Examples:
+
+- Redis INFO metrics.
+- Application metrics.
+- System resource metrics.
+- Logs.
+- Trace spans.
+
+## 3.6 Observability Architecture
+
+```text
+                 REDIS SERVER
+                      |
+                      v
+              REDIS METRICS
+                      |
+                      v
+              EXPORTER / AGENT
+                      |
+                      v
+             METRICS COLLECTION
+                      |
+                      v
+              TIME-SERIES STORE
+                      |
+                      v
+               VISUALISATION
+                      |
+                      v
+                DASHBOARDS
+                      |
+                      v
+                  ALERTS
+```
+
+Logs and traces can follow separate collection pipelines.
+
+## 3.7 Pull vs Push Collection
+
+### Pull Model
+
+A monitoring system periodically requests metrics from an endpoint.
+
+```text
+      MONITORING SYSTEM
+              |
+          SCRAPE
+              |
+              v
+        METRICS EXPORTER
+```
+
+### Push Model
+
+An agent or application sends telemetry to a collection system.
+
+```text
+        REDIS / AGENT
+              |
+          SEND DATA
+              |
+              v
+       TELEMETRY COLLECTOR
+```
+
+Different observability components may use different collection models.
+
+## 3.8 Metric Labels and Dimensions
+
+A metric may contain labels.
+
+Example:
+
+```text
+redis_connected_clients{
+  instance="redis-primary",
+  environment="production"
+}
+```
+
+Labels help filter and group measurements.
+
+But avoid unlimited unique label values.
+
+For example, using every individual session ID as a metric label can create excessive cardinality.
+
+## 3.9 Cardinality
+
+Cardinality describes the number of distinct combinations of metric label values.
+
+High cardinality can increase:
+
+- Memory consumption.
+- Storage requirements.
+- Query costs.
+- Monitoring-system complexity.
+
+Use bounded labels such as:
+
+- Environment.
+- Instance role.
+- Region.
+- Service.
+- Cluster.
+
+Avoid sensitive or unbounded identifiers.
+
+## 3.10 Golden Signals
+
+Four commonly used service-monitoring signals:
+
+1. Latency.
+2. Traffic.
+3. Errors.
+4. Saturation.
+
+```text
+             GOLDEN SIGNALS
+                    |
+        +-----------+-----------+
+        |           |           |
+        v           v           v
+      LATENCY     TRAFFIC     ERRORS
+                    |
+                    v
+                SATURATION
+```
+
+### Latency
+
+How long requests take.
+
+### Traffic
+
+How much demand the service receives.
+
+### Errors
+
+How many requests fail.
+
+### Saturation
+
+How close the system is to its resource limits.
+
+## 3.11 Redis Observability Sources
+
+Redis provides useful information through:
+
+```redis
+INFO
+```
+
+Specific sections:
+
+```redis
+INFO server
+INFO clients
+INFO memory
+INFO persistence
+INFO stats
+INFO replication
+INFO cpu
+INFO commandstats
+INFO keyspace
+```
+
+Other useful commands:
+
+```redis
+SLOWLOG GET 20
+LATENCY LATEST
+LATENCY DOCTOR
+CLIENT LIST
+```
+
+Use these carefully in production.
+
+For example, `CLIENT LIST` may produce large output in environments with many connections.
+
+## 3.12 Observability Security
+
+Observability systems can expose sensitive infrastructure information.
+
+Protect:
+
+- Redis credentials.
+- Client metadata.
+- Internal hostnames.
+- Application identifiers.
+- Log contents.
+- Dashboard access.
+- Exporter endpoints.
+
+## Practical Labs 🧪
+
+1. Understand the three pillars.
+2. Collect Redis INFO output.
+3. Build a metrics collection script.
+4. Record Redis logs.
+5. Instrument a sample application.
+6. Understand distributed traces.
+7. Build a Redis service dependency map.
+8. Design a metrics label strategy.
+9. Identify high-cardinality risks.
+10. Create an observability architecture diagram.
+
+## Chapter Challenge 🧩
+
+Your Redis service reports high p99 latency.
+
+Design an observability investigation using:
+
+- Metrics.
+- Logs.
+- Application traces.
+
+Explain what each source could reveal.
+
+---
+
+# 📊 04. CHAPTER 03 — REDIS MONITORING & METRICS ENGINEERING
+
+## 🎯 Chapter Mission
+
+Learn to monitor Redis internals, collect meaningful metrics and interpret system behaviour.
+
+## 4.1 What Is a Metric?
+
+A metric is a numerical measurement that represents some aspect of a system.
+
+Example:
+
+```text
+redis_connected_clients = 120
+```
+
+This tells us the number of currently connected clients at the measurement point.
+
+Metrics become much more useful when collected over time.
+
+## 4.2 Metric Types
+
+Common metric types include:
+
+### Gauge
+
+A value that can increase or decrease.
+
+Examples:
+
+- Current memory usage.
+- Current connected clients.
+- Current replication lag.
+
+### Counter
+
+A value that generally increases over time.
+
+Examples:
+
+- Total processed commands.
+- Total rejected connections.
+- Total error events.
+
+Counters may reset when a process restarts.
+
+### Histogram
+
+Measures a distribution of observations in buckets.
+
+Examples:
+
+- Request latency.
+- Command execution duration.
+
+### Summary
+
+Represents statistical summaries of observed values in systems that support summary metrics.
+
+For many distributed monitoring systems, histograms are useful because their buckets can be aggregated across instances.
+
+## 4.3 Redis Memory Monitoring
+
+Redis memory is one of the most important operational areas.
+
+Inspect:
+
+```redis
+INFO memory
+```
+
+Important fields include:
+
+- `used_memory`
+- `used_memory_rss`
+- `used_memory_peak`
+- `maxmemory`
+- `mem_fragmentation_ratio`
+
+### used_memory
+
+Memory allocated by Redis according to its accounting.
+
+### used_memory_rss
+
+Resident memory reported by the operating system.
+
+### used_memory_peak
+
+Peak memory usage recorded by Redis.
+
+### maxmemory
+
+Configured memory limit, if one is set.
+
+### Memory Fragmentation
+
+Fragmentation can occur when memory allocation and deallocation leave unused or differently sized memory regions.
+
+A fragmentation ratio must be interpreted in context.
+
+Do not diagnose memory health using a single ratio alone.
+
+## 4.4 Memory Monitoring Example
+
+```text
+Redis Memory Overview
+
+used_memory:        2.1 GB
+used_memory_rss:    2.6 GB
+used_memory_peak:   2.8 GB
+maxmemory:          3.0 GB
+```
+
+These are illustrative values.
+
+The important question is not merely how much memory Redis uses.
+
+Ask:
+
+- Is memory increasing continuously?
+- Is usage approaching maxmemory?
+- Is RSS significantly different from logical usage?
+- Is the operating system under memory pressure?
+- Is eviction happening?
+- Is memory growth expected?
+
+## 4.5 CPU Monitoring
+
+Inspect:
+
+```redis
+INFO cpu
+```
+
+Redis also exposes process and system CPU information through supported INFO fields.
+
+Monitor operating-system CPU usage separately.
+
+High CPU can result from:
+
+- Expensive commands.
+- High request volume.
+- Large payload processing.
+- Persistence operations.
+- Lua scripts or functions.
+- Background activity.
+- Other processes sharing the host.
+
+## 4.6 Client Monitoring
+
+Inspect:
+
+```redis
+INFO clients
+```
+
+Important information includes:
+
+- Connected clients.
+- Blocked clients.
+- Client memory usage.
+- Client output-buffer information.
+
+Too many connections can create resource pressure.
+
+Use connection pooling and sensible client lifecycle management.
+
+## 4.7 Connection Monitoring
+
+Potential problems:
+
+- Connection leaks.
+- Excessive reconnection.
+- Connection storms.
+- Idle connections.
+- Connection-pool exhaustion.
+
+A healthy Redis process can still experience application-level connection problems.
+
+## 4.8 Throughput Monitoring
+
+Throughput measures the amount of work completed per unit of time.
+
+Examples:
+
+- Commands per second.
+- Application requests per second.
+- Successful operations per second.
+
+Redis INFO provides cumulative command statistics that can be sampled over time.
+
+For example:
+
+```text
+Sample A:
+total_commands_processed = 100000
+
+Sample B:
+total_commands_processed = 160000
+```
+
+If the samples are 10 seconds apart:
+
+```text
+Throughput =
+(160000 - 100000) / 10
+
+= 6000 commands per second
+```
+
+This is an approximate rate derived from the counter difference.
+
+## 4.9 Latency Monitoring
+
+Latency measures the time required to complete an operation.
+
+Understand:
+
+- Average latency.
+- Median latency.
+- p90.
+- p95.
+- p99.
+- Maximum latency.
+
+Example:
+
+```text
+Latency Distribution
+
+p50  = 1 ms
+p90  = 3 ms
+p95  = 5 ms
+p99  = 20 ms
+max  = 100 ms
+```
+
+Illustrative values.
+
+A low average does not guarantee that slow requests are absent.
+
+p99 tells us that the upper tail of request latency deserves attention.
+
+## 4.10 Redis Hit Ratio
+
+Caching workloads often track hit ratio.
+
+Formula:
+
+```text
+             Keyspace Hits
+Hit Ratio = --------------------------- × 100
+             Hits + Misses
+```
+
+Example:
+
+Hits = 9000
+
+Misses = 1000
+
+```text
+Hit Ratio = 9000 / 10000 × 100
+
+          = 90%
+```
+
+A high hit ratio can indicate effective caching, but it does not automatically prove that the cache is healthy or valuable.
+
+## 4.11 Eviction Monitoring
+
+Inspect memory and statistics information.
+
+Important concepts:
+
+- Evicted keys.
+- Expired keys.
+- Maxmemory.
+- Eviction policy.
+
+Eviction can be expected in a cache workload.
+
+But unexpected eviction growth may indicate:
+
+- Undersized memory.
+- Increased dataset size.
+- Incorrect TTL strategy.
+- Unexpected workload changes.
+
+## 4.12 Persistence Monitoring
+
+Inspect:
+
+```redis
+INFO persistence
+```
+
+Monitor:
+
+- Last RDB save status.
+- Background save status.
+- AOF status.
+- Rewrite activity.
+- Persistence errors.
+
+A persistence failure may not immediately make Redis unavailable, but it can weaken recovery guarantees.
+
+## 4.13 Replication Monitoring
+
+Inspect:
+
+```redis
+INFO replication
+```
+
+Monitor:
+
+- Role.
+- Connected replicas.
+- Replication state.
+- Replication offsets.
+- Replica lag indicators.
+
+A replica being connected does not prove that replication is perfectly current.
+
+## 4.14 Slow Commands
+
+Redis supports:
+
+```redis
+SLOWLOG GET 20
+```
+
+Slowlog records command execution that crosses the configured slowlog threshold.
+
+Important distinction:
+
+**Slowlog execution time is not the complete client-observed request latency.**
+
+Client latency may also include:
+
+- Network delay.
+- Queueing.
+- Connection acquisition.
+- Client processing.
+- Server scheduling.
+
+## 4.15 Monitoring Architecture
+
+```text
+              REDIS PRIMARY
+                    |
+              +-----+-----+
+              |           |
+              v           v
+           REDIS        SYSTEM
+           METRICS      METRICS
+              |           |
+              +-----+-----+
+                    |
+                    v
+              EXPORTER
+                    |
+                    v
+             METRICS STORE
+                    |
+                    v
+               DASHBOARD
+                    |
+                    v
+                ALERTS
+```
+
+## 4.16 Recommended Monitoring Categories
+
+| Category | Important Measurements |
+|---|---|
+| Availability | Redis health, connectivity |
+| Memory | Used memory, RSS, maxmemory |
+| CPU | Process and host CPU |
+| Clients | Connections, blocked clients |
+| Throughput | Commands per second |
+| Latency | p50, p95, p99 |
+| Cache | Hits, misses, evictions |
+| Persistence | RDB/AOF status |
+| Replication | Role, state, lag |
+| Network | Traffic, errors, retransmissions |
+| Storage | Disk capacity and I/O where relevant |
+
+## Practical Labs 🧪
+
+1. Collect INFO memory.
+2. Collect INFO clients.
+3. Collect INFO stats.
+4. Collect INFO replication.
+5. Calculate command throughput.
+6. Calculate cache hit ratio.
+7. Track memory growth.
+8. Track client connections.
+9. Inspect slowlog.
+10. Inspect latency events.
+11. Build a Redis metrics collector.
+12. Build a time-series dashboard.
+
+## Chapter Challenge 🧩
+
+A Redis instance has:
+
+- High memory usage.
+- Increasing evictions.
+- Falling cache hit ratio.
+- Stable CPU usage.
+
+Create a monitoring-based investigation plan.
+
+Explain which metrics you would compare and what possible causes you would investigate.
+
+---
+
+# 🚨 05. CHAPTER 04 — ALERTING & INCIDENT DETECTION
+
+## 🎯 Chapter Mission
+
+Learn to detect meaningful problems before they become major service incidents.
+
+## 5.1 What Is an Alert?
+
+An alert is a notification generated when a defined condition indicates that attention may be required.
+
+Example:
+
+```text
+Redis memory usage > 90%
+```
+
+But here's the problem.
+
+If you receive 100 alerts every hour, you may start ignoring all of them.
+
+This is called alert fatigue.
+
+We want meaningful alerts, not notification fireworks. 🎆😭
+
+## 5.2 Monitoring vs Alerting
+
+Monitoring observes system behaviour.
+
+Alerting notifies someone when a condition needs attention.
+
+```text
+             METRICS
+                |
+                v
+             MONITOR
+                |
+                v
+         EVALUATE CONDITION
+                |
+          +-----+-----+
+          |           |
+          v           v
+        NORMAL     ABNORMAL
+          |           |
+          v           v
+       CONTINUE      ALERT
+```
+
+## 5.3 Static Thresholds
+
+A static threshold uses a predefined value.
+
+Example:
+
+```text
+IF memory_usage > 90%
+
+THEN trigger alert
+```
+
+Simple and useful for some resource limits.
+
+But static thresholds can be misleading if the system has different normal operating patterns.
+
+## 5.4 Dynamic Thresholds
+
+Dynamic thresholds consider historical behaviour or statistical patterns.
+
+Example:
+
+If CPU normally stays around 30%, an increase to 85% may be unusual.
+
+Dynamic alerting requires careful design to avoid noisy or misleading alerts.
+
+## 5.5 Alert Severity
+
+A common severity model:
+
+| Severity | Meaning | Example |
+|---|---|---|
+| Critical | Immediate major impact | Production Redis unavailable |
+| High | Serious degradation | Sustained request failures |
+| Warning | Potential issue | Memory nearing threshold |
+| Info | Informational event | Planned maintenance |
+
+Severity should reflect user impact and operational urgency.
+
+## 5.6 Alert Conditions
+
+Useful Redis alerts may include:
+
+### Availability
+
+- Redis unreachable.
+- Health checks failing.
+
+### Memory
+
+- Memory approaching maxmemory.
+- Host memory pressure.
+- Unexpected eviction growth.
+
+### Performance
+
+- Elevated request latency.
+- Increased slow commands.
+- CPU saturation.
+
+### Clients
+
+- Connection count approaching limits.
+- Blocked clients increasing.
+- Repeated connection failures.
+
+### Persistence
+
+- Failed background save.
+- AOF write error.
+- Storage capacity issue.
+
+### Replication
+
+- Replica disconnected.
+- Replication lag above acceptable threshold.
+- Unexpected role change.
+
+## 5.7 Alert on Symptoms, Investigate Causes
+
+Example:
+
+```text
+SYMPTOM:
+Application p99 latency is high.
+
+POSSIBLE CAUSES:
+- Redis CPU saturation.
+- Network congestion.
+- Client connection pool exhaustion.
+- Expensive command.
+- Host resource contention.
+```
+
+The alert identifies the problem.
+
+Investigation identifies the cause.
+
+## 5.8 Alert Grouping
+
+Imagine 50 Redis instances become unreachable because a shared network component fails.
+
+You do not necessarily need 50 independent pages.
+
+Alert grouping can combine related notifications.
+
+## 5.9 Alert Deduplication
+
+Deduplication prevents repeated notifications for the same underlying condition.
+
+## 5.10 Alert Inhibition
+
+Alert inhibition suppresses lower-priority alerts when a more important related alert is already active.
+
+For example, if an entire Redis host is down, many dependent alerts may become redundant.
+
+## 5.11 Alert Lifecycle
+
+```text
+           CONDITION DETECTED
+                    |
+                    v
+                ALERT FIRED
+                    |
+                    v
+               NOTIFICATION
+                    |
+                    v
+                ACKNOWLEDGE
+                    |
+                    v
+                INVESTIGATE
+                    |
+                    v
+                MITIGATE
+                    |
+                    v
+                RESOLVED
+                    |
+                    v
+                REVIEW
+```
+
+## 5.12 Alert Routing
+
+Different alerts may go to different teams.
+
+Example:
+
+| Alert | Responsible Team |
+|---|---|
+| Redis memory warning | Database infrastructure |
+| API latency | Application team |
+| TLS certificate expiry | Security/Infrastructure |
+| Storage failure | Infrastructure |
+| Replication failure | Database operations |
+
+## 5.13 Alert Runbooks
+
+Every important alert should have an investigation guide.
+
+Example:
+
+```markdown
+# Redis Memory Critical Alert
+
+## Symptoms
+
+Memory usage exceeds the configured threshold.
+
+## Initial Checks
+
+1. Inspect INFO memory.
+2. Inspect maxmemory.
+3. Check evicted_keys.
+4. Inspect keyspace statistics.
+5. Check host memory pressure.
+
+## Possible Causes
+
+- Dataset growth.
+- Memory leak in surrounding infrastructure.
+- Unexpected workload.
+- Large values.
+- Incorrect retention.
+
+## Response
+
+Follow the approved capacity and mitigation procedure.
+
+Do not delete production keys without impact analysis.
+```
+
+## 5.14 Incident Detection Delay
+
+A system can be unhealthy before an alert is triggered.
+
+Therefore, monitor:
+
+- Detection time.
+- Notification delay.
+- Acknowledgement time.
+- Mitigation time.
+- Recovery time.
+
+## Practical Labs 🧪
+
+1. Create memory alerts.
+2. Create CPU alerts.
+3. Create availability alerts.
+4. Create latency alerts.
+5. Create replication alerts.
+6. Create persistence alerts.
+7. Configure alert severity.
+8. Design alert grouping.
+9. Create alert runbooks.
+10. Simulate alert conditions.
+11. Test alert delivery.
+12. Review false-positive alerts.
+
+## Chapter Challenge 🧩
+
+Your monitoring system produces 200 Redis alerts per day.
+
+Most are repeated warnings.
+
+Design an alert improvement strategy that reduces noise while preserving important failure detection.
+
+---
+
+# 🔬 06. CHAPTER 05 — REDIS PERFORMANCE TROUBLESHOOTING
+
+## 🎯 Chapter Mission
+
+Learn how to investigate production performance problems using evidence rather than assumptions.
+
+## 6.1 What Is a Performance Bottleneck?
+
+A bottleneck is a resource or operation that limits the overall performance of a system.
+
+Imagine a road with five lanes that suddenly narrows to one.
+
+Traffic accumulates at that narrow point.
+
+The narrow point becomes the bottleneck.
+
+In Redis infrastructure, bottlenecks may involve:
+
+- CPU.
+- Memory.
+- Network.
+- Storage.
+- Client connections.
+- Application code.
+- Expensive commands.
+
+## 6.2 The Performance Investigation Model
+
+```text
+              PERFORMANCE ISSUE
+                       |
+                       v
+                OBSERVE SYMPTOM
+                       |
+                       v
+                COLLECT METRICS
+                       |
+                       v
+               FORM HYPOTHESES
+                       |
+                       v
+               TEST HYPOTHESES
+                       |
+                       v
+                IDENTIFY CAUSE
+                       |
+                       v
+              APPLY CORRECTION
+                       |
+                       v
+                VALIDATE RESULT
+```
+
+## 6.3 CPU Bottlenecks
+
+Symptoms:
+
+- High CPU usage.
+- Increased command latency.
+- Reduced throughput.
+- CPU saturation.
+
+Possible causes:
+
+- Expensive commands.
+- High request volume.
+- Large data operations.
+- Lua scripts.
+- Persistence-related work.
+- Other host processes.
+
+Investigation:
+
+```redis
+INFO cpu
+INFO commandstats
+SLOWLOG GET 20
+```
+
+Also inspect operating-system process and CPU metrics.
+
+## 6.4 Memory Bottlenecks
+
+Symptoms:
+
+- Memory nearing maxmemory.
+- Increased eviction.
+- Host swapping.
+- Allocation failures.
+- Process termination due to memory pressure.
+
+Investigation:
+
+```redis
+INFO memory
+INFO stats
+MEMORY STATS
+```
+
+For selected keys:
+
+```redis
+MEMORY USAGE my:key
+```
+
+Avoid expensive full-keyspace inspection in production.
+
+## 6.5 Network Bottlenecks
+
+Symptoms:
+
+- Increased client latency.
+- Timeouts.
+- Packet retransmissions.
+- High bandwidth consumption.
+- Connection instability.
+
+Potential causes:
+
+- Network congestion.
+- Large responses.
+- Excessive round trips.
+- Poor network placement.
+- Client-side queueing.
+
+## 6.6 Storage Bottlenecks
+
+Redis primarily operates on in-memory data, but persistence and host storage still matter.
+
+Potential symptoms:
+
+- Slow persistence operations.
+- AOF fsync delays.
+- Disk saturation.
+- Storage errors.
+- Snapshot failures.
+
+Investigate operating-system disk metrics and Redis persistence information.
+
+## 6.7 Client-Side Bottlenecks
+
+Sometimes Redis is not the problem.
+
+Application clients may experience:
+
+- Pool exhaustion.
+- Too many connections.
+- Inefficient serialization.
+- Excessive retries.
+- Blocking application threads.
+- Long client-side queues.
+
+Measure the complete request lifecycle.
+
+## 6.8 Slow Commands
+
+Use:
+
+```redis
+SLOWLOG GET 20
+```
+
+Understand:
+
+A command can be slow because of its execution complexity or because it processes a large amount of data.
+
+Some Redis commands are O(N).
+
+An O(N) operation becomes more expensive as N increases.
+
+## 6.9 Big Keys
+
+A big key contains a large amount of data or has a large internal structure.
+
+Potential consequences:
+
+- Large memory footprint.
+- Large network responses.
+- Expensive operations.
+- Latency spikes.
+
+Investigate key sizes carefully.
+
+Use supported diagnostic tooling and targeted inspection.
+
+## 6.10 Hot Keys
+
+A hot key is accessed much more frequently than other keys.
+
+Imagine 10,000 users accessing one popular product counter.
+
+That key may receive a disproportionate amount of traffic.
+
+Potential consequences:
+
+- Concentrated workload.
+- Uneven resource utilisation.
+- Increased contention in application workflows.
+
+Possible strategies depend on correctness requirements and workload:
+
+- Local caching.
+- Request coalescing.
+- Sharding application-level data.
+- Aggregation.
+- Redesigning the access pattern.
+
+Do not split a hot key without considering atomicity and consistency requirements.
+
+## 6.11 Latency Diagnosis
+
+Suppose:
+
+```text
+Application p99 latency = 80 ms
+Redis server execution  = 2 ms
+```
+
+The remaining time may involve:
+
+- Network.
+- Client queueing.
+- Connection acquisition.
+- Application processing.
+- Scheduling.
+
+This is why server execution time and application-observed latency must be measured separately.
+
+## 6.12 Performance Profiling
+
+Profiling measures where a program spends its resources.
+
+Tools may include:
+
+- `perf`.
+- `top`.
+- `htop`.
+- `pidstat`.
+- `iostat`.
+- `ss`.
+- Application profilers.
+- Redis SLOWLOG.
+- Redis LATENCY tools.
+
+Choose tools according to the environment and permissions.
+
+## 6.13 Redis Latency Tools
+
+Redis provides:
+
+```redis
+LATENCY LATEST
+LATENCY HISTORY command
+LATENCY DOCTOR
+```
+
+These can help investigate latency events.
+
+The latency monitor must be configured appropriately to capture events.
+
+## 6.14 Performance Troubleshooting Matrix
+
+| Symptom | Potential Investigation |
+|---|---|
+| High CPU | Expensive commands, request rate |
+| High memory | Dataset growth, fragmentation |
+| High latency | CPU, network, clients, commands |
+| High evictions | maxmemory, workload, data size |
+| Connection errors | Pools, network, limits |
+| Replication lag | Network, load, replica resources |
+| Persistence errors | Disk, permissions, storage |
+| Low throughput | CPU, client, network, bottlenecks |
+
+## 6.15 Optimisation Is a Measured Process
+
+Never optimise based only on intuition.
+
+```text
+             BASELINE
+                |
+                v
+          IDENTIFY PROBLEM
+                |
+                v
+          APPLY ONE CHANGE
+                |
+                v
+          RUN BENCHMARK
+                |
+                v
+          COMPARE RESULTS
+                |
+                v
+        KEEP OR REVERT CHANGE
+```
+
+Changing ten configuration options simultaneously makes it difficult to identify which change helped or harmed the system.
+
+## Practical Labs 🧪
+
+1. Create a performance baseline.
+2. Generate a controlled high-load workload.
+3. Inspect CPU usage.
+4. Inspect memory usage.
+5. Investigate slow commands.
+6. Identify a big key.
+7. Simulate hot-key traffic.
+8. Inspect client connections.
+9. Investigate network latency.
+10. Inspect persistence-related delays.
+11. Profile a Redis application client.
+12. Generate a performance investigation report.
+
+## Chapter Challenge 🧩
+
+Your application reports 150 ms p99 latency.
+
+Redis SLOWLOG shows that command execution is generally below 2 ms.
+
+Create a systematic investigation plan.
+
+Do not immediately conclude that Redis is healthy or unhealthy. Identify the additional measurements required.
+
+---
+
+# 📈 07. CHAPTER 06 — RELIABILITY ENGINEERING & SLO MANAGEMENT
+
+## 🎯 Chapter Mission
+
+Learn to define measurable reliability expectations and determine whether production systems are meeting them.
+
+## 7.1 What Is an SLI?
+
+SLI stands for Service Level Indicator.
+
+It is a measurement of service performance or reliability.
+
+Examples:
+
+- Successful request percentage.
+- Request latency.
+- Availability.
+- Error rate.
+
+## 7.2 What Is an SLO?
+
+SLO stands for Service Level Objective.
+
+It is a target defined for an SLI.
+
+Example:
+
+```text
+SLI:
+Successful Redis-backed API requests.
+
+SLO:
+99.9% successful requests over the defined window.
+```
+
+An SLO is a target, not proof that the system currently meets it.
+
+## 7.3 What Is an SLA?
+
+SLA stands for Service Level Agreement.
+
+It is a formal agreement defining service commitments and potentially consequences when those commitments are not met.
+
+| Term | Meaning |
+|---|---|
+| SLI | Measurement |
+| SLO | Target |
+| SLA | Formal agreement |
+
+## 7.4 Availability Calculation
+
+A simplified availability formula:
+
+```text
+                  Uptime
+Availability = --------------- × 100
+                 Total Time
+```
+
+Example:
+
+Total measured time = 1000 hours.
+
+Downtime = 1 hour.
+
+Uptime = 999 hours.
+
+```text
+Availability = 999 / 1000 × 100
+
+             = 99.9%
+```
+
+The measurement must define what counts as downtime.
+
+## 7.5 Availability Targets
+
+| Availability | Approximate Monthly Downtime |
+|---|---:|
+| 99% | 7.2 hours |
+| 99.9% | 43.2 minutes |
+| 99.95% | 21.6 minutes |
+| 99.99% | 4.32 minutes |
+
+These estimates assume a 30-day month.
+
+## 7.6 Error Budget
+
+An error budget is the amount of unreliability permitted by an SLO.
+
+Example:
+
+SLO = 99.9%.
+
+Allowed failure fraction = 0.1%.
+
+The corresponding error budget can be expressed as a proportion of requests or time, depending on the selected SLI.
+
+## 7.7 Why Error Budgets Matter
+
+Imagine a service is consistently meeting its SLO.
+
+The team may have room to release new features.
+
+But if the error budget is nearly exhausted, reliability work may take priority.
+
+This creates a measurable balance between:
+
+- Product development.
+- Reliability improvements.
+- Operational risk.
+
+## 7.8 SLO Design for Redis-Backed Services
+
+Possible SLOs:
+
+### Availability
+
+Percentage of successful requests.
+
+### Latency
+
+Percentage of requests completed within a defined threshold.
+
+### Error Rate
+
+Percentage of failed requests.
+
+### Data Durability
+
+A defined durability objective supported by the persistence and recovery design.
+
+Be careful: Redis process availability does not automatically prove that all stored data is durable.
+
+## 7.9 End-to-End SLO
+
+Suppose:
+
+Frontend → API → Redis → Database.
+
+The user experiences the complete path.
+
+An application-level SLO may be more meaningful than a Redis-only availability target.
+
+## 7.10 Burn Rate
+
+Error-budget burn rate describes how quickly a service consumes its permitted error budget.
+
+If failures happen faster than the SLO allows, the budget burns faster.
+
+Burn-rate alerting can identify rapidly deteriorating services.
+
+## 7.11 Reliability Review
+
+A reliability review should examine:
+
+- SLI trends.
+- SLO compliance.
+- Error-budget consumption.
+- Incidents.
+- Performance trends.
+- Capacity risks.
+- Planned improvements.
+
+## Practical Labs 🧪
+
+1. Define Redis-backed application SLIs.
+2. Design service SLOs.
+3. Calculate availability.
+4. Calculate error rate.
+5. Calculate latency compliance.
+6. Calculate error budget.
+7. Create SLO dashboards.
+8. Implement burn-rate calculations.
+9. Conduct a reliability review.
+10. Create an SLO policy document.
+
+## Chapter Challenge 🧩
+
+A service has an availability SLO of 99.9%.
+
+During a 30-day month, it experiences 60 minutes of measured downtime.
+
+Calculate:
+
+1. Actual availability.
+2. Approximate downtime target.
+3. Whether the SLO was met.
+4. How much the service exceeded its downtime allowance.
+
+---
+
+# 🧮 08. CHAPTER 07 — CAPACITY PLANNING & RESOURCE MANAGEMENT
+
+## 🎯 Chapter Mission
+
+Learn to predict resource requirements before the system reaches its limits.
+
+## 8.1 What Is Capacity?
+
+Capacity is the amount of work or data a system can handle under defined conditions.
+
+For Redis, capacity may involve:
+
+- Memory.
+- CPU.
+- Network.
+- Connections.
+- Throughput.
+- Dataset size.
+- Persistence workload.
+
+## 8.2 What Is Capacity Planning?
+
+Capacity planning estimates the resources required to support current and future workloads.
+
+Imagine a classroom with 40 seats.
+
+If 100 students arrive, the classroom does not have enough capacity.
+
+Redis faces a similar challenge when traffic or data grows beyond available resources.
+
+## 8.3 Capacity Planning Workflow
+
+```text
+          COLLECT BASELINE
+                 |
+                 v
+          UNDERSTAND WORKLOAD
+                 |
+                 v
+          MEASURE RESOURCE USE
+                 |
+                 v
+          ESTIMATE FUTURE DEMAND
+                 |
+                 v
+          IDENTIFY BOTTLENECKS
+                 |
+                 v
+          PLAN CAPACITY CHANGE
+                 |
+                 v
+          VALIDATE WITH TESTS
+```
+
+## 8.4 Memory Capacity
+
+Memory planning must account for more than the raw size of values.
+
+Consider:
+
+- Redis data structures.
+- Key overhead.
+- Object allocation.
+- Internal metadata.
+- Client buffers.
+- Replication buffers.
+- Persistence operations.
+- Operating-system overhead.
+
+A dataset containing 2 GB of raw application values does not necessarily require exactly 2 GB of server memory.
+
+## 8.5 Memory Headroom
+
+Headroom is the unused capacity reserved for growth and operational safety.
+
+Example:
+
+Total configured memory budget = 8 GB.
+
+Planned working memory = 6 GB.
+
+Remaining headroom = 2 GB.
+
+Headroom should reflect workload variability, persistence behaviour and infrastructure constraints.
+
+## 8.6 CPU Capacity
+
+Measure:
+
+- CPU utilisation.
+- Request rate.
+- Command mix.
+- CPU time per operation.
+- Host contention.
+
+A server at 95% CPU may have very little room for sudden demand increases.
+
+But CPU utilisation alone does not determine throughput capacity.
+
+## 8.7 Network Capacity
+
+Estimate:
+
+- Requests per second.
+- Average request size.
+- Average response size.
+- Total bytes per second.
+- Replication traffic.
+- Client traffic.
+
+Simplified formula:
+
+```text
+Network Throughput =
+Requests per Second × Average Bytes per Request
+```
+
+For a complete estimate, account for both directions and protocol overhead.
+
+## 8.8 Connection Capacity
+
+Evaluate:
+
+- Maximum clients.
+- Connection pool size.
+- Client memory.
+- File descriptors.
+- Network resources.
+- Application concurrency.
+
+Too many connections can create operational overhead without improving throughput.
+
+## 8.9 Workload Growth
+
+Suppose current workload:
+
+10,000 requests per second.
+
+Expected growth:
+
+20% per month.
+
+After three months:
+
+```text
+Future Demand = Current Demand × (1 + Growth)^Months
+
+              = 10000 × 1.2³
+
+              = 17280 requests/second
+```
+
+This is a simplified compound-growth estimate.
+
+Actual growth may be seasonal or irregular.
+
+## 8.10 Resource Saturation
+
+Saturation occurs when a resource approaches or reaches its effective capacity.
+
+Examples:
+
+- CPU saturation.
+- Memory exhaustion.
+- Network saturation.
+- Connection limits.
+- Disk I/O saturation.
+
+Monitor saturation before it becomes an outage.
+
+## 8.11 Capacity Forecasting
+
+Useful inputs:
+
+- Historical metrics.
+- Growth rates.
+- Peak traffic.
+- Dataset growth.
+- Eviction trends.
+- CPU trends.
+- Replication overhead.
+- Seasonal patterns.
+
+## 8.12 Capacity Planning Report
+
+Example:
+
+```markdown
+# Redis Capacity Assessment
+
+## Current State
+
+Memory usage: 65%
+CPU utilisation: 42%
+Client connections: 300
+
+## Growth Assumption
+
+Expected request growth: 20%
+
+## Risks
+
+- Memory may approach maxmemory.
+- Network demand may increase.
+- Client connection requirements may change.
+
+## Recommendations
+
+- Continue monitoring memory growth.
+- Benchmark expected future workload.
+- Evaluate scaling options.
+- Reassess capacity after measured growth.
+```
+
+## Practical Labs 🧪
+
+1. Measure current memory capacity.
+2. Estimate dataset growth.
+3. Measure CPU under load.
+4. Measure network throughput.
+5. Inspect client connection capacity.
+6. Estimate future workload.
+7. Calculate memory headroom.
+8. Create a capacity forecast.
+9. Simulate workload growth.
+10. Generate a capacity assessment report.
+
+## Chapter Challenge 🧩
+
+A Redis service currently handles 5,000 requests per second.
+
+Demand is expected to grow by 25% per month.
+
+Calculate estimated demand after four months.
+
+Then identify the additional measurements needed before choosing a larger server or Redis Cluster.
+
+---
+
+# 🌐 09. CHAPTER 08 — REDIS SCALING & HIGH-AVAILABILITY OPERATIONS
+
+## 🎯 Chapter Mission
+
+Understand how Redis infrastructure can handle increasing workload and how scaling decisions affect reliability.
+
+## 9.1 What Is Scaling?
+
+Scaling means increasing or adjusting system resources to handle workload requirements.
+
+Two major approaches:
+
+1. Vertical scaling.
+2. Horizontal scaling.
+
+## 9.2 Vertical Scaling
+
+Vertical scaling means increasing the resources of an existing machine.
+
+Example:
+
+```text
+        BEFORE
+     4 CPU / 8 GB
+          |
+          v
+       SCALE UP
+          |
+          v
+        AFTER
+    16 CPU / 32 GB
+```
+
+Advantages:
+
+- Simpler architecture.
+- May require fewer distributed components.
+- Can be easier to operate.
+
+Limitations:
+
+- Hardware limits.
+- Potentially expensive.
+- Does not automatically remove a single-host failure domain.
+- May require operational downtime depending on deployment.
+
+## 9.3 Horizontal Scaling
+
+Horizontal scaling means adding more machines or instances.
+
+```text
+           BEFORE
+
+             REDIS
+               |
+               v
+           ONE NODE
+
+
+           AFTER
+
+        +------+------+
+        |      |      |
+        v      v      v
+      NODE A NODE B NODE C
+```
+
+Redis Cluster provides a native distributed sharding architecture.
+
+Other deployments may use application-level partitioning or managed Redis-compatible services.
+
+## 9.4 Redis Cluster Recap
+
+Redis Cluster partitions keyspace into hash slots.
+
+There are 16,384 hash slots.
+
+Keys are assigned to slots using Redis Cluster's hashing rules.
+
+The slots are distributed across primary nodes.
+
+Replicas can provide additional availability support.
+
+## 9.5 Cluster Scaling Considerations
+
+When adding or removing nodes, consider:
+
+- Hash-slot distribution.
+- Resharding.
+- Replication.
+- Client topology awareness.
+- Network reachability.
+- Cluster bus communication.
+- Failure handling.
+- Operational capacity.
+
+Scaling a Redis Cluster is not simply adding a container and assuming traffic will redistribute.
+
+## 9.6 Scaling and Data Distribution
+
+Example:
+
+```text
+             REDIS CLUSTER
+                   |
+       +-----------+-----------+
+       |           |           |
+       v           v           v
+    PRIMARY A   PRIMARY B   PRIMARY C
+       |           |           |
+       v           v           v
+    REPLICA A   REPLICA B   REPLICA C
+```
+
+The primary nodes own hash-slot ranges.
+
+Replicas provide copies of primary data.
+
+## 9.7 Scaling Does Not Automatically Fix Every Problem
+
+Suppose a single hot key receives most of the requests.
+
+Adding more cluster nodes may not solve the hot-key problem because requests for that key are routed to the node owning its slot.
+
+You must investigate the workload distribution.
+
+## 9.8 Read Scaling
+
+Read scaling may involve:
+
+- Additional replicas.
+- Client read-routing policies.
+- Application caching.
+- Workload separation.
+
+Redis Cluster supports replica reads through client configuration, but replica reads may be stale because replication is asynchronous.
+
+Read routing must consider consistency requirements.
+
+## 9.9 Write Scaling
+
+Write scaling in Redis Cluster distributes keys across primary nodes.
+
+However, a single key is associated with one hash slot.
+
+A hot key can remain a bottleneck.
+
+## 9.10 Hash Tags
+
+Redis Cluster supports hash tags.
+
+Example:
+
+```redis
+SET user:{42}:profile "Aman"
+SET user:{42}:settings "dark"
+```
+
+The substring inside the braces is used for slot calculation.
+
+This can help place related keys in the same slot.
+
+But excessive concentration of keys into one slot can create uneven load.
+
+## 9.11 Scaling and Multi-Key Operations
+
+Redis Cluster imposes slot-related constraints on many multi-key operations.
+
+Keys involved in operations that require same-slot execution must be placed appropriately.
+
+Design key names and hash tags carefully.
+
+## 9.12 Scaling Decision Matrix
+
+| Problem | Potential Approach |
+|---|---|
+| Memory capacity insufficient | Larger memory or sharding |
+| CPU saturation | Workload optimisation or more capacity |
+| High network traffic | Network and payload optimisation |
+| Hot key | Access-pattern redesign |
+| Too many clients | Connection pooling |
+| Read-heavy workload | Suitable read scaling |
+| Single-node write bottleneck | Evaluate Cluster sharding |
+| Availability requirement | Replication and failover design |
+
+## 9.13 High Availability Operations
+
+Redis Sentinel and Redis Cluster offer different operational models.
+
+### Sentinel
+
+Provides monitoring and automatic failover for Redis primary-replica deployments.
+
+It does not provide Redis Cluster-style automatic keyspace sharding.
+
+### Redis Cluster
+
+Provides distributed keyspace sharding and replica-based failover capabilities.
+
+Do not confuse these architectures.
+
+## 9.14 Scaling Validation
+
+After scaling, verify:
+
+- Request throughput.
+- Latency distribution.
+- Memory distribution.
+- CPU distribution.
+- Slot distribution.
+- Replica health.
+- Client connectivity.
+- Application correctness.
+
+## Practical Labs 🧪
+
+1. Measure single-node capacity.
+2. Compare vertical scaling options.
+3. Build a Redis Cluster test environment.
+4. Inspect hash-slot distribution.
+5. Add a test primary node.
+6. Reshard a test dataset.
+7. Test client topology discovery.
+8. Evaluate read scaling.
+9. Simulate a hot key.
+10. Compare before/after performance.
+11. Validate replica health.
+12. Write a scaling decision report.
+
+## Chapter Challenge 🧩
+
+Your Redis service is reaching its memory limit.
+
+The workload is read-heavy, but one key receives 40% of all requests.
+
+Evaluate:
+
+- Vertical scaling.
+- Redis Cluster.
+- Replica reads.
+- Application caching.
+- Hot-key redesign.
+
+Explain why adding more nodes may not solve the complete problem.
+
+---
+
+# 🤖 10. CHAPTER 09 — PRODUCTION OPERATIONS AUTOMATION & CHAOS ENGINEERING
+
+## 🎯 Chapter Mission
+
+Build repeatable operational workflows and test how the system behaves under controlled failures.
+
+## 10.1 What Is Operational Automation?
+
+Operational automation uses software to perform repeatable infrastructure tasks.
+
+Examples:
+
+- Health checks.
+- Metrics collection.
+- Configuration validation.
+- Capacity reports.
+- Backup verification.
+- Incident evidence collection.
+
+## 10.2 Operational Automation Lifecycle
+
+```text
+          IDENTIFY TASK
+                |
+                v
+         DEFINE REQUIREMENTS
+                |
+                v
+          BUILD AUTOMATION
+                |
+                v
+          TEST AUTOMATION
+                |
+                v
+          DEPLOY SAFELY
+                |
+                v
+          MONITOR EXECUTION
+                |
+                v
+          IMPROVE WORKFLOW
+```
+
+## 10.3 Redis Health Checks
+
+A basic connectivity check:
+
+```bash
+redis-cli ping
+```
+
+Expected result:
+
+```text
+PONG
+```
+
+But remember:
+
+PING only verifies basic command responsiveness.
+
+It does not establish:
+
+- Full application health.
+- Replication correctness.
+- Persistence health.
+- Backup availability.
+- Capacity sufficiency.
+
+A production health-check design should use multiple signals.
+
+## 10.4 Health Check Levels
+
+### Liveness
+
+Is the process alive?
+
+### Readiness
+
+Can the instance accept the work expected of it?
+
+### Dependency Health
+
+Are required dependencies accessible?
+
+These concepts are commonly used in distributed application operations.
+
+## 10.5 Automation Safety
+
+Operational automation should include:
+
+- Timeouts.
+- Bounded retries.
+- Clear logs.
+- Error classification.
+- Permissions.
+- Safe failure behaviour.
+- Dry-run modes where appropriate.
+- Human approval for destructive operations.
+
+## 10.6 What Is Chaos Engineering?
+
+Chaos engineering deliberately introduces controlled failures to learn how a system behaves.
+
+The purpose is not to randomly destroy infrastructure.
+
+The purpose is to test assumptions about reliability.
+
+## 10.7 Chaos Engineering Workflow
+
+```text
+            DEFINE HYPOTHESIS
+                    |
+                    v
+             DEFINE BLAST RADIUS
+                    |
+                    v
+             PREPARE ENVIRONMENT
+                    |
+                    v
+             RUN CONTROLLED TEST
+                    |
+                    v
+              OBSERVE SYSTEM
+                    |
+                    v
+             VALIDATE HYPOTHESIS
+                    |
+                    v
+              DOCUMENT RESULTS
+```
+
+## 10.8 Example Hypothesis
+
+"If one Redis replica becomes unavailable, the application should continue operating within the defined service objective."
+
+This is a testable hypothesis.
+
+## 10.9 Failure Scenarios
+
+In a disposable laboratory, investigate:
+
+- Redis process termination.
+- Replica disconnection.
+- Network interruption.
+- High CPU load.
+- Memory pressure.
+- Client disconnection.
+- Storage exhaustion simulation.
+- Delayed network responses.
+
+Never perform destructive chaos experiments against production without explicit authorisation, tested controls and a defined blast radius.
+
+## 10.10 Failure Injection
+
+Failure injection means deliberately introducing a controlled failure.
+
+Example:
+
+Stop a disposable Redis container and observe:
+
+- Client behaviour.
+- Application errors.
+- Monitoring alerts.
+- Failover behaviour.
+- Recovery time.
+
+## 10.11 Blast Radius
+
+Blast radius is the scope of impact caused by a failure or experiment.
+
+A safe experiment should minimise the possible impact.
+
+## 10.12 Game Days
+
+A game day is a planned operational exercise that tests the response to realistic failure scenarios.
+
+Example:
+
+A team simulates Redis primary failure and follows the recovery runbook.
+
+## 10.13 Chaos Engineering vs Ordinary Testing
+
+| Ordinary Testing | Chaos Engineering |
+|---|---|
+| Tests expected behaviour | Tests behaviour under controlled failure |
+| Focuses on defined cases | Investigates resilience assumptions |
+| Often uses known inputs | May introduce unpredictable conditions within boundaries |
+| Validates functionality | Validates resilience and recovery |
+
+## 10.14 Automation and Chaos Together
+
+```text
+          AUTOMATED MONITORING
+                    |
+                    v
+             FAILURE INJECTION
+                    |
+                    v
+             COLLECT TELEMETRY
+                    |
+                    v
+             DETECT FAILURE
+                    |
+                    v
+             EXECUTE RESPONSE
+                    |
+                    v
+             MEASURE RECOVERY
+                    |
+                    v
+              IMPROVE SYSTEM
+```
+
+## Practical Labs 🧪
+
+1. Build a Redis liveness check.
+2. Build a readiness check.
+3. Automate Redis metrics collection.
+4. Automate configuration inspection.
+5. Generate a capacity report.
+6. Build an operational status report.
+7. Simulate a Redis process failure.
+8. Simulate replica disconnection.
+9. Simulate client disconnection.
+10. Test alert delivery during failure.
+11. Measure recovery time.
+12. Conduct a controlled game day.
+
+## Chapter Challenge 🧩
+
+A Redis replica becomes unavailable.
+
+Design a controlled experiment to test:
+
+- Monitoring detection.
+- Alert delivery.
+- Application behaviour.
+- Recovery procedure.
+- Final reliability assessment.
+
+---
+
+# 🏆 11. CHAPTER 10 — PRODUCTION INTELLIGENCE & RELIABILITY CAPSTONE
+
+# REDIS INTELLIGENCE AND RELIABILITY RESEARCH ENGINE
+
+This is the central capstone of Redis Level 05.
+
+The platform combines:
+
+- Administration knowledge from M01.
+- Security and recovery knowledge from M02.
+- Monitoring and scaling knowledge from M03.
+
+## 11.1 Project Vision
+
+Build an engineering platform that helps operators understand Redis infrastructure and make evidence-based operational decisions.
+
+The system should answer questions such as:
+
+- Is Redis healthy?
+- Is memory usage increasing?
+- Is latency deteriorating?
+- Are clients approaching connection limits?
+- Are replicas healthy?
+- Are backups verified?
+- Are recovery objectives being met?
+- Is the infrastructure approaching capacity?
+- Should the team optimise, scale or investigate?
+
+## 11.2 Core Architecture
+
+```text
+                 REDIS INFRASTRUCTURE
+                          |
+             +------------+------------+
+             |            |            |
+             v            v            v
+          PRIMARY       REPLICA      CLUSTER
+             |            |            |
+             +------------+------------+
+                          |
+                          v
+                TELEMETRY COLLECTOR
+                          |
+             +------------+------------+
+             |            |            |
+             v            v            v
+          METRICS        LOGS        EVENTS
+             |            |            |
+             +------------+------------+
+                          |
+                          v
+                 INTELLIGENCE ENGINE
+                          |
+       +------------------+------------------+
+       |                  |                  |
+       v                  v                  v
+   PERFORMANCE         RELIABILITY        CAPACITY
+     ANALYSIS            ANALYSIS          ANALYSIS
+       |                  |                  |
+       +------------------+------------------+
+                          |
+                          v
+                  ALERTING ENGINE
+                          |
+                          v
+                  DECISION ENGINE
+                          |
+                          v
+                  REPORT GENERATOR
+                          |
+                          v
+                   ADMIN DASHBOARD
+```
+
+## 11.3 Component 01 — Redis Inventory Manager
+
+Responsibilities:
+
+- Register Redis instances.
+- Store environment metadata.
+- Identify primary and replica roles.
+- Track Redis versions.
+- Record deployment information.
+- Maintain infrastructure inventory.
+
+## 11.4 Component 02 — Telemetry Collector
+
+Responsibilities:
+
+- Collect Redis INFO data.
+- Collect system metrics.
+- Collect application metrics.
+- Record timestamps.
+- Handle connection errors.
+- Normalise measurements.
+
+## 11.5 Component 03 — Metrics Processing Engine
+
+Responsibilities:
+
+- Calculate throughput.
+- Calculate latency statistics from suitable input observations.
+- Calculate cache hit ratio.
+- Track memory growth.
+- Track connection trends.
+- Detect missing telemetry.
+
+## 11.6 Component 04 — Reliability Analysis Engine
+
+Responsibilities:
+
+- Calculate availability.
+- Evaluate SLO compliance.
+- Calculate error-budget consumption.
+- Track incidents.
+- Produce reliability trends.
+
+## 11.7 Component 05 — Performance Analysis Engine
+
+Responsibilities:
+
+- Analyse latency.
+- Detect resource pressure.
+- Track slow commands.
+- Identify performance anomalies.
+- Compare workload baselines.
+
+## 11.8 Component 06 — Capacity Planning Engine
+
+Responsibilities:
+
+- Track memory growth.
+- Estimate workload growth.
+- Calculate resource headroom.
+- Forecast capacity requirements.
+- Generate capacity warnings.
+
+## 11.9 Component 07 — Alert Management Engine
+
+Responsibilities:
+
+- Evaluate alert conditions.
+- Assign severity.
+- Group related alerts.
+- Deduplicate notifications.
+- Record acknowledgement.
+- Track resolution.
+
+## 11.10 Component 08 — Backup and Recovery Intelligence
+
+Integrate the previous module's capabilities.
+
+Responsibilities:
+
+- Read backup metadata.
+- Verify backup status.
+- Track restoration drills.
+- Record recovery duration.
+- Evaluate measured RPO/RTO.
+
+## 11.11 Component 09 — Operational Decision Engine
+
+The decision engine should combine measurements and predefined policies.
+
+Example:
+
+```text
+IF memory pressure is increasing
+AND evictions are increasing
+AND workload is stable
+
+THEN recommend:
+Investigate dataset growth and memory policy.
+```
+
+Another example:
+
+```text
+IF p99 latency increases
+AND Redis CPU is normal
+AND application connection wait increases
+
+THEN recommend:
+Investigate client pool and network behaviour.
+```
+
+These are decision-support rules, not automatic proof of root cause.
+
+## 11.12 Component 10 — Report Generator
+
+Generate:
+
+- Infrastructure health report.
+- Performance report.
+- Reliability report.
+- Capacity report.
+- Incident report.
+- Backup and recovery report.
+- Scaling recommendation report.
+
+## 11.13 Suggested API Design
+
+```text
+GET  /api/inventory
+
+POST /api/inventory/register
+
+GET  /api/metrics
+
+GET  /api/metrics/memory
+
+GET  /api/metrics/latency
+
+GET  /api/metrics/throughput
+
+GET  /api/reliability/slo
+
+GET  /api/reliability/availability
+
+GET  /api/capacity/forecast
+
+GET  /api/alerts
+
+POST /api/alerts/{id}/acknowledge
+
+GET  /api/incidents
+
+POST /api/incidents
+
+GET  /api/recovery/status
+
+GET  /api/reports/health
+
+GET  /api/reports/performance
+```
+
+These are proposed endpoints, not existing APIs.
+
+## 11.14 Suggested Repository Structure
+
+```text
+redis-intelligence-reliability-engine/
+│
+├── README.md
+├── pyproject.toml
+├── .env.example
+├── .gitignore
+│
+├── src/
+│   └── redis_intelligence/
+│       │
+│       ├── api/
+│       │   ├── app.py
+│       │   ├── inventory_routes.py
+│       │   ├── metrics_routes.py
+│       │   ├── reliability_routes.py
+│       │   ├── capacity_routes.py
+│       │   └── incident_routes.py
+│       │
+│       ├── inventory/
+│       │   ├── manager.py
+│       │   ├── instance.py
+│       │   └── topology.py
+│       │
+│       ├── collectors/
+│       │   ├── redis_collector.py
+│       │   ├── system_collector.py
+│       │   ├── application_collector.py
+│       │   └── collector_scheduler.py
+│       │
+│       ├── metrics/
+│       │   ├── normalizer.py
+│       │   ├── throughput.py
+│       │   ├── latency.py
+│       │   ├── memory.py
+│       │   ├── connections.py
+│       │   └── cache_metrics.py
+│       │
+│       ├── reliability/
+│       │   ├── availability.py
+│       │   ├── sli.py
+│       │   ├── slo.py
+│       │   ├── error_budget.py
+│       │   └── burn_rate.py
+│       │
+│       ├── performance/
+│       │   ├── analyser.py
+│       │   ├── slow_commands.py
+│       │   ├── anomaly.py
+│       │   └── baseline.py
+│       │
+│       ├── capacity/
+│       │   ├── memory_forecast.py
+│       │   ├── workload_forecast.py
+│       │   ├── resource_headroom.py
+│       │   └── recommendations.py
+│       │
+│       ├── alerts/
+│       │   ├── evaluator.py
+│       │   ├── rules.py
+│       │   ├── grouping.py
+│       │   └── lifecycle.py
+│       │
+│       ├── incidents/
+│       │   ├── manager.py
+│       │   ├── timeline.py
+│       │   └── postmortem.py
+│       │
+│       ├── recovery/
+│       │   ├── backup_status.py
+│       │   ├── restoration_history.py
+│       │   └── objectives.py
+│       │
+│       ├── reports/
+│       │   ├── health_report.py
+│       │   ├── performance_report.py
+│       │   ├── capacity_report.py
+│       │   └── reliability_report.py
+│       │
+│       ├── storage/
+│       │   ├── models.py
+│       │   └── repository.py
+│       │
+│       └── utils/
+│           ├── logging.py
+│           ├── config.py
+│           └── validation.py
+│
+├── tests/
+│   ├── unit/
+│   ├── integration/
+│   ├── reliability/
+│   ├── performance/
+│   └── failure_scenarios/
+│
+├── configs/
+│
+├── scripts/
+│
+├── docs/
+│   ├── architecture.md
+│   ├── monitoring.md
+│   ├── alerting.md
+│   ├── reliability-policy.md
+│   ├── capacity-planning.md
+│   └── incident-runbooks/
+│
+└── reports/
+```
+
+---
+
+# 🧰 12. IMPLEMENTATION TECHNOLOGY STACK
+
+| Layer | Technology | Purpose |
+|---|---|---|
+| Database | Redis OSS | Database infrastructure |
+| Programming | Python | Monitoring and intelligence engine |
+| Redis Client | redis-py | Redis communication |
+| API | FastAPI | Management API |
+| Metrics | Prometheus | Time-series metrics collection |
+| Exporter | Redis exporter | Redis metrics exposure |
+| Visualisation | Grafana | Dashboards |
+| Logging | Structured logging stack | Event investigation |
+| Tracing | OpenTelemetry | Application tracing |
+| Testing | Pytest | Automated tests |
+| Benchmarking | redis-benchmark / memtier_benchmark | Load testing |
+| Containerisation | Docker | Isolated environments |
+| Automation | Bash / Python | Operational workflows |
+| CI | GitHub Actions | Automated validation |
+
+### Important Tool Responsibilities
+
+**Prometheus:** Collects and stores time-series metrics.
+
+**Redis exporter:** Exposes Redis information in a Prometheus-compatible metrics format.
+
+**Grafana:** Visualises metrics through dashboards.
+
+**OpenTelemetry:** Provides instrumentation and telemetry collection standards for traces, metrics and logs.
+
+These tools complement Redis-native diagnostics; they do not replace them.
+
+---
+
+# 📏 13. IMPLEMENTATION REQUIREMENT — 3,500+ MEANINGFUL LOC
+
+This module has a hard implementation target of:
+
+# 3,500+ MEANINGFUL LINES OF CODE
+
+The proposed component allocation targets approximately 4,000 LOC.
+
+| Component | Target LOC |
+|---|---:|
+| Infrastructure inventory | 300+ |
+| Redis telemetry collectors | 450+ |
+| Metrics processing engine | 450+ |
+| Reliability and SLO engine | 400+ |
+| Performance analysis | 400+ |
+| Capacity planning | 400+ |
+| Alert management | 350+ |
+| Incident management | 300+ |
+| Recovery intelligence | 250+ |
+| Tests and test utilities | 500+ |
+| **Total** | **3,800+ LOC** |
+
+### Meaningful LOC Includes
+
+✅ Functional source code.
+
+✅ Redis collectors.
+
+✅ Metrics processing.
+
+✅ Monitoring integrations.
+
+✅ Alert evaluation.
+
+✅ Reliability calculations.
+
+✅ Capacity forecasting.
+
+✅ Incident workflows.
+
+✅ Automated tests.
+
+### Does Not Include
+
+❌ Blank lines.
+
+❌ Artificial code padding.
+
+❌ Duplicate boilerplate.
+
+❌ Comments pretending to be implementation.
+
+❌ Repeated meaningless code.
+
+**LOC target is a development requirement, not a claim that implementation has already been completed.**
+
+---
+
+# 🧪 14. PRACTICAL LABORATORY — 80+ ENGINEERING EXERCISES
+
+## Chapter 01 — Reliability Foundations
+
+1. Compare development and production environments.
+2. Map Redis application dependencies.
+3. Identify failure domains.
+4. Understand fault, error and failure.
+5. Create production readiness checklist.
+6. Identify operational toil.
+7. Automate one repetitive health check.
+8. Create a reliability responsibility matrix.
+
+## Chapter 02 — Observability
+
+9. Understand metrics.
+10. Understand logs.
+11. Understand traces.
+12. Collect Redis INFO data.
+13. Build a telemetry collector.
+14. Design metric labels.
+15. Identify high-cardinality risks.
+16. Create observability architecture.
+
+## Chapter 03 — Monitoring
+
+17. Monitor Redis memory.
+18. Monitor Redis CPU.
+19. Monitor client connections.
+20. Calculate throughput.
+21. Calculate hit ratio.
+22. Monitor evictions.
+23. Monitor persistence.
+24. Monitor replication.
+25. Inspect slowlog.
+26. Inspect latency events.
+27. Build metrics exporter integration.
+28. Build Redis dashboard.
+
+## Chapter 04 — Alerting
+
+29. Create memory alert.
+30. Create CPU alert.
+31. Create latency alert.
+32. Create availability alert.
+33. Create replication alert.
+34. Create persistence alert.
+35. Configure alert severity.
+36. Implement alert grouping.
+37. Implement deduplication.
+38. Create alert runbooks.
+39. Simulate alert conditions.
+40. Test alert delivery.
+
+## Chapter 05 — Performance
+
+41. Establish performance baseline.
+42. Generate test workload.
+43. Investigate CPU bottleneck.
+44. Investigate memory pressure.
+45. Investigate network delay.
+46. Investigate client bottleneck.
+47. Identify big keys.
+48. Simulate hot keys.
+49. Inspect slow commands.
+50. Profile client application.
+51. Compare before/after performance.
+52. Generate performance report.
+
+## Chapter 06 — Reliability
+
+53. Define SLIs.
+54. Design SLOs.
+55. Calculate availability.
+56. Calculate error rate.
+57. Calculate latency compliance.
+58. Calculate error budget.
+59. Implement burn-rate calculation.
+60. Create reliability dashboard.
+61. Conduct reliability review.
+
+## Chapter 07 — Capacity
+
+62. Measure memory headroom.
+63. Forecast dataset growth.
+64. Measure CPU capacity.
+65. Measure network capacity.
+66. Evaluate client connections.
+67. Forecast workload growth.
+68. Identify saturation.
+69. Generate capacity report.
+
+## Chapter 08 — Scaling
+
+70. Compare vertical scaling.
+71. Compare horizontal scaling.
+72. Inspect Cluster slots.
+73. Perform test resharding.
+74. Evaluate replica reads.
+75. Simulate hot-key distribution.
+76. Validate scaling performance.
+
+## Chapter 09 — Automation and Chaos
+
+77. Build health-check automation.
+78. Automate metrics collection.
+79. Simulate Redis failure.
+80. Simulate replica failure.
+81. Test application resilience.
+82. Test alert response.
+83. Measure recovery.
+84. Conduct game day.
+
+## Chapter 10 — Capstone
+
+85. Implement inventory manager.
+86. Implement telemetry collector.
+87. Implement metrics engine.
+88. Implement reliability engine.
+89. Implement capacity planner.
+90. Implement alert manager.
+91. Implement incident manager.
+92. Implement recovery intelligence.
+93. Implement report generator.
+94. Run complete reliability assessment.
+
+---
+
+# 🚨 15. INDUSTRY-LEVEL PRODUCTION SCENARIOS
+
+Theory teaches concepts.
+
+Production scenarios develop engineering judgement.
+
+## Scenario 01 — Redis Memory Is Increasing Continuously
+
+Symptoms:
+
+- Memory usage rises every day.
+- Evictions increase.
+- Application hit ratio falls.
+
+Investigate:
+
+- Dataset growth.
+- TTL configuration.
+- Memory fragmentation.
+- Workload changes.
+- Key distribution.
+
+## Scenario 02 — p99 Latency Suddenly Increases
+
+Symptoms:
+
+- Average latency appears acceptable.
+- p99 becomes significantly worse.
+- Users report inconsistent performance.
+
+Investigate:
+
+- Slow commands.
+- Client queueing.
+- Network latency.
+- CPU saturation.
+- Connection pools.
+
+## Scenario 03 — Redis CPU Is High
+
+Symptoms:
+
+- CPU near saturation.
+- Command throughput stops increasing.
+- Application requests become slower.
+
+Investigate:
+
+- Command mix.
+- Expensive operations.
+- Lua execution.
+- Large data operations.
+- Host contention.
+
+## Scenario 04 — Too Many Client Connections
+
+Symptoms:
+
+- Connection count grows.
+- Application timeouts increase.
+- Connection pool exhaustion occurs.
+
+Investigate:
+
+- Client lifecycle.
+- Connection leaks.
+- Pool configuration.
+- Retry storms.
+- Application deployment changes.
+
+## Scenario 05 — Replication Lag Increases
+
+Symptoms:
+
+- Replica becomes increasingly behind.
+- Read consistency concerns increase.
+
+Investigate:
+
+- Primary write load.
+- Network conditions.
+- Replica resource capacity.
+- Replication backlog.
+- Replica read-routing behaviour.
+
+## Scenario 06 — Cache Hit Ratio Drops
+
+Symptoms:
+
+- More cache misses.
+- Increased database traffic.
+- Higher API latency.
+
+Investigate:
+
+- TTL policy.
+- Key churn.
+- Cache invalidation.
+- Workload changes.
+- Eviction behaviour.
+
+## Scenario 07 — Redis Cluster Has Uneven Load
+
+Symptoms:
+
+- One primary is heavily loaded.
+- Other primaries have spare resources.
+- Slot distribution is uneven.
+
+Investigate:
+
+- Hash-slot distribution.
+- Key distribution.
+- Hot keys.
+- Workload distribution.
+
+## Scenario 08 — Alerts Are Constantly Firing
+
+Symptoms:
+
+- Operators receive hundreds of notifications.
+- Important incidents are overlooked.
+
+Investigate:
+
+- Thresholds.
+- Alert grouping.
+- Deduplication.
+- Inhibition.
+- Severity.
+- Alert routing.
+
+## Scenario 09 — Scaling Does Not Improve Performance
+
+Symptoms:
+
+- More Redis nodes are deployed.
+- Application latency remains high.
+
+Investigate:
+
+- Hot-key concentration.
+- Client routing.
+- Network.
+- Application bottlenecks.
+- Workload distribution.
+
+## Scenario 10 — Redis Is Healthy but Application Is Down
+
+Symptoms:
+
+- PING returns PONG.
+- Application requests fail.
+
+Investigate:
+
+- API server.
+- Client connections.
+- Network.
+- Authentication.
+- Application dependencies.
+- Request handling.
+
+## Scenario 11 — Backup Is Healthy but Recovery Fails
+
+Use Module 02 knowledge.
+
+Investigate:
+
+- Backup compatibility.
+- Recovery environment.
+- Missing files.
+- Encryption keys.
+- Application validation.
+
+## Scenario 12 — Recovery Meets RTO but Violates RPO
+
+The service recovered quickly, but the restored data was older than the acceptable recovery point.
+
+Investigate:
+
+- Backup frequency.
+- Persistence policy.
+- Backup completion timestamps.
+- Data-loss window.
+- Recovery-point selection.
+
+---
+
+# 🎓 16. INTERVIEW & KNOWLEDGE VALIDATION
+
+## Production Reliability
+
+1. What is production reliability?
+2. Availability vs reliability?
+3. What is a fault?
+4. What is an error?
+5. What is a failure?
+6. What is SRE?
+7. What is toil?
+8. What is a failure domain?
+9. What is production readiness?
+10. Why is PING insufficient for application health?
+
+## Observability
+
+11. What is observability?
+12. Monitoring vs observability?
+13. What are the three pillars?
+14. What is telemetry?
+15. What is a metric?
+16. What is a log?
+17. What is a distributed trace?
+18. Pull vs push collection?
+19. What is metric cardinality?
+20. What are the golden signals?
+
+## Redis Monitoring
+
+21. What does INFO memory provide?
+22. What is used_memory?
+23. What is used_memory_rss?
+24. What is memory fragmentation?
+25. How do you monitor client connections?
+26. How do you calculate throughput?
+27. What is cache hit ratio?
+28. What is eviction?
+29. What is SLOWLOG?
+30. What does INFO replication show?
+
+## Alerting
+
+31. What is an alert?
+32. What is alert fatigue?
+33. Static vs dynamic thresholds?
+34. What is alert severity?
+35. What is alert grouping?
+36. What is deduplication?
+37. What is alert inhibition?
+38. What is an alert runbook?
+39. How do you reduce false positives?
+40. How do you measure detection delay?
+
+## Performance Engineering
+
+41. What is a bottleneck?
+42. CPU vs memory bottleneck?
+43. What is a hot key?
+44. What is a big key?
+45. Why can network latency matter?
+46. What is client-side queueing?
+47. Why is SLOWLOG not end-to-end latency?
+48. How do you investigate p99 latency?
+49. What is profiling?
+50. Why benchmark before and after optimisation?
+
+## Reliability Engineering
+
+51. What is an SLI?
+52. What is an SLO?
+53. What is an SLA?
+54. What is an error budget?
+55. What is burn rate?
+56. How is availability calculated?
+57. Why are application-level SLOs useful?
+58. How do you measure latency compliance?
+59. What is a reliability review?
+60. How do you manage an exhausted error budget?
+
+## Capacity Planning
+
+61. What is capacity planning?
+62. What is resource headroom?
+63. What is saturation?
+64. How do you forecast memory requirements?
+65. Why does raw dataset size differ from Redis memory usage?
+66. How do you estimate network demand?
+67. Why are too many connections problematic?
+68. What is workload growth?
+69. What is capacity forecasting?
+70. How do you identify an approaching bottleneck?
+
+## Scaling
+
+71. What is vertical scaling?
+72. What is horizontal scaling?
+73. How does Redis Cluster shard data?
+74. What are Redis hash slots?
+75. What are hash tags?
+76. Why can a hot key remain a bottleneck?
+77. What is replica read routing?
+78. Why can replica reads be stale?
+79. Sentinel vs Redis Cluster?
+80. How do you validate a scaling operation?
+
+## Automation & Chaos
+
+81. What is operational automation?
+82. What is a liveness check?
+83. What is a readiness check?
+84. What is chaos engineering?
+85. What is failure injection?
+86. What is blast radius?
+87. What is a game day?
+88. How do you test replica failure?
+89. Why should chaos experiments be controlled?
+90. How do you measure recovery?
+
+---
+
+# 🧪 17. TESTING & VALIDATION STRATEGY
+
+A monitoring system that has never been tested may silently miss important failures.
+
+An alerting system that has never been triggered may be incorrectly configured.
+
+A scaling strategy that has never been benchmarked may make performance worse.
+
+Therefore, validation is mandatory.
+
+## 17.1 Unit Tests
+
+Test:
+
+- Metric calculations.
+- Throughput calculations.
+- Hit ratio.
+- Availability.
+- Error budget.
+- Capacity forecasts.
+- Alert rules.
+- Incident lifecycle.
+
+## 17.2 Integration Tests
+
+Test:
+
+- Redis connection.
+- INFO collection.
+- Metrics export.
+- Monitoring pipeline.
+- Alert delivery.
+- Application instrumentation.
+
+## 17.3 Performance Tests
+
+Test:
+
+- Baseline throughput.
+- p50/p95/p99 latency.
+- Memory growth.
+- CPU utilisation.
+- Client connection behaviour.
+- Workload distribution.
+
+## 17.4 Failure Tests
+
+Test:
+
+- Redis unavailable.
+- Replica unavailable.
+- Network interruption.
+- Connection timeout.
+- Persistence failure.
+- Monitoring collector failure.
+
+## 17.5 Reliability Tests
+
+Test:
+
+- SLO calculations.
+- Error-budget calculations.
+- Incident creation.
+- Alert acknowledgement.
+- Recovery measurements.
+- Capacity warnings.
+
+## 17.6 Test Environment Safety
+
+- Use disposable Redis instances.
+- Keep production credentials out of test fixtures.
+- Do not expose test Redis publicly.
+- Do not run destructive experiments against production.
+- Set resource limits for failure experiments.
+- Record all experiment results.
+
+---
+
+# 📋 18. PRODUCTION OPERATIONS RUNBOOK COLLECTION
+
+Create these operational documents as part of the module.
+
+| Runbook | Purpose |
+|---|---|
+| Redis Health Check | Verify basic Redis health |
+| Memory Pressure | Investigate memory saturation |
+| High CPU | Investigate CPU bottlenecks |
+| High Latency | Diagnose request latency |
+| Connection Failure | Investigate client connectivity |
+| Replication Lag | Investigate replica health |
+| Persistence Failure | Investigate persistence operations |
+| Cluster Node Failure | Handle cluster node incidents |
+| Scaling Procedure | Safely change capacity |
+| Incident Response | Coordinate operational response |
+| Recovery Validation | Validate restored service |
+| Post-Incident Review | Record findings and improvements |
+
+Each runbook should contain:
+
+1. Purpose.
+2. Symptoms.
+3. Impact.
+4. Initial checks.
+5. Diagnostic commands.
+6. Possible causes.
+7. Approved mitigation.
+8. Validation steps.
+9. Escalation path.
+10. Completion criteria.
+
+---
+
+# 🏁 19. MODULE COMPLETION CHECKLIST
+
+## Chapter 01 — Reliability Foundations
+
+- [ ] Understand production environments.
+- [ ] Understand reliability.
+- [ ] Understand availability.
+- [ ] Understand faults and failures.
+- [ ] Understand SRE.
+- [ ] Identify toil.
+- [ ] Identify failure domains.
+- [ ] Create production readiness checklist.
+
+## Chapter 02 — Observability
+
+- [ ] Understand metrics.
+- [ ] Understand logs.
+- [ ] Understand traces.
+- [ ] Understand telemetry.
+- [ ] Understand cardinality.
+- [ ] Collect Redis telemetry.
+- [ ] Design observability architecture.
+- [ ] Understand golden signals.
+
+## Chapter 03 — Monitoring
+
+- [ ] Monitor memory.
+- [ ] Monitor CPU.
+- [ ] Monitor clients.
+- [ ] Calculate throughput.
+- [ ] Calculate hit ratio.
+- [ ] Monitor evictions.
+- [ ] Monitor persistence.
+- [ ] Monitor replication.
+- [ ] Inspect slowlog.
+- [ ] Inspect latency events.
+- [ ] Build metrics collector.
+- [ ] Build monitoring dashboard.
+
+## Chapter 04 — Alerting
+
+- [ ] Design alert rules.
+- [ ] Understand severity.
+- [ ] Implement alert grouping.
+- [ ] Implement deduplication.
+- [ ] Create runbooks.
+- [ ] Test alert delivery.
+- [ ] Reduce alert fatigue.
+- [ ] Validate incident detection.
+
+## Chapter 05 — Performance
+
+- [ ] Establish baseline.
+- [ ] Investigate CPU bottlenecks.
+- [ ] Investigate memory bottlenecks.
+- [ ] Investigate network bottlenecks.
+- [ ] Investigate client bottlenecks.
+- [ ] Identify big keys.
+- [ ] Investigate hot keys.
+- [ ] Inspect slow commands.
+- [ ] Profile application clients.
+- [ ] Validate optimisation.
+
+## Chapter 06 — Reliability
+
+- [ ] Define SLIs.
+- [ ] Define SLOs.
+- [ ] Understand SLAs.
+- [ ] Calculate availability.
+- [ ] Calculate error budget.
+- [ ] Understand burn rate.
+- [ ] Build reliability dashboard.
+- [ ] Conduct reliability review.
+
+## Chapter 07 — Capacity
+
+- [ ] Measure memory usage.
+- [ ] Calculate headroom.
+- [ ] Forecast dataset growth.
+- [ ] Measure CPU capacity.
+- [ ] Measure network capacity.
+- [ ] Evaluate connections.
+- [ ] Identify saturation.
+- [ ] Produce capacity report.
+
+## Chapter 08 — Scaling
+
+- [ ] Understand vertical scaling.
+- [ ] Understand horizontal scaling.
+- [ ] Understand Redis Cluster.
+- [ ] Understand hash slots.
+- [ ] Understand hash tags.
+- [ ] Evaluate replica reads.
+- [ ] Investigate hot-key distribution.
+- [ ] Validate scaling changes.
+
+## Chapter 09 — Automation & Chaos
+
+- [ ] Automate health checks.
+- [ ] Automate telemetry collection.
+- [ ] Build operational reports.
+- [ ] Understand failure injection.
+- [ ] Understand blast radius.
+- [ ] Simulate Redis failure.
+- [ ] Simulate replica failure.
+- [ ] Conduct game day.
+- [ ] Measure recovery.
+
+## Chapter 10 — Capstone
+
+- [ ] Implement inventory manager.
+- [ ] Implement telemetry collector.
+- [ ] Implement metrics engine.
+- [ ] Implement reliability engine.
+- [ ] Implement performance analysis.
+- [ ] Implement capacity planner.
+- [ ] Implement alert manager.
+- [ ] Implement incident manager.
+- [ ] Integrate recovery intelligence.
+- [ ] Generate operational reports.
+- [ ] Complete automated tests.
+- [ ] Complete reliability assessment.
+
+---
+
+# 📊 20. FINAL PRODUCTION RELIABILITY ASSESSMENT
+
+Before declaring Redis production-ready, evaluate these categories.
+
+| Category | Critical Question |
+|---|---|
+| Availability | Can the service remain accessible? |
+| Observability | Can we understand system behaviour? |
+| Metrics | Are important measurements collected? |
+| Logging | Can we investigate operational events? |
+| Tracing | Can we follow application requests? |
+| Alerting | Can we detect important incidents? |
+| Performance | Can we identify bottlenecks? |
+| Reliability | Are SLOs defined and measured? |
+| Capacity | Can we predict resource requirements? |
+| Scaling | Can infrastructure handle increasing demand? |
+| Automation | Are repetitive tasks safely automated? |
+| Recovery | Can the service recover after failure? |
+
+## Evidence-Based Completion
+
+A dashboard existing does not prove that the system is observable.
+
+An alert rule existing does not prove that the alert will be delivered.
+
+A scaling plan existing does not prove that scaling will improve performance.
+
+A recovery objective existing does not prove that it can be achieved.
+
+Completion requires:
+
+- Collected telemetry.
+- Working alerts.
+- Reproducible performance tests.
+- Documented SLOs.
+- Capacity measurements.
+- Validated scaling operations.
+- Controlled failure experiments.
+- Operational runbooks.
+- Recorded evidence.
+
+---
+
+# 🌟 21. COMPLETE LEVEL 05 CONNECTION
+
+Now let's connect all three Level 05 modules.
+
+```text
+                 LEVEL 05 — OPERATE
+                          |
+          +---------------+---------------+
+          |               |               |
+          v               v               v
+         M01             M02             M03
+          |               |               |
+          v               v               v
+    ADMINISTRATION     SECURITY       RELIABILITY
+    INFRASTRUCTURE     BACKUP         MONITORING
+    CONFIGURATION      RESTORATION    PERFORMANCE
+    OPERATIONS         RECOVERY       SCALING
+          |               |               |
+          +---------------+---------------+
+                          |
+                          v
+               PRODUCTION REDIS SYSTEM
+                          |
+                          v
+               OPERATIONAL INTELLIGENCE
+                          |
+                          v
+             INTELLIGENCE AND RELIABILITY
+                  RESEARCH ENGINE
+```
+
+## What You Should Be Able to Do After Level 05
+
+### From M01
+
+- Administer Redis infrastructure.
+- Manage configurations.
+- Operate Redis deployments.
+- Understand infrastructure topology.
+
+### From M02
+
+- Configure authentication and ACLs.
+- Understand TLS.
+- Protect persistence data.
+- Create and verify backups.
+- Restore Redis.
+- Design disaster recovery.
+
+### From M03
+
+- Monitor Redis internals.
+- Build observability pipelines.
+- Detect incidents.
+- Investigate performance.
+- Define reliability objectives.
+- Forecast capacity.
+- Scale Redis infrastructure.
+- Automate operational workflows.
+
+Together, these skills form the foundation of professional Redis production operations.
+
+---
+
+# ❤️ 22. FINAL ENGINEERING MESSAGE
+
+Ek baat yaad rakhna.
+
+A production database engineer does not simply ask:
+
+**"Is Redis running?"**
+
+They ask:
+
+- Is Redis healthy?
+- Is the application healthy?
+- Is latency acceptable?
+- Is memory under control?
+- Are replicas behaving correctly?
+- Are alerts working?
+- Are backups verified?
+- Can we recover?
+- Can we handle tomorrow's workload?
+
+And the most important question:
+
+**Can we prove our infrastructure is operating reliably?**
+
+```text
+              DON'T JUST RUN REDIS
+                       |
+                       v
+                UNDERSTAND REDIS
+                       |
+                       v
+                 OBSERVE REDIS
+                       |
+                       v
+                MEASURE REDIS
+                       |
+                       v
+                IMPROVE REDIS
+                       |
+                       v
+                  SCALE REDIS
+                       |
+                       v
+              OPERATE WITH CONFIDENCE
+```
+
+# 🏆 FINAL MISSION
+
+Build infrastructure that does not merely work when everything is perfect.
+
+Build infrastructure that can:
+
+- Detect when something goes wrong.
+- Explain what is happening.
+- Recover from failures.
+- Handle increasing demand.
+- Maintain defined reliability objectives.
+- Improve through measured engineering decisions.
+
+**That is the difference between running a database and engineering a production database platform.** 🚀🛡️
+
+---
+
+# 🎓 LEVEL 05 — FINAL COMPLETION GATE
+
+Before moving to Level 06 — INNOVATE:
+
+- [ ] Complete Level 05 M01.
+- [ ] Complete Level 05 M02.
+- [ ] Complete Level 05 M03.
+- [ ] Complete the Redis Security & Recovery exercises.
+- [ ] Complete the Production Reliability exercises.
+- [ ] Build the Intelligence and Reliability Research Engine.
+- [ ] Meet the meaningful LOC requirements for every module.
+- [ ] Run the automated test suite.
+- [ ] Complete a controlled recovery drill.
+- [ ] Complete a production-style monitoring assessment.
+- [ ] Complete a capacity and scaling assessment.
+- [ ] Document architecture and operational decisions.
+- [ ] Demonstrate the complete platform.
+
+**Level 05 is complete only when the infrastructure has been implemented, operated, tested and validated—not merely when the README files have been written.**
